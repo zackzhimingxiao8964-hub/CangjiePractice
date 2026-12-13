@@ -1,0 +1,21 @@
+{
+  "reviewed": "2026-11-03",
+  "files": {
+    "COPYING": {
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    "ids-ext-cdef.txt": {
+      "bytes": 433457,
+      "sha256": "5712a8e4453db5d908399436c344e753a686365d4ffecc9011d43447d95db0e7"
+    },
+    "ids.txt": {
+      "bytes": 2161631,
+      "sha256": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6"
+    },
+    "UPSTREAM-README.md": {
+      "bytes": 3644,
+      "sha256": "810382e8b554a6adca612e915191cd031b9bb02121c12aa3387131af57ea46de"
+    }
+  }
+}

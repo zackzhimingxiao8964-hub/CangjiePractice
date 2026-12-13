@@ -1,0 +1,742 @@
+{
+  "profile": "without-wordshk-dictionary-v1",
+  "database_version": "11",
+  "source_sha256": "1c3f7cf00d73f3908f824c0d30f12cc1d70f7e2f1445fd2d62db7c74e224d736",
+  "source_inputs_sha256": {},
+  "split_inputs_sha256": {
+    "ids.txt": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6",
+    "ids-ext-cdef.txt": "5712a8e4453db5d908399436c344e753a686365d4ffecc9011d43447d95db0e7"
+  },
+  "code_inputs": {
+    "cj3.txt": {
+      "url": "https://raw.githubusercontent.com/Arthurmcarthur/Cangjie3-Plus/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3.txt",
+      "sha256": "1cd45efb3e434d625abbaa1f5017e14ebe932e5f93681c90312d265e04cc5147"
+    },
+    "cj3_supplement.txt": {
+      "url": "https://raw.githubusercontent.com/Arthurmcarthur/Cangjie3-Plus/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3_supplement.txt",
+      "sha256": "604c6bc71fe616b6feb9d1ecc81b2a921cef8211d542986825939a638af4eeec"
+    },
+    "cj3-special.txt": {
+      "url": "https://raw.githubusercontent.com/Arthurmcarthur/Cangjie3-Plus/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3-special.txt",
+      "sha256": "b5b0f1e69ba8438bb2a640b013f60fe0ad778a46bd8601daa3ab68f1319f68df"
+    },
+    "Cangjie5.txt": {
+      "url": "https://raw.githubusercontent.com/Jackchows/Cangjie5/c9b64e77951cba48bdfa5de8eaedd1a908666b9b/Cangjie5.txt",
+      "sha256": "9ef8b462ad0f7c70463307aa81c1110d28650b9cdbd76905d0f2362a362fcbcc"
+    }
+  },
+  "cangjie_3_alias_source": "https://github.com/Arthurmcarthur/Cangjie3-Plus/blob/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3-special.txt",
+  "output_sha256": "39a6947fc2960748009974d684428ff9b8f35aa398ceda01dac64ddaec07ff92",
+  "output_bytes": 13793158,
+  "before": {
+    "chars": 103943,
+    "codes": 248877,
+    "splits": 83188,
+    "words": 29606,
+    "word_links": 38676,
+    "wordshk_chars": 0,
+    "wordshk_words": 0,
+    "wordshk_glosses": 0,
+    "orphan_links": 0,
+    "integrity": "ok"
+  },
+  "after": {
+    "chars": 103943,
+    "codes": 250344,
+    "splits": 84594,
+    "words": 29606,
+    "word_links": 38676,
+    "wordshk_chars": 0,
+    "wordshk_words": 0,
+    "wordshk_glosses": 0,
+    "orphan_links": 0,
+    "integrity": "ok"
+  },
+  "code_changes": {
+    "3": {
+      "changed_characters": 1390,
+      "added_codes": 1446,
+      "removed_codes": 0,
+      "rows": []
+    },
+    "5": {
+      "changed_characters": 65,
+      "added_codes": 47,
+      "removed_codes": 26,
+      "rows": [
+        {
+          "cp": "U+3900",
+          "char": "㤀",
+          "before": "vop",
+          "after": "vop xvop"
+        },
+        {
+          "cp": "U+394B",
+          "char": "㥋",
+          "before": "ovp xovp",
+          "after": "ovp"
+        },
+        {
+          "cp": "U+4A49",
+          "char": "䩉",
+          "before": "mwijb xmwij",
+          "after": "mwijb"
+        },
+        {
+          "cp": "U+20C9A",
+          "char": "𠲚",
+          "before": "rnmm",
+          "after": "rnmm xxrnm"
+        },
+        {
+          "cp": "U+216D0",
+          "char": "𡛐",
+          "before": "vop xvop",
+          "after": "vop xxvop"
+        },
+        {
+          "cp": "U+21A12",
+          "char": "𡨒",
+          "before": "jmgk",
+          "after": "jmgk xjmgk"
+        },
+        {
+          "cp": "U+21B2F",
+          "char": "𡬯",
+          "before": "hxdi xhxdi",
+          "after": "hxdi hldi xhxdi"
+        },
+        {
+          "cp": "U+21CD1",
+          "char": "𡳑",
+          "before": "shog",
+          "after": "shog xshog"
+        },
+        {
+          "cp": "U+21D97",
+          "char": "𡶗",
+          "before": "urvp",
+          "after": "urvp xurvp"
+        },
+        {
+          "cp": "U+21EA5",
+          "char": "𡺥",
+          "before": "uwlb",
+          "after": "uwlb xuwlb"
+        },
+        {
+          "cp": "U+22503",
+          "char": "𢔃",
+          "before": "hohje hohye xhohy",
+          "after": "hohje hohye"
+        },
+        {
+          "cp": "U+22602",
+          "char": "𢘂",
+          "before": "ovp xxovp",
+          "after": "ovp xovp"
+        },
+        {
+          "cp": "U+22672",
+          "char": "𢙲",
+          "before": "prr prhr",
+          "after": "prr prhr xprr"
+        },
+        {
+          "cp": "U+2281A",
+          "char": "𢠚",
+          "before": "onp ovp xxonp xxxov",
+          "after": "onp ovp xxonp xxovp"
+        },
+        {
+          "cp": "U+22CA4",
+          "char": "𢲤",
+          "before": "qyrb hqyrb",
+          "after": "qyrb hqyrb xhqyr xxqyr"
+        },
+        {
+          "cp": "U+22D6C",
+          "char": "𢵬",
+          "before": "qruc hqruc",
+          "after": "qruc hqruc xqruc"
+        },
+        {
+          "cp": "U+2374B",
+          "char": "𣝋",
+          "before": "dywe dywf",
+          "after": "dywe dywf xdywf"
+        },
+        {
+          "cp": "U+23811",
+          "char": "𣠑",
+          "before": "dhyj xdhyj",
+          "after": "dhyj"
+        },
+        {
+          "cp": "U+23CA3",
+          "char": "𣲣",
+          "before": "ehsu emsu",
+          "after": "ehsu emsu xemsu"
+        },
+        {
+          "cp": "U+2418F",
+          "char": "𤆏",
+          "before": "fmjs fmms",
+          "after": "fmjs fmms xxfmm"
+        },
+        {
+          "cp": "U+24ECA",
+          "char": "𤻊",
+          "before": "khno",
+          "after": "khno xkhno"
+        },
+        {
+          "cp": "U+252CD",
+          "char": "𥋍",
+          "before": "buhog xbuho",
+          "after": "buhog"
+        },
+        {
+          "cp": "U+26455",
+          "char": "𦑕",
+          "before": "smc",
+          "after": "smc xxsmc"
+        },
+        {
+          "cp": "U+266E7",
+          "char": "𦛧",
+          "before": "bhef bnif",
+          "after": "bhef bnif xbnif"
+        },
+        {
+          "cp": "U+26BA6",
+          "char": "𦮦",
+          "before": "thhl",
+          "after": "thhl xxthh"
+        },
+        {
+          "cp": "U+26BDD",
+          "char": "𦯝",
+          "before": "tymf",
+          "after": "tymf xxtym"
+        },
+        {
+          "cp": "U+26BE7",
+          "char": "𦯧",
+          "before": "tyid",
+          "after": "tyid xtyid"
+        },
+        {
+          "cp": "U+27492",
+          "char": "𧒒",
+          "before": "heqji hjlii xxhjl",
+          "after": "heqji hjlii xheqj xxhjl"
+        },
+        {
+          "cp": "U+27966",
+          "char": "𧥦",
+          "before": "yrmjs yrmms",
+          "after": "yrmjs yrmms xyrmm"
+        },
+        {
+          "cp": "U+279D8",
+          "char": "𧧘",
+          "before": "yrnau yrshu",
+          "after": "yrnau yrshu xyrna"
+        },
+        {
+          "cp": "U+27A57",
+          "char": "𧩗",
+          "before": "yrmmu xyrmm",
+          "after": "yrmmu"
+        },
+        {
+          "cp": "U+27E67",
+          "char": "𧹧",
+          "before": "gcseu",
+          "after": "gcseu gcsyy"
+        },
+        {
+          "cp": "U+2850D",
+          "char": "𨔍",
+          "before": "ywln ywls",
+          "after": "ywln ywls xywln"
+        },
+        {
+          "cp": "U+28AA0",
+          "char": "𨪠",
+          "before": "cjis xcjis",
+          "after": "cjis"
+        },
+        {
+          "cp": "U+2B8B1",
+          "char": "𫢱",
+          "before": "owln",
+          "after": "owln xowln"
+        },
+        {
+          "cp": "U+2BAA2",
+          "char": "𫪢",
+          "before": "romv",
+          "after": "romv xromv"
+        },
+        {
+          "cp": "U+2BAF3",
+          "char": "𫫳",
+          "before": "rjcd",
+          "after": "rjcd xxrjc"
+        },
+        {
+          "cp": "U+2BB10",
+          "char": "𫬐",
+          "before": "rjto xxxrj",
+          "after": "rjto"
+        },
+        {
+          "cp": "U+2BBAC",
+          "char": "𫮬",
+          "before": "gnii gnri",
+          "after": "gnii gnri xxgnr"
+        },
+        {
+          "cp": "U+2BCF0",
+          "char": "𫳰",
+          "before": "jmge xjmge",
+          "after": "jmge"
+        },
+        {
+          "cp": "U+2BD04",
+          "char": "𫴄",
+          "before": "jmgk xjmgk",
+          "after": "jmgk"
+        },
+        {
+          "cp": "U+2BF97",
+          "char": "𫾗",
+          "before": "qyrb xxqyr",
+          "after": "qyrb"
+        },
+        {
+          "cp": "U+2C73A",
+          "char": "𬜺",
+          "before": "tvmg tvmm",
+          "after": "tvmg tvmm xtvmg xtvmm"
+        },
+        {
+          "cp": "U+2CAA8",
+          "char": "𬪨",
+          "before": "mwij mwiq",
+          "after": "mwij mwiq xmwij"
+        },
+        {
+          "cp": "U+2D321",
+          "char": "𭌡",
+          "before": "rnmm xxrnm",
+          "after": "rnmm"
+        },
+        {
+          "cp": "U+2D746",
+          "char": "𭝆",
+          "before": "vop xxvop",
+          "after": "vop"
+        },
+        {
+          "cp": "U+2E274",
+          "char": "𮉴",
+          "before": "ouoog xouoo",
+          "after": "ouoog"
+        },
+        {
+          "cp": "U+2E284",
+          "char": "𮊄",
+          "before": "bkrvp",
+          "after": "bkrvp xbkrv"
+        },
+        {
+          "cp": "U+2E452",
+          "char": "𮑒",
+          "before": "tyid xtyid",
+          "after": "tyid xxtyi"
+        },
+        {
+          "cp": "U+2EA4E",
+          "char": "𮩎",
+          "before": "osmgk",
+          "after": "osmgk oimgk"
+        },
+        {
+          "cp": "U+2EB20",
+          "char": "𮬠",
+          "before": "nmnme",
+          "after": "nmnme xnmnm"
+        },
+        {
+          "cp": "U+2EDB3",
+          "char": "𮶳",
+          "before": "tvmg xtvmg",
+          "after": "tvmg"
+        },
+        {
+          "cp": "U+3021F",
+          "char": "𰈟",
+          "before": "hrhkr mrmkr",
+          "after": "hrhkr mrmkr xmrmk"
+        },
+        {
+          "cp": "U+30372",
+          "char": "𰍲",
+          "before": "syc xsyc",
+          "after": "syc"
+        },
+        {
+          "cp": "U+309A6",
+          "char": "𰦦",
+          "before": "mrmks xmrmk",
+          "after": "mrmks"
+        },
+        {
+          "cp": "U+30C93",
+          "char": "𰲓",
+          "before": "tjmjs",
+          "after": "tjmjs xtjmj"
+        },
+        {
+          "cp": "U+31152",
+          "char": "𱅒",
+          "before": "nmnmm xnmnm",
+          "after": "nmnmm"
+        },
+        {
+          "cp": "U+31540",
+          "char": "𱕀",
+          "before": "rjcd xxrjc",
+          "after": "rjcd xxxrj"
+        },
+        {
+          "cp": "U+31929",
+          "char": "𱤩",
+          "before": "dhyj",
+          "after": "dhyj xdhyj"
+        },
+        {
+          "cp": "U+31D87",
+          "char": "𱶇",
+          "before": "khkd",
+          "after": "khkd xkhkd"
+        },
+        {
+          "cp": "U+32267",
+          "char": "𲉧",
+          "before": "shog xshog",
+          "after": "shog"
+        },
+        {
+          "cp": "U+32795",
+          "char": "𲞕",
+          "before": "usca",
+          "after": "usca xusca"
+        },
+        {
+          "cp": "U+32AEF",
+          "char": "𲫯",
+          "before": "fmue fune xxfmu",
+          "after": "fmue fune xfmue"
+        },
+        {
+          "cp": "U+32F0F",
+          "char": "𲼏",
+          "before": "thll xthll",
+          "after": "thll"
+        },
+        {
+          "cp": "U+331F5",
+          "char": "𳇵",
+          "before": "sihke",
+          "after": "sihke xsihk"
+        }
+      ]
+    }
+  },
+  "split_changes": {
+    "3": {
+      "before": 80468,
+      "after": 81369,
+      "added": 901,
+      "changed": 591,
+      "removed": 0,
+      "changed_codes": {
+        "㡮": [
+          "vkomn",
+          "viomn"
+        ],
+        "䨻": [
+          "mwmww",
+          "mbwww"
+        ],
+        "䭜": [
+          "oykcf",
+          "oikcf"
+        ],
+        "𠟣": [
+          "vkln",
+          "viln"
+        ],
+        "𡆨": [
+          "wmmm",
+          "bmmm"
+        ],
+        "𢇒": [
+          "vkyn",
+          "viyn"
+        ],
+        "𢇓": [
+          "vkon",
+          "vion"
+        ],
+        "𣡮": [
+          "qddi",
+          "dddi"
+        ],
+        "𤆁": [
+          "hehee",
+          "haeee"
+        ],
+        "𥩌": [
+          "jmjmm",
+          "jcmjm"
+        ],
+        "𦆳": [
+          "vfcuu",
+          "vfcru"
+        ],
+        "𧐂": [
+          "oyoli",
+          "oioli"
+        ],
+        "𧗓": [
+          "vkhbt",
+          "vihbt"
+        ],
+        "𧤝": [
+          "nbhlw",
+          "nbhhw"
+        ],
+        "𩴪": [
+          "vkhi",
+          "vihi"
+        ],
+        "𫗎": [
+          "oyss",
+          "oiss"
+        ],
+        "𫗐": [
+          "oyomg",
+          "oiomg"
+        ],
+        "𫗖": [
+          "oymwl",
+          "oimwl"
+        ],
+        "𫗙": [
+          "oyqmc",
+          "oiqmc"
+        ],
+        "𫦿": [
+          "hshss",
+          "hshgs"
+        ],
+        "𬲝": [
+          "oycmi",
+          "oicmi"
+        ],
+        "𭇪": [
+          "mer",
+          "her"
+        ],
+        "𮨷": [
+          "oym",
+          "oim"
+        ],
+        "𮨹": [
+          "oyih",
+          "oiih"
+        ],
+        "𮩀": [
+          "oyysk",
+          "oiysk"
+        ],
+        "𮩆": [
+          "ovlsk",
+          "oilsk"
+        ],
+        "𮩈": [
+          "oytnm",
+          "oitnm"
+        ],
+        "𮩍": [
+          "oydoe",
+          "oidoe"
+        ],
+        "𮩙": [
+          "oytmf",
+          "oitmf"
+        ]
+      },
+      "inferred_segments_before": 24866,
+      "inferred_segments_after": 24722
+    },
+    "5": {
+      "before": 80118,
+      "after": 80168,
+      "added": 50,
+      "changed": 30,
+      "removed": 0,
+      "changed_codes": {
+        "㡮": [
+          "vkomn",
+          "viomn"
+        ],
+        "䭜": [
+          "oskcf",
+          "oikcf"
+        ],
+        "橀": [
+          "dyut",
+          "dyit"
+        ],
+        "竷": [
+          "yjhqe",
+          "yjhee"
+        ],
+        "𠟣": [
+          "vkln",
+          "viln"
+        ],
+        "𠪃": [
+          "mahu",
+          "hahu"
+        ],
+        "𢇒": [
+          "vkyn",
+          "viyn"
+        ],
+        "𢇓": [
+          "vkon",
+          "vion"
+        ],
+        "𤴂": [
+          "whri",
+          "whei"
+        ],
+        "𥢦": [
+          "hdhwf",
+          "hdhef"
+        ],
+        "𧗒": [
+          "vkhbt",
+          "vihbt"
+        ],
+        "𧗓": [
+          "vkhbt",
+          "vihbt"
+        ],
+        "𨮴": [
+          "cntu",
+          "cnou"
+        ],
+        "𨹿": [
+          "nlhrm",
+          "nlhem"
+        ],
+        "𨼇": [
+          "nlhqm",
+          "nlhem"
+        ],
+        "𩏦": [
+          "dqhwf",
+          "dqhef"
+        ],
+        "𩴪": [
+          "vkhui",
+          "vihui"
+        ],
+        "𫗎": [
+          "osss",
+          "oiss"
+        ],
+        "𫗐": [
+          "osomg",
+          "oiomg"
+        ],
+        "𫗖": [
+          "osmwl",
+          "oimwl"
+        ],
+        "𫗙": [
+          "osqmc",
+          "oiqmc"
+        ],
+        "𬲝": [
+          "oscmi",
+          "oicmi"
+        ],
+        "𭹊": [
+          "homin",
+          "homgn"
+        ],
+        "𮨷": [
+          "osm",
+          "oim"
+        ],
+        "𮨹": [
+          "osih",
+          "oiih"
+        ],
+        "𮩀": [
+          "osysk",
+          "oiysk"
+        ],
+        "𮩈": [
+          "ostnm",
+          "oitnm"
+        ],
+        "𮩍": [
+          "osdoe",
+          "oidoe"
+        ],
+        "𮩙": [
+          "ostmf",
+          "oitmf"
+        ]
+      },
+      "inferred_segments_before": 24874,
+      "inferred_segments_after": 24934
+    }
+  },
+  "validation": {
+    "assigned_han": 102999,
+    "reverse_rows": {
+      "3": 117903,
+      "5": 132441
+    },
+    "splits_by_generation": {
+      "3": 81369,
+      "5": 80168
+    },
+    "alternate_splits": {
+      "3": 724,
+      "5": 700
+    },
+    "local_cj3_extensions": [
+      "U+2B81E"
+    ],
+    "mismatches": 0
+  },
+  "retained_license_review": [
+    "CHISE/CJKVI IDS: GPLv2 / CHISE terms, corresponding source data and conversion scripts must accompany distribution; application combination review outstanding",
+    "CC-CEDICT: adapted dictionary data CC BY-SA 4.0; CC-Canto readings CC BY-SA 3.0",
+    "MOE definitions: original text retained under CC BY-ND 3.0 TW"
+  ],
+  "release_sha256": "be0491cc32fd6ff4a621d1180454cb96116ff68edf16bddffbd66bc9b71ed6dc",
+  "comparison": "v10 to v11 staged code/split upgrade. The app ships the independently rebuilt full database with identical logical content. See dictionary-rebuild.json."
+}

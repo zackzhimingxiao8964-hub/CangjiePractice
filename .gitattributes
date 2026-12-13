@@ -1,0 +1,8 @@
+# Preserve the exact source and data bytes in the verified release archives.
+* -text
+*.sh text eol=lf
+/gradlew text eol=lf
+*.dbz binary
+*.ttf binary
+*.otf binary
+*.jar binary

@@ -1,0 +1,153 @@
+{
+  "profile": "without-wordshk-dictionary-v1",
+  "database_version": "11",
+  "source_sha256": "d889f2f3f49ea00b85c15157ace793f9f1389fa37380db6540ff637baca9e0db",
+  "source_inputs_sha256": {
+    "UnicodeData.txt": "0736451de439ae7baf1425136617da495e09ee5afbe6e394374db7009ea08950",
+    "cedict_ts.u8": "39758f408b1a8c180c8e6b772bde9ae2ffab1794119e65bc0a42f3fc9163e9eb",
+    "cccedict-canto-readings.txt": "93ecbd7b7d58741bb8205107c736632438bf42dc07042b4090a66ce765432b0b",
+    "SUBTLEX-CH-WF": "086536450b1f77d0c7ff3ac0fc8375897162ace807d3167bec48b4c493434077",
+    "wordshk-wordfreq.csv": "33b08d2e4cab4bdf9b481c956da68be09784c2638f999da7f88fb70cf9fc4960",
+    "HKVariants.txt": "e5cd4345303224587102f2c9e4d2b67d2b7e349c6ce9152e4a118f4656cf7302",
+    "TWVariants.txt": "e187278e119c427ca561180ac5da5b20e9f8681190458f35c327ce499e95a6a5",
+    "ids.txt": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6",
+    "ids-ext-cdef.txt": "5712a8e4453db5d908399436c344e753a686365d4ffecc9011d43447d95db0e7",
+    "unihan/Unihan_Readings.txt": "9d39995b5de714e8ce93716ed5d15eaa0792d68e407cdf8a0add2893b8f4150b",
+    "unihan/Unihan_DictionaryLikeData.txt": "cce221e3d4719c9fa7f0068d2a86bd0d8f3bf5725a21a77d00fc4f784d5520ed",
+    "unihan/Unihan_IRGSources.txt": "e2c484cd22b54f7e0ce896ebb02f33e092b92325accf0fd55e0e14e3863869eb",
+    "unihan/Unihan_OtherMappings.txt": "fc7bbb8f923fa1e922a4d421aa15387d1c68250cc5e7619bdf81f575ab38472b",
+    "unihan/Unihan_Variants.txt": "4ccfd34b08ac7b9c14353f6668ba43e3796d85c4cdce7952b635be16015aafa2",
+    "dict_revised_2015_20260929.xlsx": "bbbac6a820cac000cabf789d81b88338d94aa14f1d7eea6e16b495cf5c8dfa80"
+  },
+  "split_inputs_sha256": {
+    "ids.txt": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6",
+    "ids-ext-cdef.txt": "5712a8e4453db5d908399436c344e753a686365d4ffecc9011d43447d95db0e7"
+  },
+  "code_inputs": {
+    "cj3.txt": {
+      "url": "https://raw.githubusercontent.com/Arthurmcarthur/Cangjie3-Plus/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3.txt",
+      "sha256": "1cd45efb3e434d625abbaa1f5017e14ebe932e5f93681c90312d265e04cc5147"
+    },
+    "cj3_supplement.txt": {
+      "url": "https://raw.githubusercontent.com/Arthurmcarthur/Cangjie3-Plus/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3_supplement.txt",
+      "sha256": "604c6bc71fe616b6feb9d1ecc81b2a921cef8211d542986825939a638af4eeec"
+    },
+    "cj3-special.txt": {
+      "url": "https://raw.githubusercontent.com/Arthurmcarthur/Cangjie3-Plus/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3-special.txt",
+      "sha256": "b5b0f1e69ba8438bb2a640b013f60fe0ad778a46bd8601daa3ab68f1319f68df"
+    },
+    "Cangjie5.txt": {
+      "url": "https://raw.githubusercontent.com/Jackchows/Cangjie5/c9b64e77951cba48bdfa5de8eaedd1a908666b9b/Cangjie5.txt",
+      "sha256": "9ef8b462ad0f7c70463307aa81c1110d28650b9cdbd76905d0f2362a362fcbcc"
+    }
+  },
+  "cangjie_3_alias_source": "https://github.com/Arthurmcarthur/Cangjie3-Plus/blob/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3-special.txt",
+  "output_sha256": "be0491cc32fd6ff4a621d1180454cb96116ff68edf16bddffbd66bc9b71ed6dc",
+  "output_bytes": 13765954,
+  "before": {
+    "chars": 103943,
+    "codes": 250344,
+    "splits": 84594,
+    "words": 29606,
+    "word_links": 38676,
+    "wordshk_chars": 0,
+    "wordshk_words": 0,
+    "wordshk_glosses": 0,
+    "orphan_links": 0,
+    "integrity": "ok"
+  },
+  "after": {
+    "chars": 103943,
+    "codes": 250344,
+    "splits": 84594,
+    "words": 29606,
+    "word_links": 38676,
+    "wordshk_chars": 0,
+    "wordshk_words": 0,
+    "wordshk_glosses": 0,
+    "orphan_links": 0,
+    "integrity": "ok"
+  },
+  "code_changes": {
+    "3": {
+      "changed_characters": 0,
+      "added_codes": 0,
+      "removed_codes": 0,
+      "rows": []
+    },
+    "5": {
+      "changed_characters": 0,
+      "added_codes": 0,
+      "removed_codes": 0,
+      "rows": []
+    }
+  },
+  "split_changes": {},
+  "validation": {
+    "unicode_version": "18.0.0",
+    "unicode_data_sha256": "0736451de439ae7baf1425136617da495e09ee5afbe6e394374db7009ea08950",
+    "unicode_assigned_han": 102999,
+    "assigned_han": 102999,
+    "reverse_rows": {
+      "3": 117903,
+      "5": 132441
+    },
+    "splits_by_generation": {
+      "3": 81369,
+      "5": 80168
+    },
+    "alternate_splits": {
+      "3": 724,
+      "5": 700
+    },
+    "local_cj3_extensions": [
+      "U+2B81E"
+    ],
+    "mismatches": 0
+  },
+  "retained_license_review": [
+    "CHISE/CJKVI IDS: GPLv2 / CHISE terms, corresponding source data and conversion scripts must accompany distribution; application combination review outstanding",
+    "CC-CEDICT: adapted dictionary data CC BY-SA 4.0; CC-Canto readings CC BY-SA 3.0",
+    "MOE definitions: original text retained under CC BY-ND 3.0 TW"
+  ],
+  "source_python": "3.12.14",
+  "repeat_build_sha256": "be0491cc32fd6ff4a621d1180454cb96116ff68edf16bddffbd66bc9b71ed6dc",
+  "logical_comparison_v10_upgrade_to_full_rebuild": {
+    "first_sha256": "39a6947fc2960748009974d684428ff9b8f35aa398ceda01dac64ddaec07ff92",
+    "second_sha256": "be0491cc32fd6ff4a621d1180454cb96116ff68edf16bddffbd66bc9b71ed6dc",
+    "tables": {
+      "chars": {
+        "rows": 103943,
+        "different_rows": 0,
+        "logical_sha256": "c15cb351880eca64bbc24c0d3ea02f13fdeb7f4fcbf30e14cb72c88558ae4d6d"
+      },
+      "meta": {
+        "rows": 31,
+        "different_rows": 0,
+        "logical_sha256": "91dbdc3b7efd749e63ebaf374522bd42049e8fe5b39b670a76f53f7e4886dbfc"
+      },
+      "codes": {
+        "rows": 250344,
+        "different_rows": 0,
+        "logical_sha256": "552f9a34875296ae6ebf682db88359ea8dbe5831389f1b24c4d24894e8798f20"
+      },
+      "split": {
+        "rows": 84594,
+        "different_rows": 0,
+        "logical_sha256": "8997d72d22513c8630658b5aec0cf44f911ca6eef0640f24fd53f3e95400f980"
+      },
+      "cw": {
+        "rows": 38676,
+        "different_rows": 0,
+        "logical_sha256": "4b7b95c15c10f44cf4ee4bccddf8858793596251c2d64605d8b3a5fcbe48c37f"
+      },
+      "words": {
+        "rows": 29606,
+        "different_rows": 0,
+        "logical_sha256": "d3a5fc6eadda101d6755d5828ff4641708f21af091fdfbba3edc4290468c0e5b"
+      }
+    }
+  },
+  "sqlite_version": "3.53.1",
+  "comment": "The release uses the full rebuild. Upgrade and full rebuild have identical rows but different SQLite file layouts. The intermediate staging gzip includes a timestamp."
+}

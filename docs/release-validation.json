@@ -1,0 +1,123 @@
+{
+  "version": "1.16.0",
+  "review_date": "2026-11-04",
+  "timezone": "Asia/Singapore",
+  "build_host": "Windows 11 x64",
+  "build": {
+    "status": "passed",
+    "gradle": "9.8.2",
+    "jdk": "Eclipse Temurin 25.0.5+8",
+    "kotlin": "2.5.0-Beta2",
+    "compose": "1.13.0-beta01",
+    "preview_dependencies": true,
+    "dependency_sha256_verification": "gradle/verification-metadata.xml",
+    "tasks": [
+      ":shared:desktopTest",
+      ":app:lintRelease",
+      ":app:packageApk",
+      ":desktop:exportLinuxRuntime",
+      ":desktop:packageWindowsDist",
+      ":desktop:packageExe",
+      ":desktop:packageMsi"
+    ]
+  },
+  "shared_jvm_tests": {
+    "tests": 136,
+    "suites": 16,
+    "failures": 0,
+    "errors": 0,
+    "status": "passed"
+  },
+  "python_regressions": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "passed",
+    "includes_real_unsigned_pe_fixture": true
+  },
+  "android": {
+    "lint": {
+      "errors": 0,
+      "warnings": 6,
+      "status": "passed",
+      "remaining_warnings": [
+        "API-33 manifest attribute ignored on older supported APIs",
+        "legacy round launcher icon shape"
+      ]
+    },
+    "apk_signature": {
+      "status": "passed",
+      "scheme_v2": true,
+      "certificate_sha256": "7c702e6a385d2386d131cfb757e0527442e271dc3874c17e929585858878edf0",
+      "matches_1_15_0_certificate": true
+    },
+    "zipalign_4_byte_and_16kb_native_alignment": "passed",
+    "device_or_emulator_ui_execution": "not tested; no Android device connected"
+  },
+  "windows": {
+    "portable_launcher_self_test": {
+      "status": "passed",
+      "exit_code": 0,
+      "dictionary_version": 9,
+      "encrypted_backup_restore_and_tamper_check": "passed"
+    },
+    "zip_extracted_to_chinese_path_self_test": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_ms": 1490
+    },
+    "msi_administrative_extraction": {
+      "status": "passed",
+      "exit_code": 0,
+      "launcher_sha256_matches_built_image": true
+    },
+    "msi_packaged_launcher_self_test": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_ms": 1768
+    },
+    "native_gui": {
+      "status": "passed limited smoke",
+      "checks": [
+        "window/icon and fonts render",
+        "dictionary loads",
+        "physical keyboard ebcd produces 深",
+        "correct unhinted answer scores correctly",
+        "answer persisted to isolated progress database"
+      ],
+      "actual_keyboard_code": "ebcd",
+      "persisted_correct_unhinted_attempts": 1
+    },
+    "process_utf8_manifest": "verified; no system locale change",
+    "authenticode_publisher_signature": "not configured",
+    "full_install_upgrade_uninstall_cycle": "not tested"
+  },
+  "linux": {
+    "fresh_jvm_code_and_linux_native_architecture_checks": "passed",
+    "portable_tar_and_debian_package": "built",
+    "jre_sha256": "6fac98f0c8202efc3135a9e9e42aa61963ec42d1c5cbb40caf231e7b14a24ef6",
+    "native_linux_execution": "not tested; WSL/Linux runner unavailable"
+  },
+  "data": {
+    "profile": "without-wordshk-dictionary-v1",
+    "sqlite_integrity": "ok",
+    "excluded_dictionary_character_definitions": 0,
+    "excluded_dictionary_word_provenance": 0,
+    "excluded_dictionary_word_glosses": 0
+  },
+  "limits": [
+    "Preview frameworks require ongoing compatibility testing",
+    "Android/Linux native GUI, low-memory and accessibility acceptance remain untested",
+    "Settings and progress compensation is not a cross-file power-loss transaction",
+    "In-memory pending records can be lost on forced process termination",
+    "Third-party dataset combination and imported per-asset provenance limits remain documented in COMMERCIAL-READINESS.md"
+  ],
+  "source_archive_security": {
+    "excluded_private_paths": "passed release verifier",
+    "literal_private_signing_password_scan": {
+      "values_checked": 2,
+      "matches": 0
+    }
+  }
+}

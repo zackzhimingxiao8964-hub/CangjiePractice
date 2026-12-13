@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  前景層由 art/icon-foreground.svg 轉過嚟嘅向量（見 tools/make_icons.py），
+  唔再係一疊 PNG：一個檔應付曬所有密度，主題化圖標嗰個單色層照用同一條路徑。
+  API 24–25 冇 adaptive icon，會跌返落 mipmap-*/ic_launcher.png 嗰啲點陣圖。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

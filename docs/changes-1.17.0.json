@@ -1,0 +1,680 @@
+{
+  "version": "1.17.0",
+  "baseline": "1.16.2",
+  "date": "2026-12-13",
+  "method": "SHA-256 of uncompressed files in the release source archive versus pre-edit workspace files that matched the 1.16.2 source archive. The three reporting files are listed separately to avoid self-reference.",
+  "baseline_file_count": 174,
+  "release_file_count_including_reports": 434,
+  "counts_excluding_reports": {
+    "changed": 73,
+    "added": 257,
+    "removed": 0,
+    "unchanged": 101
+  },
+  "reports_added_excluded_from_counts": [
+    "docs/RELEASE-1.17.0.md",
+    "docs/changes-1.17.0.json",
+    "docs/release-validation-1.17.0.json"
+  ],
+  "workspace_gitignore_outside_archive": {
+    "before": "b0a80564ab57e4d98b7af4f740fc360e0efc3267d1102c64450b7e25fc39174b",
+    "after": "863e3d27d49419403ae90adc4e9a61ae7c7d262eaea1a6f3a8de32b3c2c53b46"
+  },
+  "changed": {
+    "LICENSES.md": {
+      "before": "f4dc37db52ab527688a5447f32ae12be3c1c349adc13aad1ad3ef5e8c00c3260",
+      "after": "4b41eac93e527e5bb578226326ceccc98c8185a0c087991893c895a655757bfe"
+    },
+    "README.md": {
+      "before": "7e99078ad5e1cf1b28fc6ae4e2595858db0485a2e4872e234b91cd9f28656a9f",
+      "after": "3955dfc930f571380f6788a93c3d7e970d96232495a4d75ee435be9785d21c38"
+    },
+    "app/build.gradle.kts": {
+      "before": "bd244f3b9feb5a660f0c4f023f293c85f97b5cb10454084bdad15c76a5fe6869",
+      "after": "de48ba5646fa13e7f0b90f72d315d7007c123e78de67a32cb57603c649e934d3"
+    },
+    "app/src/main/AndroidManifest.xml": {
+      "before": "2deac64ac0bf301cd34b9dfe3756788874dd5a31d4a70c423c7d5b3455c45da4",
+      "after": "e6a6fa10655e8287073c3d5d84c380a6bb9f0cde2777e5fe0e9478466fa07643"
+    },
+    "app/src/main/assets/cangjie.dbz": {
+      "before": "1c3f7cf00d73f3908f824c0d30f12cc1d70f7e2f1445fd2d62db7c74e224d736",
+      "after": "be0491cc32fd6ff4a621d1180454cb96116ff68edf16bddffbd66bc9b71ed6dc"
+    },
+    "app/src/main/assets/licenses/THIRD-PARTY-NOTICES.txt": {
+      "before": "1d78917a987e49415115b8b33915d9478af422033c90afc4a50348d0f12a819b",
+      "after": "aa4e85d19ef867285a350b2d1a807f04e620c2375ea750c66a5dfaab9b7de569"
+    },
+    "app/src/main/assets/licenses/manifest.json": {
+      "before": "078c7fca49bbbf5b09ee1b727584bfae5a73ca4d3b7277ce14e3b5b1f1d2db05",
+      "after": "bf27929be844a936a713d546f8dc55296b85b3d7fa3312eff08064fbfcff7078"
+    },
+    "build.gradle.kts": {
+      "before": "66fe4a23cd0cfba2af9c44b4d2d96ea6e6524098269c034ef9035582dc2ac2fa",
+      "after": "6a7596ce230789550eaf437802600c0724fb4343f12b9ef5de881485a5fff871"
+    },
+    "desktop/build.gradle.kts": {
+      "before": "48cb4c03f5bee377e3aa7c99c52fc380fd0f81ad29559eb43b0df4c106cdf9bf",
+      "after": "7baa97aa17e1a97ef33b0afdeea1851e7e3e8306cf2239dc2cb00d292c35f91d"
+    },
+    "desktop/src/main/kotlin/com/cangjie/practice/desktop/Main.kt": {
+      "before": "8d0dda6a2e15edfcb478e2cccae2ef6f001c5a5f2a28b33c02ea5286f4b4c0c6",
+      "after": "1dd416234a9c607d0d762819acbb606ee312d16a0b731e08bb97245c0ebbc2f5"
+    },
+    "desktop/src/main/kotlin/com/cangjie/practice/desktop/ReleaseSmokeCheck.kt": {
+      "before": "6dbaa931a535e8668f202c896b930e6a1c5c9a1293f3deb140acae5e8ec5fbea",
+      "after": "8f37843afd43ce1a6212af0c4af67179d952bf8d68d51a1640c91e29025217a5"
+    },
+    "docs/COMMERCIAL-READINESS.md": {
+      "before": "e36e4b2f32537a02932f5a69968e062c1f628692833cd59ba4eede00a605b4fa",
+      "after": "6900176f7920dc5f1febe29d9ea588c21ed11ddfc8b99518c26920845b78ace5"
+    },
+    "docs/TOOLCHAIN.md": {
+      "before": "27451135deea2b4849fa90abe1407d002c8a63dbc5f19d4f0677149f1adb30fc",
+      "after": "03da8c79e36c35f31b751bb07bd2e903cd8f77acc9cc13d9c7b64e415933b1a2"
+    },
+    "docs/commercial-data-audit.json": {
+      "before": "326dae445211da7bab120df0eb2b70ce76872f5ed29b43a2b4dc0b1a21ef2987",
+      "after": "14c55fb8cae0f6411300b7d80e85b5cb73b9a5680bc986545c1c5b339ae7cfc8"
+    },
+    "docs/runtime-source.json": {
+      "before": "2f1b40cf7da59a3f995672e0887d56421ba1f0b06e60fea46181f81646563e19",
+      "after": "dbd8a50eb8615ad219def4934d438d43627de20d76da4241703a141a48595e9c"
+    },
+    "docs/toolchain-metadata.json": {
+      "before": "66606d719245518acadc46b1a070d30ac60ee244148caaf1fb6357543ec90ce3",
+      "after": "77994fa4ab26e972e336955abe0d9c334bb8456a377d96746d0d3fdaa3240fa2"
+    },
+    "gradle.properties": {
+      "before": "76c878a73b3b6a4305fed810bf25acfbed4a089be93aec359cb2aa99bd952c8c",
+      "after": "d6c2273248b09d769d43a5ff1a3babde3ad4d9feb5aa19bb466ffa6dc4ad9115"
+    },
+    "gradle/libs.versions.toml": {
+      "before": "ae090ca0721eac4ab550634d876eb6aebd09a840dd20ad41ace8fb1f019e34e3",
+      "after": "0372b0f994ef2b438460c97108589f3f01012a47b9958b4d5cad7dc378af21b9"
+    },
+    "gradle/verification-metadata.xml": {
+      "before": "e35ee15636ab83ba2880f1f9ea85d12035e32c164e508e13fe825ad0423b24d7",
+      "after": "406888d86ce13db5f9d39a0062d98deba9edffdca11adc0035c3362038345c50"
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "before": "adf232c9285776c3f1c647fb178f0ad0ded13e3b2485341982de110708c36e70",
+      "after": "5350268cf32c08a981e005b03604d809c9fd73e5d208b11f7bc1229726a7b38b"
+    },
+    "shared/build.gradle.kts": {
+      "before": "014706c526b2a2a74aee96c02a45863c44751d96db42ef61cd6fc4695982cecd",
+      "after": "505bc8d77a7c5a28618311e087f0f59915be392ea7802e4eee4ea38daa813c19"
+    },
+    "shared/src/androidMain/kotlin/com/cangjie/practice/platform/Platform.android.kt": {
+      "before": "784d05cb96c4869d3cec96cdeba66244b1bf665e9f29ff3ed2bf8c46e8b3cc8e",
+      "after": "ff37438a3322135dab17953e9f30cc8bf459e7742edfe40d6cdbae980c1a0e68"
+    },
+    "shared/src/desktopMain/kotlin/com/cangjie/practice/platform/Platform.desktop.kt": {
+      "before": "cff356a5905188dc51d9c357b3c6ddbb95f0e07976b048745c2e25e707184209",
+      "after": "13b54d4555a027c1294e165c794577485afbb2121ccc06dd0c86e9e23a809f95"
+    },
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/PrefsTest.kt": {
+      "before": "5102422908be0f163558fdade77b85d3a14a09759a5b66685f78c004989d1fd2",
+      "after": "79ebd63fdd7e05585801f430e9200e4ce06be44530e0dc75dcd08eff550cb9dc"
+    },
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/engine/RadicalQuizTest.kt": {
+      "before": "2734f866aacbc1aeeda14340ece2f4aa52d3195fcbb356c877a7824eeda22429",
+      "after": "349e0e6e64bd82a087c832d24717645553297ed40e9d6e13b5252dfb11ba9c90"
+    },
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/engine/TypingSessionTest.kt": {
+      "before": "12dab38771d7505700cd8400bc97b095eb7610dd13ed63d8c385d2b598cd7cf2",
+      "after": "e2703ba864c3c5f252338d81625124ab5efd43d2c3a633fb4419fc5eca5f6edb"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/AppViewModel.kt": {
+      "before": "8af57cf40fe0132d4041cd9bd0adbf33cccba8d982e238e17d32b54992d00f9c",
+      "after": "42a462c006318f299b9186c1e69ad86b8833f1d8fd60892c28ec58c59f55387f"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/CangjieApp.kt": {
+      "before": "d402454633be538317c859419198523b6dd7dd245aa66001cdec8af860151921",
+      "after": "66e841d2b1549863c7364a1de8e3f103b2fe74ad5557e79cec6e9881e6fbc884"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/AuxGlyphs.kt": {
+      "before": "776518ad172c92c34d158038d560970a4df3be2d07f0e521f9e9f9a9799727e8",
+      "after": "fd76eb952aa71975a51ee182bdcf36ea89cf11478c767da49b30fe2f30c8536a"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/CangjieDb.kt": {
+      "before": "f0c49ff2c57a9f8d8aa6cb4bf4b9656aee5401815d7c74fd8770f220f09c3818",
+      "after": "fc12b29dbf295e198f717f6120f650683d7debe59aaf1a1e671e364af11c1bd9"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/CangjieRadicals.kt": {
+      "before": "7add69fc123e09003892ce62e1f09a7de46fae3b0e6d72355cc3daca2e10669b",
+      "after": "95163f7838ae9510091286d4e0e495fea863e0b8af2cc1d083004475961e708d"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/CangjieSplit.kt": {
+      "before": "c466569490c96d633060a19854fde634e4aa32515ed88eec6ceaa59d2044bfc1",
+      "after": "de396cab725342c5f16046f09e1831968c89d1d496413ccd61b1887a38711203"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/Curriculum.kt": {
+      "before": "5924794f3a52999e142d32a27e0bdd8c6238d946aea1ed9acbd996b97320fbbf",
+      "after": "227faffb8bb6733195d500eb3b776bb1040d827d3a89f9a45cb4969bd48b0d89"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/Sources.kt": {
+      "before": "03d162ede807098cdbd9d4c39068f2eb9099fea398fc8def6a99b9ece3867b0e",
+      "after": "4ee3f835d53e6fd189f7d74add9892ba87e46e49ab4d1e135d692542112202f5"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/Sql.kt": {
+      "before": "375f879d17e0d2d2c8e14dbb2a02182f1915abc063829c203233b51aabd8169a",
+      "after": "38c084e07619f5bc48320a2dc1f5209773c0a4a177f5ba14e8cc3b47517766b4"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/UnicodeBlocks.kt": {
+      "before": "c03f42589a9e9ad33a10a201105d4b091344d629c57d1e03e9c25070b50d6198",
+      "after": "84d3f76a9fcc06ef566e9a32d71b07c2a4d8fae50dd661b6641da971299a3589"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/engine/RadicalQuiz.kt": {
+      "before": "69d823159b44c90215fc2c21ec9ee9fa3841e8e41ecb1879bcadf86348050489",
+      "after": "48af2e3e1bce9612108f058dcd67a389d6c57b509951010743ccf3c340df3e44"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/engine/TypingSession.kt": {
+      "before": "1081e0fcb2d108b8aabca3ae2fc69c3bd0f19336ccb2da9a755f9a81ade746b6",
+      "after": "76122f596ecfc230fe91d48bdb2c40f7e86ff740854263a799f052dfbb3918c4"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/platform/Platform.kt": {
+      "before": "cbb703d16e0297a7f3274f95a60ea6fd9802f9d933bf9d46f4a89db5611f86a3",
+      "after": "11e4c8539054cd7b970b380b05564e1bfe8f81dfe095927ca036d8731328f041"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/CangjieKeyboard.kt": {
+      "before": "59edec270d1aea0e4cef927b80c26ef2f9c2aebe5e50713c7805f763bd68379e",
+      "after": "19d67e42bab2bef819eac7351b4f0cb54cef28333f124793e52940c63af63c08"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/Examples.kt": {
+      "before": "1f4020a457f64964796de014eaf5a9199d1542b6c8c7691c117e8a447f07661d",
+      "after": "43c5399b4ac04b420d3247297abd4d94273f88465fa6611e36975c8d2001a15b"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/HanText.kt": {
+      "before": "95ae0ee598c6b01af0c974e9b184939141d45052be928233226b006f584370e1",
+      "after": "633af303968eb8ef4ad123e4005461298b75cded00a1d877004d3e317ae18471"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/SplitBreakdown.kt": {
+      "before": "2fe4f4d6d0ea500a64aa4cfca4ab8ed6bcfa419d5f15fbd994aedf05556b8d1a",
+      "after": "6437b7fb57a0963639012dc0638df05257dd0529ba1e5d79b40883e2cb03981d"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/SplitDiagram.kt": {
+      "before": "ab84c5f866279947dad87f2e2e743838a6a06600dcb45840205ccbd84ea4f298",
+      "after": "9f211fe57d89b349f27268413fa88bb4a23252f4e7e6626ae683a61f750c1d80"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/ChallengeScreen.kt": {
+      "before": "eb52cb8a9a912b877a02ff24e5f386e4c9ab895f97ee76321756ba8a68362a3f",
+      "after": "52c3f4331ad6a18a499e975667513380a5db8c24588c0078b169fb8f18c5ccde"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/CurriculumScreen.kt": {
+      "before": "b97006210ce7a1977f17c4321c0c2ec580cad4cb65fd942d3b6421e8ce7b4673",
+      "after": "aad8ebd9f618b8e448d9d0168d43d72265f9f397fd4381e03482a67d91ade699"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/LookupScreen.kt": {
+      "before": "4ddafa4e420b43b81a36dbc8bab1b6eeaaef61cc6e9b872b25370d021b3b95d8",
+      "after": "ce8581e4256977dd33f6fed56fa19bc13f3eb01ad0537e911ef4c34925a0c190"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/PassageScreen.kt": {
+      "before": "bf557a0dafaf26d1d6675d26e929b2c02c45d437158042b328bd9acdc4a659a8",
+      "after": "35ea34bd6ea337dd10ea221f971d4cd919032089a3a369400bfe5fd2a7ee0431"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/PracticeScreen.kt": {
+      "before": "717d3dcdf12564fed37be29632ed9bfdc42d6f65437cc5c4cc0c83198bfaae6f",
+      "after": "ddf617eb2950f769d0ffafe4cc176a971c60806946f8785fc7d02eceb9b9ef0f"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/QuizScreen.kt": {
+      "before": "df36e4027b3a67acd29852f0a021d58843809168ef048ab7a71454d8cc745cd2",
+      "after": "b68042d69397c68e52f12c44fe56cdc34afbbd0fb9e98157cfc0e1fde85e8efc"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/RadicalScreen.kt": {
+      "before": "73a3e5ec601351390053c49ae32c91022218dc37a942ba30bec7847db8cdc398",
+      "after": "5bcde27def8ae800265bf8c6d472c889cd4b68c624cd147f2bef29ff0f8f5a7a"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/SettingsScreen.kt": {
+      "before": "a989d445ef08ed4364066d7c296e19faf554e2b72805d1ae3c153946b1b87875",
+      "after": "39c5c4de8a1a9803b490958d2444d8332468f44a534501a4985a075a39599c16"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/SourcesScreen.kt": {
+      "before": "51391a5a19e3df9b64945935c39424fa6e315d3ebb51074e0cc047f0dbe4f5f2",
+      "after": "2bfb34215f823aeb5272cd688577889be175763d680a929c032958a1e4a1763c"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/StatsScreen.kt": {
+      "before": "ab4e62c3b2f6f822c224931dbb7512af44acb5a7d95eff87ffac40c6630e595c",
+      "after": "edc25f0eca48a7dd443ed08a8565c3f07a50224be694c2c325b3b80064b9c535"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/SurvivalScreen.kt": {
+      "before": "7e6433306cd093b8974c79f87da0d3738ba6dbeeb5400fe03a3c10a5b0fe0589",
+      "after": "0d386b815b53fb1aa01aaa7fa0cdb67f23c729436efbadcebe36507321e286f5"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/TypingArea.kt": {
+      "before": "b64be3acde6106dd11858d40a85e5b14de1ddc343d2746e76b375d78708e3f21",
+      "after": "403b58ecf1ae206155667b78f027b80d963b3e35a8348b356157c9a1283876db"
+    },
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/theme/Theme.kt": {
+      "before": "f067d6cd37f9578d0d461ae6a8d762f3e8647962b900405c76b9e0ffee0b06cd",
+      "after": "4b0dd76599873f330fb65bdc7b8cc3b972c4dd3b9e919740fe9b19b3a2b0cc70"
+    },
+    "tools/blocks.py": {
+      "before": "51100b378a23a6d581bdd2778c81eacb19418c6f5a641c3e7bbba37db228fc64",
+      "after": "ca558a56ee738bc7da506b5965b2f4101711132f47cfa5e311ccd8559b82ef0a"
+    },
+    "tools/build_db.py": {
+      "before": "9746f2024459ebb57b472fe4a53826fb2bcea5280a23e701b845f66a06e28719",
+      "after": "298bc6edf220895b5e675fd14081299f810d485026574af1296cd597881e3739"
+    },
+    "tools/build_split.py": {
+      "before": "d155408672dc0030e0744189dcf0adbfe1f7707f38e21f85d6f47255ab38212e",
+      "after": "ed670379a48fe3e6d80a85049d9c717d73aa9df868cfbdf94b46e3dbc4f1419f"
+    },
+    "tools/cangjie_aliases.py": {
+      "before": "237274684caa07e0844de68e8b71bc4b1d52d1f62abbdb2c376e65d0f8f8910b",
+      "after": "765bccedcfbfeb7de2c8f90623ab0d382bdec9ca40849156a25e1eabca493944"
+    },
+    "tools/commercial_data.py": {
+      "before": "14ad1469abc55e8f966e65a44901348e10be175203cfe0bac19904b334d70c9a",
+      "after": "c7b68d02d9239ccdaa1467440b04970dd43a10e3b27f976f7cf985f3fd49071f"
+    },
+    "tools/fetch_sources.sh": {
+      "before": "b0c6ded7b60d601ea9cabede065c146b97d1c8098cfe8aadc564b794c583676b",
+      "after": "e339cb8ead403822d2c6763ea9c50ae3a1869dae015db69bf6a3556fbedcb0ad"
+    },
+    "tools/package_linux.py": {
+      "before": "8ea4012ffe6816635ac27446af863cc245f552d797544be6b9b26d828b259f48",
+      "after": "3c220ebd7419bc53efe913865378f5e87da93b4ef840d63dde1ee571f816fdd1"
+    },
+    "tools/patch_lexicon.py": {
+      "before": "ffe6b7356453291734a8eb1ad38d554955e8f1a4669c5ad02416a334f02d58b5",
+      "after": "d832398b3099db2b0ad24518b90e36a82beff7137d65369b5e287f92b228130e"
+    },
+    "tools/patch_meanings.py": {
+      "before": "954adcbeb858610d18c51db9362c8d67a2fd367ddba5ab3c34708f1b7eb7031d",
+      "after": "4a0d391ebf8fcb947b9a9faf7087b090c8f624042a152e53fabc0d420a9f267e"
+    },
+    "tools/patch_readings.py": {
+      "before": "48fb4b18c0c7e899e62b537a683cedb771f41c55f6256ea97af77b9ee4d696e5",
+      "after": "896e9e746d2b69e22ab455d2484a0a4c6a8138a8c12da870f01788f7e1bda980"
+    },
+    "tools/readings.py": {
+      "before": "3ba33244e902538e6c324eb08657d6ec773b06789a455dc2b3ef496c17490d4b",
+      "after": "c464c1fa060c07dee8cc9fea297a8d4f8644151f933ca95f3fbd60f58cb8735e"
+    },
+    "tools/test_commercial_data.py": {
+      "before": "1b2dbea3259878161f8cca697d7d2f474d4484c56b523b9deec55d3832aa6cda",
+      "after": "c62b732292f6a714e2947369aab1c9d69d9f46e2224a8155bf5063a37f0fdf44"
+    },
+    "tools/test_package_linux.py": {
+      "before": "b566564faf14e039250b6a92375603d21bc34a355c2eae8ca2a6d54ac5d70a33",
+      "after": "85c63fd2bf4fd6d494b1be61c17af0d2c78cd176392cbc70ab235f901b457ddd"
+    },
+    "tools/test_windows_launcher.py": {
+      "before": "47597e2a8bdd0e9d92d0a43dd5d0e021222e3583fd279a92977ea007e2686df9",
+      "after": "cdcefd4a9eb7539f4362eef8a20747fb067df8471fccfdb3fcc68903c56d666d"
+    },
+    "tools/verify_release.py": {
+      "before": "39849c855f3ca8fb17965171f334e281021143a431b6985c2fc56e2bddc36c6c",
+      "after": "a59513d723496b6d8dca6ae8d6fac8980ac36d2016eec124a5ade1d185f4b1c3"
+    },
+    "tools/windows_launcher.py": {
+      "before": "300b26e60bfb1214c6fed3d9f61c5666953af0a13fb355dc57616d9328af0a96",
+      "after": "2f2341211b32eba67b4e4b94c0f3c1c40603bf88269d32ba525f937a3a115fb6"
+    }
+  },
+  "added": {
+    "app/src/main/assets/fonts/NotoSansCJKhk-Regular.otf": "97c937514d645eae90415d30ba025e08a94d5bdffdc627404864f90aa0c7d83b",
+    "app/src/main/assets/licenses/Noto-Sans-CJK-OFL-1.1.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "desktop/src/main/kotlin/com/cangjie/practice/desktop/DesktopMenuFonts.kt": "87c750c787aec2ba3944ebd4cb32832ed143b91adc9e6e10569b7e973c71c38e",
+    "desktop/src/windows/launcher.manifest": "0b9fb60a4b599e543aa33d4e99c661872cdff37a74017b98a40d3720729b40ea",
+    "docs/BASELINE.md": "a6d0ae31a31dd583c975f00d7258ba568cf49325a9d7e81297cbbfc9a2ce223c",
+    "docs/DICTIONARY.md": "84a1540bafa9e616a3738294378651b2961e599befbb4801e5a55695d56b9245",
+    "docs/HISTORY-1.16.2.md": "f3a0bc1828478fafc3cbf365d49660e69085f3b3f57ec3696f287b2aad90f44f",
+    "docs/baseline-1.16.2.json": "e9f8fccc74006dbef0dc35cdf5e0a95ad133f1e5ce70e3722c8930ee2c6e6bf3",
+    "docs/commercial-data-audit-v9.json": "326dae445211da7bab120df0eb2b70ce76872f5ed29b43a2b4dc0b1a21ef2987",
+    "docs/dictionary-rebuild.json": "1d41c353bc86b7ee6be49b99b279dc7872886ffa170a48332a94ea2dcdfd1e39",
+    "docs/font-audit-1.17.0.json": "cea385fdeb844ddabcdd6f2e81f6855db285188ea2ac19ffbf7c500ae34eb822",
+    "docs/radicals-1.17.0.json": "1e7d56236d530267fb8f9fdcc6fdae364837e37aa5848eac02f16239bad73d34",
+    "docs/runtime-source-1.16.2.json": "23c1c51efb153985fa6376f1b11b9c8da6f27b77ac7e70a1b62fde3a4a43a690",
+    "gradle/assets.properties": "89962a251065d3b0608d5c45a5a893ad085627aa0cbc4a45cc7067a27906a6e3",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/DictionaryRegressionTest.kt": "99eea92aee1758dffdf1d806cd83b65f89702c82e9bc49c5713d72cc2a4d7859",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/ui/HanRenderingTest.kt": "575454b38bde8e887a25f3b239a93e755c897441c64abc131d81623c476cdee8",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/ui/screens/SessionBarTest.kt": "c6605e769e9b1729a60dbdc811046fe12e73e4e688610ddc993a5cd360c7cc92",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/DictionaryQuery.kt": "6660299f10d69fb9441e327abe1a5146b881f774bf313ec37bd0e099ed86c20e",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/SessionBar.kt": "86681640d03c55de929dba376345d215b1446ac1435dc9decd48621f49b9bc42",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/theme/ThemePresets.kt": "077999c19c17a963cbe6633aad121182916ee303a36ae251045df768404ddd75",
+    "third_party/data/cangjie/Cangjie3-Plus-MIT.txt": "4a8820e0f68cc6fa95586fd211172cc20d6de23a5e44fb451ed67563444f8461",
+    "third_party/data/cangjie/Cangjie5-MIT.txt": "cf2746abe0b37ba14fb0e735eb868d418e4d335b9040887f579da958f95ffa77",
+    "third_party/data/cangjie/Cangjie5.txt": "9ef8b462ad0f7c70463307aa81c1110d28650b9cdbd76905d0f2362a362fcbcc",
+    "third_party/data/cangjie/cj3-special.txt": "b5b0f1e69ba8438bb2a640b013f60fe0ad778a46bd8601daa3ab68f1319f68df",
+    "third_party/data/cangjie/cj3.txt": "1cd45efb3e434d625abbaa1f5017e14ebe932e5f93681c90312d265e04cc5147",
+    "third_party/data/cangjie/cj3_supplement.txt": "604c6bc71fe616b6feb9d1ecc81b2a921cef8211d542986825939a638af4eeec",
+    "third_party/data/cangjie/manifest.json": "6268be04c954dfaf945499206dc35bd90fdc2556fa99f91deafe80f5031c8577",
+    "third_party/data/radicals/Cjr5m-e1.svg": "8a53d24755b7f57a264e6ad3b69032a646e2740f55e94448ad4dc102e839b66d",
+    "third_party/data/radicals/Cjr5m-s1.svg": "62b8a77624c2d7ff1e3ec63a8b931b8bd6e117f42af07a42f548e9197686a282",
+    "third_party/data/radicals/Cjrm-a0.svg": "49f67841e6a681499c471adb2eab6b2d1a129b59afa41809adca18137839327a",
+    "third_party/data/radicals/Cjrm-a1.svg": "caddafb9c8579f4ff1508fe663badf2b2b97b64d40e16715742a55c1cf27d99b",
+    "third_party/data/radicals/Cjrm-a2.svg": "4a5c168271d489cd4effcbd09b4e3fe709d3a557f7a903d16b2c4d8dcd1dfaaf",
+    "third_party/data/radicals/Cjrm-a3.svg": "c853f8c9fb97d48f47b5b6cf64380517a4c7a6e70ca6f78c8563bc9b1a6f76f8",
+    "third_party/data/radicals/Cjrm-b0.svg": "8ea1da9e887c8e3d0e43514e34fa0b784ad5656784d28afcfff002e03ff95906",
+    "third_party/data/radicals/Cjrm-b1.svg": "64d6009821d9fb683640da3dbd43a1192c9b057cb881d7a321836d2387afa5e8",
+    "third_party/data/radicals/Cjrm-b10.svg": "daca791dbcb6fdce21bfb65be86a1b5837ddf98a37880c5b08073d78f5b7e9ee",
+    "third_party/data/radicals/Cjrm-b11.svg": "967a3f4930af72fe6705c97299da6f8c2eca48ec5082a84f8f8f4499fdd5cbfb",
+    "third_party/data/radicals/Cjrm-b12.svg": "cd87e834acf10d5f9c190db4f46fee50fa92bbfca58923efe59a6de1dfe0a9d4",
+    "third_party/data/radicals/Cjrm-b13.svg": "d99af994bec573371a93806781c7f3c4000efc15c2d6473d861f249284f97f6f",
+    "third_party/data/radicals/Cjrm-b14.svg": "532acd4254d8edc4c1cbf8d51f73bd9e9f19bcc66e317eb85ee819a64fb8b5d0",
+    "third_party/data/radicals/Cjrm-b15.svg": "495f93a8b962a2bd6be97a8099c0bb161d03522516738bca2c7b52f95ba8abb4",
+    "third_party/data/radicals/Cjrm-b16.svg": "e56c1f9df3fbb5e48ea7ebc27a20cecef98ca1a1333ef4e665c9e8b63a903588",
+    "third_party/data/radicals/Cjrm-b17.svg": "379bd322949f00298f057d280a700b1f954ed45df0d9be888f78ba7b76612c69",
+    "third_party/data/radicals/Cjrm-b19.svg": "8e5e696a2786aedbb7c3edc56fdcaff10e9117369f0c8a64b136d2a7873070ba",
+    "third_party/data/radicals/Cjrm-b2.svg": "3172b9a5d959e519582219e59b75c98d539c29c9ae3cd43b1fe6a97879c344ff",
+    "third_party/data/radicals/Cjrm-b20.svg": "c355b397896dd6757355167f58bd96bb1878ba88427d57fd0ec1ba185998ec58",
+    "third_party/data/radicals/Cjrm-b23.svg": "2d8ad3dbc6017d97bb151dbf6603758a0bb3cb17d653201804894996079873ef",
+    "third_party/data/radicals/Cjrm-b3.svg": "4922eadf4433702178995d2a1284a2fbc8d81a899bcf6399e9dbbb022b789238",
+    "third_party/data/radicals/Cjrm-b4.svg": "281dbc1fc5a5730998a420b1463592d3fab68cc8b82863e1d5ffd7d4e01ca421",
+    "third_party/data/radicals/Cjrm-b5.svg": "d6f784fe89921de5adc8bb462efdd3d1d924355fb66de3b22e834d71f4c0de00",
+    "third_party/data/radicals/Cjrm-b6.svg": "0ac62e864e071eea17f0f5770b4950622ffd23708efa01bac2e137ec9242d2de",
+    "third_party/data/radicals/Cjrm-b7.svg": "ebe171f5778810c85a375ac58aaaa0769eec00314cc63e2da7f53ddc0daf251d",
+    "third_party/data/radicals/Cjrm-b8.svg": "b4fce803403b4226d577d972fd0114c5e4345455cd5464f830c2abf1b0ba40d2",
+    "third_party/data/radicals/Cjrm-b9.svg": "246c46301940f11147e45a8f3c00475d3c8ff1487952b85edd9da74601376701",
+    "third_party/data/radicals/Cjrm-c0.svg": "dba48d05a2e1d388cc8f5373462d7d0e8845b9fb06bd547e304014439a41c4e1",
+    "third_party/data/radicals/Cjrm-c1.svg": "1ed8e4cf14182d907d030cd262742e13afcc1fed23e262cd7585a7b51a9cd2a9",
+    "third_party/data/radicals/Cjrm-c2.svg": "02b67c65b41e10795f5e58635af76e06a4125c7c2b07475dd8fd6de1a941a4cc",
+    "third_party/data/radicals/Cjrm-c3.svg": "e6044eb7ebb59d0b54644a0f3e0cf3812f68e928e77b0f5a5c10735152c4d72a",
+    "third_party/data/radicals/Cjrm-c4.svg": "5ea3e4fc377ccf4db33c6240d0b5c409dbd536cf8d1f51649891e9b36bbbe701",
+    "third_party/data/radicals/Cjrm-c5.svg": "61e248ee083828750c35a47d895320ab3e6c5964e1a3e65185a0f7a6d1af5050",
+    "third_party/data/radicals/Cjrm-c6.svg": "d9f2b6949c8a92205d7b58a47d10f98d8220790803f78e44c727e65697e9c7b9",
+    "third_party/data/radicals/Cjrm-c9.svg": "d77eceb1aac32139cfa6fff3d593036c2d6d99d9a1c1e82c8e0a9804fcaff1ba",
+    "third_party/data/radicals/Cjrm-d0.svg": "d5849f852f79fde99c6fe0dfdfc696a66f734019edeaa3380fd16320ed0fde76",
+    "third_party/data/radicals/Cjrm-d1.svg": "871b7b328d9a40a08d27fe5cfb6c078e96dfe2764ae8e5cc60f60ccc77f3cdfa",
+    "third_party/data/radicals/Cjrm-d2.svg": "e992bce18782ac77fae77c4ff02a48a3f82df51f314eb4a94a7036ac139f9784",
+    "third_party/data/radicals/Cjrm-d3.svg": "03f2975cee4872bd9109e977d22678df04a08cf3092d0a1b14dff65e8f96b81b",
+    "third_party/data/radicals/Cjrm-d4.svg": "e7270cd09accfb6ef8b03a1bf2aa62fcef5677087a13a593ef02c35cd508682b",
+    "third_party/data/radicals/Cjrm-d5.svg": "45d0dc6863a02a967ea01feac53b55092f460de2f49fd04ebff1b4dbabf32851",
+    "third_party/data/radicals/Cjrm-d6.svg": "48020788257addf9ec9e9549caf13ae4583404a23851d8925a96dca9bd4267de",
+    "third_party/data/radicals/Cjrm-d7.svg": "9a2d620cbc58bea0fc2958b7ef9fc5629ddf6ce1234b75520a4bcb5c59a5d333",
+    "third_party/data/radicals/Cjrm-e0.svg": "3f5dad99916f741a1ad8853da18afab111a91a80f5dd8653e1b9457818542e33",
+    "third_party/data/radicals/Cjrm-e1.svg": "d852f508f21e01077a6f7e39f0b69d26aaec53d0105e9d7108672085e31eff4c",
+    "third_party/data/radicals/Cjrm-e2.svg": "934a6575d7227de39b4eb90d52a8196e4a0f96fa1a0b8c995a2b9a52c3535cc7",
+    "third_party/data/radicals/Cjrm-e3.svg": "9ea7d470dcb5b81bef2527db9112833ce38269432df0f830101e7e059a8dd0af",
+    "third_party/data/radicals/Cjrm-e4.svg": "fd9e0e608c0665c6a3102ab2ca4eaeeee444858b2c8a1ffe5ded05217b4b1f6a",
+    "third_party/data/radicals/Cjrm-e5.svg": "3f74b17fcbe7abe255dd0746294a7167cff25c6b0628efec7593a58bf05f25bb",
+    "third_party/data/radicals/Cjrm-e6.svg": "82e0cbc1fa8c1cb0b35d6fea926d0d4ce8558e1c75bd9b86c432edb627f59839",
+    "third_party/data/radicals/Cjrm-e7.svg": "53864bdb0324812771d77bc4aa651f8e0c9d4c4b98857b0466a2b141dbcfed5e",
+    "third_party/data/radicals/Cjrm-e8.svg": "7be3e45c0c3ad2d8fc0c54022cfbd521df3f2ee9e7725f3fa6c2c736a88efa70",
+    "third_party/data/radicals/Cjrm-f0.svg": "815877bfda40104ef34eec60a9141cff30906f88502b3e735fe89b3f1f8c214a",
+    "third_party/data/radicals/Cjrm-f1.svg": "1582cc43dad4b7edfb46e2f2f3aa9f84087137063efec5465bd37bdbf9d438fe",
+    "third_party/data/radicals/Cjrm-f11.svg": "7e1fe27d8577f94f3c5d444c932ccff54ebea0785cebc58c8230fc254c8cdab1",
+    "third_party/data/radicals/Cjrm-f2.svg": "2cfb856da6c82ae66d19bd65e201a93dca2aa06ef3a04198147bba7cdc2e86ec",
+    "third_party/data/radicals/Cjrm-f3.svg": "3dc507271bd760d0c277a5c82f7855f68d5b9887eb6abb9dd28421703f917f82",
+    "third_party/data/radicals/Cjrm-f4.svg": "bb379d63571dbcdfac1b7b742efdfd26d4974635b402401bb4e3a99ed5141072",
+    "third_party/data/radicals/Cjrm-f5.svg": "85215d942e785c7ab74b821448ea231053db7d3f135d61c91214cfaa49ce3f5b",
+    "third_party/data/radicals/Cjrm-f6.svg": "ebf200858a0630fbd645fc476a9e34d88024cbd45e947f26f1c94e08bad778a7",
+    "third_party/data/radicals/Cjrm-f7.svg": "1d6e4dedde24e3f900bd739183f4786335f886801f2b1885711a332b8963ee6d",
+    "third_party/data/radicals/Cjrm-f8.svg": "33f95e726145216535f7607f912853b02d92cda7a382b69a8818bffbf3aee8ce",
+    "third_party/data/radicals/Cjrm-f9.svg": "34e57965d1893e0edd1fe01a64e8c5030d8102b3157e614a3b0a07d90ccf3a92",
+    "third_party/data/radicals/Cjrm-g0.svg": "30470438c50b4379434bf8cc752bc0b522867b3cefa49b46d759a65410c6b4d8",
+    "third_party/data/radicals/Cjrm-g1.svg": "a9c9afff310ca4444c12627b7bb1add961e0847dee7615afc0fa3a593979c3b0",
+    "third_party/data/radicals/Cjrm-g2.svg": "21d9f86125334c2b4431f5ae8e78fccc533e139cebe745e44eceb39adbd063ad",
+    "third_party/data/radicals/Cjrm-g3.svg": "da77cdd672cb22eaa0b68e84bf197845e814ee651d60a3725773497987f62490",
+    "third_party/data/radicals/Cjrm-h0.svg": "20350f5b5edb246e7f402b693b3e86f6b83a6efb300f57053b9db56f055e3c58",
+    "third_party/data/radicals/Cjrm-h1.svg": "85e3e25bd9b16e2c85aea4bd5e79f124e963367842b60095b7fbfac5d2efc1b7",
+    "third_party/data/radicals/Cjrm-h2.svg": "ce5e3e89a1138071d210673d70a09fbd8c1475e101437fe6f0cb0fefd01f14fc",
+    "third_party/data/radicals/Cjrm-h3.svg": "5637a0e9d8440f86ccb2e384726d1ab429c64f6f38ece67ce410352c2b0da90a",
+    "third_party/data/radicals/Cjrm-h4.svg": "3db272f1fbeec470464253eb9a64f0e7055d2f19bf5bebd1c1e3df22a58a3b06",
+    "third_party/data/radicals/Cjrm-h5.svg": "3630235ba749b26e2613f967bad58b08919efde11b86aa6b91b2ecea5899780a",
+    "third_party/data/radicals/Cjrm-h6.svg": "27073f02efe5886f338ae84c2941a20ae4b8512d2ad4bc47c3ddcfa520da03d2",
+    "third_party/data/radicals/Cjrm-i0.svg": "fbf1a38d5f03dcf5db1a4d7d5d9569e54587407a4a4df41425e995d68c0d3c9c",
+    "third_party/data/radicals/Cjrm-i1.svg": "8fb2e9d7dd2fe2d9b85c8a0fea0e4e8bd5a158f6cea47cea0532a426fc90d28b",
+    "third_party/data/radicals/Cjrm-i2.svg": "e86afc55ecfcfd2b01d34cd9a0ff3abe683ccb3c6e94a751a8e81daef5f5de6f",
+    "third_party/data/radicals/Cjrm-i3.svg": "c97d6fce99f7cbaf34041dd15be4f788959cad4b8452f470ce237a656e9900dc",
+    "third_party/data/radicals/Cjrm-i4.svg": "a2fab53d8147e6cd665fd059a9abbc7f1e22c2826bbdbb27544f6f32faa919fd",
+    "third_party/data/radicals/Cjrm-j0.svg": "e6feba55ac9a25c1b359d4c0dbb18decd9b6911a74304a3b24fa09e9758b3006",
+    "third_party/data/radicals/Cjrm-j1.svg": "33068069e126554f6a1f1f1b8cad8659774ca9e5dae269979548f34d6a305a13",
+    "third_party/data/radicals/Cjrm-j2.svg": "bb81d7a76cf412780f8b71e542b570e9579053b58ec1db11f7509ccdde548638",
+    "third_party/data/radicals/Cjrm-j3.svg": "90d5dae6e81e32d6649eba949261d9706f3f981591c2490e06aeb290c7d61630",
+    "third_party/data/radicals/Cjrm-k0.svg": "5481b17b6a4586715766529f2099de6a0cf96aaa89c56309fca87bb79775f385",
+    "third_party/data/radicals/Cjrm-k1.svg": "33ffaaf093f161ccf28abc5be51bf15a39a480921261260a95817849c9e1641a",
+    "third_party/data/radicals/Cjrm-k11.svg": "6e2afec5678fc6637a2b187e6cbcab6dbb600d84c0ee4a44bf9b6c976d635fb8",
+    "third_party/data/radicals/Cjrm-k2.svg": "d3ba8786156be7c049c1aafb5a5716705887cb4b320238650a0a4ff762b3b2ea",
+    "third_party/data/radicals/Cjrm-k3.svg": "4ef21060fcf702d8a85e8e10e6f55b65c2e73cd707c2599492038fa445740056",
+    "third_party/data/radicals/Cjrm-k4.svg": "5f83183695ec431d10d45b1b382ab07bce67b963c6338057ed3dc32f0414f8c4",
+    "third_party/data/radicals/Cjrm-k5.svg": "e241176586be0566b92e3cd5f6ab6f47e4e4955698b7e1238ce328202d9cc8b7",
+    "third_party/data/radicals/Cjrm-l0.svg": "1e9c65c27dd4352805efaed0fd507089a503111da0b9bdca726e03f05442176b",
+    "third_party/data/radicals/Cjrm-l1.svg": "43d7cdc29e4ec9caf102aa86296aec8468f57bf2e22a8901f731951c976cd8f7",
+    "third_party/data/radicals/Cjrm-l2.svg": "6e4d1f2205faa879b4b338335d69e3eb01846a2e18a1aa73732ee35d8f81b3b5",
+    "third_party/data/radicals/Cjrm-l3.svg": "47e1418d1e4ff824fc7b40d38ce41ede047d564257c9d682f1d0e534e8dfe99d",
+    "third_party/data/radicals/Cjrm-l4.svg": "e7ca647c049c706c15b5776825c4be4bb8e47413c5c74d7dc80e245d824345ca",
+    "third_party/data/radicals/Cjrm-l5.svg": "10008890d79c621bcafda5d3340bdd79c642e43cae0ccfc2fb031b8cf088cd9e",
+    "third_party/data/radicals/Cjrm-l6.svg": "a1b41176fe6eb7b03141aaf3928f6014953b9e0db9be46e28d591633060fa1ac",
+    "third_party/data/radicals/Cjrm-m0.svg": "c8474c596dbcb6ec4f092381035e34f2eef12678d6d2aa597bf61a5e08df0b5c",
+    "third_party/data/radicals/Cjrm-m1.svg": "6eafe79b834d3a63f6e0ed8fce9dad4dbfc9b50b629a19a0981d21bd751f080a",
+    "third_party/data/radicals/Cjrm-m2.svg": "724dd308829de92b2f5316b6377aa7c42beb175f691b0303e5a4412432a96a09",
+    "third_party/data/radicals/Cjrm-m3.svg": "69001a4cf2d81974906814cc1a043d9a1c29940e26624ff22909239425f44e17",
+    "third_party/data/radicals/Cjrm-m4.svg": "40af05d6fb9bcd7adf5f0c85c340395297f22f8cfe67b5f302e863a62cf5c652",
+    "third_party/data/radicals/Cjrm-m5.svg": "0315e06ce5ca0649c890cf65b8cbf6f6312ac5b38ea1e519d5b564977b27a7be",
+    "third_party/data/radicals/Cjrm-m6.svg": "89c73421c4452fc3f326fba126d37b6e47b571109f9e8876f67581bdebaea072",
+    "third_party/data/radicals/Cjrm-n0.svg": "ae728af94175002742eceb0a156c8a4faf250f96b112086373f58286bda38f54",
+    "third_party/data/radicals/Cjrm-n1.svg": "34d8d148fd9b376c8d731c2f1acf4db311cdd6a61246680253c5f9bfa88152c1",
+    "third_party/data/radicals/Cjrm-n10.svg": "0240ba9375b9df7da6e614fb88a7dac37d61fa774f696b6bb740ddb8c0236802",
+    "third_party/data/radicals/Cjrm-n11.svg": "03dcf183919a83c6e91365f3d15b78d7a567a9ec977e9c0645f8fcf7c65b5bee",
+    "third_party/data/radicals/Cjrm-n12.svg": "f70999fa4c85b546c4cd9f115b48e7ea7cc291a032e07efff91b05848d1febca",
+    "third_party/data/radicals/Cjrm-n2.svg": "3ac5abee65612d7a3b4ee6ff048e80e78cc5a3318a3d86e21b19c0c801cd3849",
+    "third_party/data/radicals/Cjrm-n3.svg": "586145cb0e4baee7d59ead82525253f8d81c53eb1dd8c43f52e0db586c831160",
+    "third_party/data/radicals/Cjrm-n4.svg": "57e896a3f6b00d7c2f01c15604cb70f4041e7f2627e36fb689d575beaa28f4a3",
+    "third_party/data/radicals/Cjrm-n5.svg": "4920b990f5dd028f2e8f5375a162bfc6f43a7179463bb40d05951b0057094682",
+    "third_party/data/radicals/Cjrm-n7.svg": "e5fae867121b2e6c10ead0efcd69464fcdc9f1bb1478299243f3813cca72eee0",
+    "third_party/data/radicals/Cjrm-n8.svg": "1af6e196e6c23e35be978c3423ffbf2a484811f63d61c3d488a1243adc98c6b9",
+    "third_party/data/radicals/Cjrm-n9.svg": "e31482fff738a615389a46f6d0da5002e9e52f3a55b539338ad51f0703d7bce7",
+    "third_party/data/radicals/Cjrm-o0.svg": "c6eeaa773d883ab6ab59f14b610529d12bf18896ce44f8910ee39a376d96f39c",
+    "third_party/data/radicals/Cjrm-o10.svg": "2133658bddac6ab94328aa2e38675418825c2e29bb36d2a198a60a89aa387056",
+    "third_party/data/radicals/Cjrm-o11.svg": "df1a455cd91b9b2040ca61bf5060c5c88e498778f66843281b3986599c8ba5a7",
+    "third_party/data/radicals/Cjrm-o12.svg": "8db5287fcfe5d4a4c3dce285075a2f9a469ed595e37008119a871c91e1e9dc18",
+    "third_party/data/radicals/Cjrm-o13.svg": "99d29a89d6ac9a204907049dd9ddb5184fc15ec997cc2aab8e8c49c02dea6d2e",
+    "third_party/data/radicals/Cjrm-o14.svg": "f7aa05741b83b55b7550c55e4d01d86499ec4b80e1ff2899619421a93d4ad162",
+    "third_party/data/radicals/Cjrm-o2.svg": "1bc69d9e80a833efb8c51d3ad88a22eda517309ab5eee6064c3ba785022d19aa",
+    "third_party/data/radicals/Cjrm-o3.svg": "f32ebb081b03efe84c95af66a04156c409437248db994f7081fbefba52f6dcf5",
+    "third_party/data/radicals/Cjrm-o4.svg": "1016a9e954c4ea4b5a4ce638fca19fbf556152cb7d814564d37adbb137d85565",
+    "third_party/data/radicals/Cjrm-o5.svg": "80cdbdc6d58101375febe7dad0dbff1099b71ae99efa5c707a4b3c07e8e7feb1",
+    "third_party/data/radicals/Cjrm-o6.svg": "10991b07c5f044ef8700d84591e6f1946ff3852968226734763c86b2b03c1508",
+    "third_party/data/radicals/Cjrm-o7.svg": "f645432eb08e8abeac1e407bed0a46a7cfa8533067387b6cf8687d424a449732",
+    "third_party/data/radicals/Cjrm-o8.svg": "c40b76abf2a33791f47988e2c6f5e57e4f38ed0463902a2e65665115b5f5c47d",
+    "third_party/data/radicals/Cjrm-o9.svg": "c9bd3aba5e7775ccdb09251b8cef85b287dae53631e80b61cb58604c61fe27f6",
+    "third_party/data/radicals/Cjrm-p0.svg": "bd0b9c16347b536923361841022b8381916239ba9841663cd929888d12c462ed",
+    "third_party/data/radicals/Cjrm-p1.svg": "af59c10b0beb58c1c14771e6ae4a92742b89a6c4420a6df3974597bff5b03799",
+    "third_party/data/radicals/Cjrm-p10.svg": "ddd5004c94ad418b78b058c82533670fa5f6f9a450b1f4c65a091a5d932b9c24",
+    "third_party/data/radicals/Cjrm-p11.svg": "f804f8ea46da3d4c1f3482f41c1af0ed0f635ce9891e442f44923e97f9711531",
+    "third_party/data/radicals/Cjrm-p12.svg": "dbd87e2f6c8f853625e58f2eaeda792d624cb0452aaf18c5bb2d02c3f48889e6",
+    "third_party/data/radicals/Cjrm-p13.svg": "dde69e084dbdc011789b606858e39a5479181de7ba87cd7bb75a3ef0d2ec7b69",
+    "third_party/data/radicals/Cjrm-p14.svg": "e7e2e80bc840b1e5d9141f28e6262e42aff1a664f882d4961abfbc5ec44ea623",
+    "third_party/data/radicals/Cjrm-p15.svg": "0a6f8f7afebf703f6e707d2d3baec81d04acdea6fe6238f8f22c7e34953521cb",
+    "third_party/data/radicals/Cjrm-p16.svg": "185cc257becce072031b781617ba6568e7cd43841142d69af85b147e41689dc0",
+    "third_party/data/radicals/Cjrm-p17.svg": "48fb794ea5de2d4aa035a53bc02b5c3b0aaee437b45c5847ceba94628bbbb45a",
+    "third_party/data/radicals/Cjrm-p2.svg": "f8101b7ed075bc1b450f6e9bf8c0e2b721300eefcd3077fa529196c857cfdeab",
+    "third_party/data/radicals/Cjrm-p3.svg": "e1d129716a142a6f48a9e6ba09d3199c8f61c16f538e823966abeaa2fd204bab",
+    "third_party/data/radicals/Cjrm-p4.svg": "19b0d83fe2ce2025dfad8531520ffbf98e73f813be103befda13ae43e2317dd3",
+    "third_party/data/radicals/Cjrm-p5.svg": "330ad41e37f691e0e296fb86350eb2d6c9751f3c6552adc86ac642d64412a625",
+    "third_party/data/radicals/Cjrm-p6.svg": "9b57dbbfd2a0ade43ac191af22bfbc016ff7b6e43e9baa644b2c6d4536ad66b2",
+    "third_party/data/radicals/Cjrm-p7.svg": "d045bdd9fa8bfe695df34f0daeda023263a0cfaf1c4810c7e4463a8d95f665e0",
+    "third_party/data/radicals/Cjrm-p8.svg": "29966969c56bb1e60cf090c3472890014a85f6677b70119c9f1db984c0e8d7c6",
+    "third_party/data/radicals/Cjrm-p9.svg": "d81cc78f9d7843ad9fee97209f4d5fc95773516d84e76c23177780fc1f839842",
+    "third_party/data/radicals/Cjrm-q0.svg": "54bcbe506128f6bbade9388a64bc16f9d013e6afdf96b7354ea24414e16d81a9",
+    "third_party/data/radicals/Cjrm-q1.svg": "4f8a386f89d0122c30574e73c1eb17c1a49d92a685e1bd9a40bc4cdc203f84ef",
+    "third_party/data/radicals/Cjrm-q2.svg": "22a298f5992cee8958ff497948084953867f72dd8d3c4f3b2df69489b87256c2",
+    "third_party/data/radicals/Cjrm-q3.svg": "7fa78171ce11eba7b20e1e5190fa96ee500ac0f20d50902722a5469980175c30",
+    "third_party/data/radicals/Cjrm-q4.svg": "cd36c01f4df510c57e5558af0a9cb416d5d392851238cb2f02df94ccd81cfa6f",
+    "third_party/data/radicals/Cjrm-q5.svg": "f832c11d7dc5231e06e616776c5f916c4ee5e437fcdccd96087ed4eb5b913237",
+    "third_party/data/radicals/Cjrm-q6.svg": "24bc80a6d7346400dc95516e5df774188f19e0e28e09d7266f3cd0c9c7123850",
+    "third_party/data/radicals/Cjrm-q7.svg": "f6708bd0a5dd32deb54c5dad2b6286b8ca271fa8e40aa8148d57ca3c2951f865",
+    "third_party/data/radicals/Cjrm-q8.svg": "1a342cb0e37b82b20ceea90596868c834158f50f6bec94a6be6e6a1e8bf659e7",
+    "third_party/data/radicals/Cjrm-q9.svg": "04b99d60020c0f688cca768fda09cdc788fd3f76ba4931449e8ea55105d70865",
+    "third_party/data/radicals/Cjrm-r0.svg": "39987da9d8e3dad0fcf0ed1b387c039b71320c5f697c4b2eb837420d0e555453",
+    "third_party/data/radicals/Cjrm-s0.svg": "f4eea51c0a5c3219c798bcd163082714b28cbfc4aeffbbb33900251a268dea9c",
+    "third_party/data/radicals/Cjrm-s1.svg": "fce29cb51b239457fc03b285404b5693a7413927795d81063eabcb04157c3a22",
+    "third_party/data/radicals/Cjrm-s10.svg": "761ece98abe1ab02a7043d3f6db6ba93e1ce72ec0f442acc1d92f3bde408cdc4",
+    "third_party/data/radicals/Cjrm-s2.svg": "69a78152aca4856959e58d473cceb6d27721da836534134370be5a5d155a23bf",
+    "third_party/data/radicals/Cjrm-s3.svg": "1c27eb9a42aebc41df2b85c91f7aced53f12ddf22aa7624000f04b3c23e3186c",
+    "third_party/data/radicals/Cjrm-s4.svg": "0df83efac3ca0e54615d9f708ad6c5cf5818e68daad931511ff923a78c095649",
+    "third_party/data/radicals/Cjrm-s5.svg": "a6f2dbe18ea793633b2b421fb56a5fc9f6d799ba292f5e50146272688281e4a7",
+    "third_party/data/radicals/Cjrm-s6.svg": "bc7b8662bc29e2f2aed1fcb7ca6cdbd3ed1f43cf14aeb42d068e0e21e0bb00e0",
+    "third_party/data/radicals/Cjrm-s7.svg": "992d1eef2602b28cc08d53b966f27ffd662136b3ee7f57b215ced0dfd25704a1",
+    "third_party/data/radicals/Cjrm-s8.svg": "e9aaeffbb719af2bacb495b38fc171ffdddb29c3d3b6f8811493f92f12c3ad12",
+    "third_party/data/radicals/Cjrm-s9.svg": "6973e3c05c715ddec0bf4ca859a3b958791fb6dced43a4cead473098e3ea0480",
+    "third_party/data/radicals/Cjrm-t0.svg": "a4f07cc70cf168cde0bda9774843ab7f524f07a733ea4f7183127897971068c8",
+    "third_party/data/radicals/Cjrm-t1.svg": "2f4622d8cddf2fac57a5059d582b7234dceb89bb1c1bbee5a0f156db2a599b6d",
+    "third_party/data/radicals/Cjrm-t10.svg": "3a20ed4ef3d14ab93aee4b9093da5c4f52653c6deae02b0a2b86d3de2e89e6b4",
+    "third_party/data/radicals/Cjrm-t11.svg": "960c1cc317700623265685cc0b5434d0eff31c53a446ffb65523dfad4a3e9330",
+    "third_party/data/radicals/Cjrm-t12.svg": "39da32fa04dfc6dab266b9d289a835cd91c94f9c0f9c220e6e77bcd955f46052",
+    "third_party/data/radicals/Cjrm-t13.svg": "1c7b4a02a9c0afdfcf8bcc7c2641f24bf37b583678ad5e8d57fbfe44b6a50503",
+    "third_party/data/radicals/Cjrm-t15.svg": "8ccbd04dee89ceeb9f8038dfead29de0a4e2dc574b903d028446f492d590125c",
+    "third_party/data/radicals/Cjrm-t16.svg": "d74701b1226fbf797781426a86b67b3c6550cc847c797e514a8f6de407e2f0bc",
+    "third_party/data/radicals/Cjrm-t2.svg": "d87f1970919e30e144af04f98ba892d9439aa5f21c31b615b683034afdda2c46",
+    "third_party/data/radicals/Cjrm-t3.svg": "7a2e3c26dcdaacdf7a18b8856c414a0abfa88dd1409dfac3319b5a45fae7082c",
+    "third_party/data/radicals/Cjrm-t4.svg": "9db603c16c560438e9d171c5e1d978a9dc731178f2d43bd2f3e5057fe0a36b1c",
+    "third_party/data/radicals/Cjrm-t5.svg": "47642c0806c76b61c928819f3130e8583789168f063414c715fa1d92854ee7cb",
+    "third_party/data/radicals/Cjrm-t6.svg": "d68639de2ba183d3aeb1dc972b6f62d276792b12c5957020a22df12354a5a1f8",
+    "third_party/data/radicals/Cjrm-t7.svg": "6e56b770a1c228493a699c4d2e03ab223cc29b2de8b21cb1d0e42eeb4c82283c",
+    "third_party/data/radicals/Cjrm-t8.svg": "52b0eafec367bcb45e2036abcfaba28abfc44110869723fc631c3b42e683e0b1",
+    "third_party/data/radicals/Cjrm-t9.svg": "f4bc002191532c7c3253341ea7f9cf46011526844f5fc7ece8a3e8473cba8a60",
+    "third_party/data/radicals/Cjrm-u0.svg": "5ae354e5da4f65d38eb9d83d9ccc3936ded52d7dcd22908c3801402abe2cdf98",
+    "third_party/data/radicals/Cjrm-u1.svg": "351931e27bda83acd08d8e86a80bee5f1f282c21a5b877b682016843430323c0",
+    "third_party/data/radicals/Cjrm-u2.svg": "baeeaf28cdea83b2026529f025b826b7aee73943245aed7a7e6c738ef16a9894",
+    "third_party/data/radicals/Cjrm-u3.svg": "b132238455df952c66ba6c01412c75fdb3353eef25137204fae797fd30a661e6",
+    "third_party/data/radicals/Cjrm-u4.svg": "73333d3c074534a8143aa953449dadcc19773a59160fb734a87ad0a43ce8ea95",
+    "third_party/data/radicals/Cjrm-u5.svg": "da3520ca6f2677ce0cbafb5a96ac58ed4ba20e142950e6f66007eaa28c389f1a",
+    "third_party/data/radicals/Cjrm-v0.svg": "add54f7b999476ceef9ccda5e4959c1eb52dad95546c926d400dac70ca0fbf8e",
+    "third_party/data/radicals/Cjrm-v1.svg": "b94b1fa9db03cd97c6f28a8e75b24eadf8e60d2d994d35b041ca26f4246b5184",
+    "third_party/data/radicals/Cjrm-v10.svg": "a5bf9c69da036dd1d46c7e1f1f91386bc36b08df06f64b3249d37b98f8ac5fcb",
+    "third_party/data/radicals/Cjrm-v2.svg": "16d8d50777120c3719a3fb15113ec4f19daedb1c1192118b56089d80bb07554d",
+    "third_party/data/radicals/Cjrm-v3.svg": "ef86644b898fcc52bbaab3a954a1455b3c743d03ada6ddcc8a42b6f41b76f11f",
+    "third_party/data/radicals/Cjrm-v4.svg": "e31e7dd8b920a4666584191d6255710830fb6db1a5b4daa1f644cfaf5a307d4d",
+    "third_party/data/radicals/Cjrm-v5.svg": "29fe4a4c5af67c36629712639f78a101a50886bfc9ee2f6d500f3de7a89f8379",
+    "third_party/data/radicals/Cjrm-v6.svg": "7f18347dc90695872efe4d3f61c530b49217c2cd601c8e3f3694c820452d85e6",
+    "third_party/data/radicals/Cjrm-v7.svg": "d0d54530a2b2c0b6fec2d1e52dfaa25fb4de030bca7949218a207530663f048b",
+    "third_party/data/radicals/Cjrm-v8.svg": "78a14136079a746968d76bee2780322e944ca8933ea2f893d8813fb4041705aa",
+    "third_party/data/radicals/Cjrm-v9.svg": "aa5b72b339b50a7fe822a61050f2fa39c4de80f0668ee01c3810e4957dfe95df",
+    "third_party/data/radicals/Cjrm-w0.svg": "bd41065756e183716a174593f2fd3282f1677a403564d4db4a4fff284da36f35",
+    "third_party/data/radicals/Cjrm-w1.svg": "8c44a44a4264a07030ac2458c7ab7f10ede647402718b1c3b85cf501b42f9d0b",
+    "third_party/data/radicals/Cjrm-w2.svg": "e5ef127b84b899d49c2df13b0f827f1943a220ed5469b77a2b062c6b881141ba",
+    "third_party/data/radicals/Cjrm-w3.svg": "d5d573d5cb2a0085c4eac21424953d22bfccb4bb86d30396c34dd89ce11a9746",
+    "third_party/data/radicals/Cjrm-y0.svg": "ccb0ce18847328ccbf15f1159d89839927ab6269343198f794b38b51c3453d10",
+    "third_party/data/radicals/Cjrm-y1.svg": "a60ca04e9a55e4416b278a73d18ea3ea88b15cc08254df609af24dc8a3b668a1",
+    "third_party/data/radicals/Cjrm-y11.svg": "164004f1f57296d89d48b4f373d32ce8f06aa947265fbe4fa4a49d47564eabd6",
+    "third_party/data/radicals/Cjrm-y2.svg": "8f73cbfbe8ac1f0afbda6473e0fc39160624de25ed7f84eeaff81b283bd54788",
+    "third_party/data/radicals/Cjrm-y3.svg": "9398466760382f563ff104264edd6fe36f4e05bc9cb8df0b6f75760670676961",
+    "third_party/data/radicals/Cjrm-y4.svg": "babced5457dce236ea7b2b311a9849469f8e4b067ee05b4bc7e3a8a366ea7cf0",
+    "third_party/data/radicals/Cjrm-y5.svg": "356d8ebc854858baf80f31986f27c57e76b4cf0f6db975ee82e988ec8216cb92",
+    "third_party/data/radicals/Cjrm-y6.svg": "86659406f87112c2edc279d9f5c8fed22ed13b504eb2b13c57855778ff2e02cd",
+    "third_party/data/radicals/Cjrm-y7.svg": "1e1b7b8e60bdfc374bcf4a3a1912586bb2f6de832b41c539eb6280c45293c3c9",
+    "third_party/data/radicals/Cjrm-y8.svg": "1b8842573ec36309bfbf0f819bc5211858a2eab6d86f4417a5c09aea39e80bbb",
+    "third_party/data/radicals/README.md": "f1c7fc3559fb432ef45f62e8e86912f3a734cfef9e33a852fa0a0c93d02fd6e9",
+    "third_party/data/radicals/manifest.json": "7c02f4b03988f225bebfce1f903d7ea71f6d1a9548fb569555465843a7873df1",
+    "tools/audit_dictionary.py": "ef9517e7b7359333a4ae2da43af94fc31b8dc3924a1e35ccf9a3ad8c0ad5aa9f",
+    "tools/audit_fonts.py": "ad4adc8c666f783b690329c17ac189d12b1d9c041deb597a99d6863006c91619",
+    "tools/audit_radicals.py": "471ac81066e9a7ac10a4e09b218fa674c21744a26ad6e35ea12fb3e3afddf293",
+    "tools/code_tables.py": "f741a43d89d36067ae3a717c50343e4e67d6c896240f9ca5460724c200c4867e",
+    "tools/compare_dictionaries.py": "d7d79ae15461295ba1cf3d56b0b69342a977e30a1c146414ffee768cef261c76",
+    "tools/rebuild_dictionary.py": "665d64b2e434d5820b34fae2331573b791fdb1a1313cfe29433a46d169f03757",
+    "tools/requirements-dictionary.txt": "6b7dea12d49ec8fcd74e2eada2b38a36659203b902031ee48153212faf2d6f62",
+    "tools/requirements-font-audit.txt": "4e72af5c8e374afffd4b708b0c134c9c5de973e87ff8bc11d894ebce0edfa812",
+    "tools/requirements-icons.txt": "d2f4b06de901c0724da12240ff2db97a32f879f7ce9d8141aa4e7bd418696eda",
+    "tools/test_dictionary.py": "c7e3af27a8dec1e2c46e3319a971cb780b2faf6a2e663bf582ebaba323bc83a9",
+    "tools/test_radicals.py": "c3705b1becfe11cdafb3097bbf699f185100aa849e190709cb2367a450ade81a"
+  },
+  "removed": [],
+  "unchanged": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "PRIVACY.md": "347235b5e623205cc0ddcc5d67def43b83193b157d44b1397c2a7badfe32ed5e",
+    "app/proguard-rules.pro": "fde2144a8cbf31b7e914cc5d74604b5f3d97ca78a7547bfe7fe02874027ff543",
+    "app/src/main/assets/fonts/plangothic_p1.ttf": "550b5d0775b15405946b18f4843df439a51e69508d7e6778d94c1f7a53dc5ad6",
+    "app/src/main/assets/fonts/plangothic_p2.ttf": "681933370adfe0fc7253f77735275a82fea09fe4f8adba907bdeb46c110daf8f",
+    "app/src/main/assets/licenses/Application-GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "app/src/main/assets/licenses/CC-BY-ND-3.0-TW.html": "04e6ef69a223b6e13c93c97a918ad5fd0dbb9fc34ae307f4449ed264e2d4108f",
+    "app/src/main/assets/licenses/CC-BY-SA-3.0.txt": "3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f",
+    "app/src/main/assets/licenses/CC-BY-SA-4.0.txt": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "app/src/main/assets/licenses/CHISE-IDS-README.txt": "1a77ce743b5bd2814e748599587b7792992ec7413bcc824336bab14f07c9f741",
+    "app/src/main/assets/licenses/CJKVI-IDS-README.txt": "810382e8b554a6adca612e915191cd031b9bb02121c12aa3387131af57ea46de",
+    "app/src/main/assets/licenses/Cangjie3-Plus-MIT.txt": "4a8820e0f68cc6fa95586fd211172cc20d6de23a5e44fb451ed67563444f8461",
+    "app/src/main/assets/licenses/Cangjie5-MIT.txt": "cf2746abe0b37ba14fb0e735eb868d418e4d335b9040887f579da958f95ffa77",
+    "app/src/main/assets/licenses/GPL-2.0.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "app/src/main/assets/licenses/Noto-Serif-CJK-OFL-1.1.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "app/src/main/assets/licenses/OpenCC-Apache-2.0.txt": "b534e465949558eec2597b04f5092b5e161236a68dfbfd04d547592ac3964308",
+    "app/src/main/assets/licenses/Plangothic-OFL-1.1.txt": "e564f06d018e7b95bc3594c96a17f1d41865af4038c375e7aa974dd69df38602",
+    "app/src/main/assets/licenses/Unicode-v3.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "app/src/main/java/com/cangjie/practice/CangjieApplication.kt": "f13e89275077d638f3fe2a75b0c4c30ad2f02f7bf95704a5ec9dba24e305db24",
+    "app/src/main/java/com/cangjie/practice/MainActivity.kt": "361ff0979b5c40e8d146309f43826c9bb50f2e63a0748bfddc6f6e5c5954e827",
+    "app/src/main/res/drawable/ic_launcher_foreground.xml": "c69d5f8de792d57d5e5372773a415ad3485a55ee30ff0227855d7edb7e876450",
+    "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": "142f04721944d38d85ed7df11ed1643c1723a3a16df6cbf476d509142a3983fc",
+    "app/src/main/res/mipmap-hdpi/ic_launcher.png": "89945d73145c4d7abb6815203a01ce0443f4b8f9cd843cf5c2f11a93f477e1a4",
+    "app/src/main/res/mipmap-mdpi/ic_launcher.png": "72e9f6e853d680ab33cf798c6bc775482abf5678608f0965c6dc9ab8d3a6f981",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher.png": "1f6690f922bac2594180f5fc0d5f8d39c721f3601c6551e98f028b7c597e2180",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher.png": "7db0480cefe2461726a20ae6a2282c0523fff0ae821673ee72a5ea174752c7d3",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "01d9da09559246aaa47dd1f7a08a0f369bac251e926d4240f1d56d62628cb802",
+    "app/src/main/res/values-night/themes.xml": "856e69d261e45a9b2347c4d17d7e6a16bff5b04f6cce0bb1d103a6c1e531a0f3",
+    "app/src/main/res/values/ic_launcher_background.xml": "4665de889c37c816eefb8a66ec3e889c174ad8744a2b34740982ab6a61c1da59",
+    "app/src/main/res/values/strings.xml": "e3888ab3b5d93f65cb943d8e860383b59e1411b24dac493d08edab7fab53165a",
+    "app/src/main/res/values/themes.xml": "e69d332d8a4558dc95e4069abae5d351528c07b306a5b213e96f77420c20c1ee",
+    "app/src/main/res/xml/backup_rules.xml": "aa66c2fb4aa22f122afafeefc76a81c517388243b92bcd63637fcc6bcb821d98",
+    "app/src/main/res/xml/data_extraction_rules.xml": "a3e0ced1a6c9e5018e1a277fa4f66751c68b429c96ea52102d9c68619cb08784",
+    "app/src/main/res/xml/locale_config.xml": "5204db30711e618955ff180102b9f9528fa61c6c7f81722de1960aaf8ed1a0f0",
+    "art/icon-foreground.svg": "012455b53293c47efc81d9adb82bd25ad9ee91591abfebb0821585dc2052b7eb",
+    "art/icon.svg": "e5fa80ade83194d821f1aa2520d89d4effa8e4ba08a108e20eec95a8919fa04f",
+    "desktop/icons/icon.icns": "b6a781658c8f4142bc14760f29bfd73343a35ab4bb5b004157e7f9d9b39b2ce1",
+    "desktop/icons/icon.ico": "18461bb6c65b78d22d897dbe0b0dc60407fe08dba61560a7123b38318456b9f5",
+    "desktop/icons/icon.png": "d70d66aecaa90b8fda034f1c27c82b42e46e4a1fad0eeade2cd200cd99fbe3e6",
+    "docs/DATA-SAFETY.md": "1dd840ef24ead0f6b521a69b6e6fcd9b7b2a60b622a54a8b741a94cfbcedcfeb",
+    "docs/RELEASE-1.16.0.md": "f2406f500114e436226b615499d1952499dc29828524c8bebac5fe1110e4296a",
+    "docs/SECURITY-REVIEW.md": "fd02f74c7249b10585c8dfe87f8a8ae3fe1a417c59db0c6298b9d7b2c3ee8e07",
+    "docs/release-validation-1.16.1.json": "cfcd948520b342850760e62bf7177469639e430f31d36d13a74889c5af225c1d",
+    "docs/release-validation-1.16.2.json": "b646b2b7899a508bedf244a0e368ba07fea7858cabbe473813d5967bb5952d56",
+    "docs/release-validation.json": "db41c818ce7f36cc87123d8e3247f066fe19d9d57ce4ad342316eaf97d295f15",
+    "gradle/wrapper/gradle-wrapper.jar": "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+    "gradlew": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59",
+    "gradlew.bat": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16",
+    "settings.gradle.kts": "50014bf15c176162a66ee1d8539179f83b042fa80b373f917fe8bb1005390727",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/PendingWritesTest.kt": "f6e9296f7966f1637925975d2ef5dbd865d54a893b4030999c527acdf2dd37cc",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/BackupTest.kt": "c0f8cf1f8cf74b0fa44e4b56b7bade5b4b18f30ded9db499fe09746202e96ff3",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/BundledDatabaseInstallerTest.kt": "d8dcf4e2fcb7cf2fcac1551675a0cd589be3892f1a68d2b7bfeaf8c000fc32e1",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/CurriculumTest.kt": "09c3793cc8867dd739377197a19f0a2b732eb47daed080a1d0ca10ecb4b9b20b",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/LexiconTest.kt": "c9ed630a8db6821d0ad3b014c2353fabccdb439656591fd8f2b0b22b8e14d6e8",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/ProgressDbTest.kt": "bc92525fedaa15a8e194e36f8d73c6f11a7662ca879e4cac114225a08bbebd67",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/SettingsStoreTest.kt": "81b2f0d85e9156d082fd5fa3dc29c715c3e56abe3889d9c3bf18987f05411218",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/data/SplitTakeTest.kt": "789179b10e052b7bef1aa10d90c261c1545dc4c75b48a61d8e77cd4f67dedde9",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/engine/SchedulerTest.kt": "2c03d8f48f8c2ff713f05596d8486e3b0953cb2c487f555106998ab99500712b",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/engine/SplitQuizTest.kt": "d8e245be9024be4a7f29468da6789287dbfafc21e4c6156f24d74760a1f776c2",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/engine/SurvivalGameTest.kt": "ad55155e951b3608f60e87a3fcb80e3e03b6e6c78a7a6548691f494b633f3567",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/ui/SliderStepTest.kt": "56ea131d7191494323404306df412512923ed14d483eecd36a1f48db309f1229",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/ui/SplitTimelineTest.kt": "8c15b8abc17c536f2b54d96ff43bb8504e9fd5e22cb493a557192b93069a325b",
+    "shared/src/desktopTest/kotlin/com/cangjie/practice/ui/TeachingMotionTest.kt": "20a935be314c49da3471ff2be602aacb0674305127d75236adc87c61dcd17cfc",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/PendingWrites.kt": "6fa1d5dfb4116acdb6df1c4abf0a480dbc94ddb402224f40c45b7cd5ed74eb10",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/Backup.kt": "5fef02520f79d81b33d59b5af52afdaa5362932d071cbc54188244b3daac830a",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/Cangjie.kt": "6ce3239c07a731b701f61b311818a7df752a6337e4165afbbb63dc5b0dc95bb8",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/CharMeaning.kt": "d3a0b05ca1619fe146a7a2e1b0530a032b279ca491ecbcf60affc32a5b6e82de",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/Lexicon.kt": "b52a459f41573cd41c730214e05b0420ed0ca1e4e93cb332474d87e02bf165bc",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/Passages.kt": "9d94d0055e1693286d953d5a38c737fc502c19a3e5da04fdb22d7fce29db3dbe",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/Prefs.kt": "592a58a85b36add79f6c384cef71e2a6146962254e4553b23568325260dd6184",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/ProgressDb.kt": "0c4b1c693025208760bc72ecb938219f88674208ba0b2a6dd27319762ae424ae",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/engine/Scheduler.kt": "81bb6f427b33fe011d96cfb69af593f50d211fc4ea1ca0c9343eb843f7005e02",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/engine/SplitQuiz.kt": "8802fc35b3573d54a934932fd449ff5fb2e687f8860787bd4333b2c3d4312c4b",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/engine/SurvivalGame.kt": "0b6f52d2cfed880386dab4df04b54caec5a2818f98c15e162d7d1bb150b03b21",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/Adaptive.kt": "11253cdc5bd60a2b9f2a02abf1bc30ee6d0fc4b0c4647571740bc236b54f5064",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/AuxGlyph.kt": "2b503b5ff0b54e7afdb754018d3ce9eb80fe18dd8830fd448b6849eb02e6bed7",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/ColorPicker.kt": "12a643c7c1be6eef0e2670a783b5cda1d273a61032e9baeea23bfc35fb214335",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/Expressive.kt": "867084eb47828b9417ef9686ad2b9a5157a4f3d98267677a140516cfa4aeab94",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/SettingSlider.kt": "926edc1383a6ec63f19164a9df0a7b37111349e102a070bd5e8a0500fd4ebf6d",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/UiLanguage.kt": "68b08b555b8e217af96009eb0cedbec9bc7d8a3bcf6d1826907267316ef0d182",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/nav/AppCommands.kt": "1a00fba5e170132ae484207f2069f03d3dfc739f8ac373af1f215661235c35c9",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/nav/NavKeys.kt": "826448bf983242c8a9092126302ed807f4fb14726d08c442b454e87be6259f10",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/nav/TopLevelBackStack.kt": "c0573e85e684bd5bc37c27df01e22324eb34aae0842c12e7ff0eac07d6b701e3",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/AboutDialog.kt": "6e556e5d438428c852dfe7731ac20406eaaaaa17253576bbf0fc106fa851e87f",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/BackupSection.kt": "c7ce10e96fe347a17c15cff2866c2caf9cc64db21056b9c82b90814d7b294295",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/ShortcutsDialog.kt": "d05dd627a113fc3716c69bd21a6c70f4380a15fded8dc3fa595c5caaf3d62525",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/SplitQuizScreen.kt": "0c862df12aee344de50f8a1b903795759a0c08bdcad86456aa92768e0c40ec66",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/screens/SplitScreen.kt": "42af5286fc8d50fe2f2743eb2f422aa611d640d8bae9ae328a9993aa170a2cf9",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/theme/Hct.kt": "93da5732877190dd997c49df22933649a76cfd7c5935ecbe03e8ed9dff026ad6",
+    "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/ui/theme/Palettes.kt": "5a22944cd1e00f7738927de7cc80cae9e33767445efb7ed742c6f12323084e26",
+    "third_party/data/cjkvi-ids/COPYING": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "third_party/data/cjkvi-ids/README.md": "8067c733f0168f4e69aeb3706298b4ed8cbed58c2764380b6ac317d025f17d7d",
+    "third_party/data/cjkvi-ids/UPSTREAM-README.md": "810382e8b554a6adca612e915191cd031b9bb02121c12aa3387131af57ea46de",
+    "third_party/data/cjkvi-ids/ids-ext-cdef.txt": "5712a8e4453db5d908399436c344e753a686365d4ffecc9011d43447d95db0e7",
+    "third_party/data/cjkvi-ids/ids.txt": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6",
+    "third_party/data/cjkvi-ids/manifest.json": "845733b7914ab1603a44fae1a9e9a402b4822e78cfb5ffe0bc51c00ae1c7bf07",
+    "tools/bopomofo.py": "591efb6c5c7fc27c20e1b622f45640a39bb43d7495680c21e5a7e2839abf6d76",
+    "tools/lexicon.py": "033be7a0d2f9d2264a2d354132d0d85a3e3d480628c26a5127f87dfd3acf6383",
+    "tools/make_icons.py": "72e1dad8a7e6394fe4bc329d7b28298c01a3e142f8c8a3fb8a85a904c760a42a",
+    "tools/meanings.py": "d511fc9730e2c0c76ed2f365c122aa5f9d619567a4af0b348e5dc472e94a2c0d",
+    "tools/verify_readings.py": "d5a22d18a8e4aa2e3488474494d316fa3062c1f30a39dd4bd3c0e3cd04114738"
+  }
+}

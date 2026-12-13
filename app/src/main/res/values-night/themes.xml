@@ -1,0 +1,4 @@
+<resources>
+    <!-- 開機閃一下嘅視窗底色，深色模式唔好用白底 -->
+    <style name="Theme.Cangjie" parent="android:Theme.Material.NoActionBar" />
+</resources>

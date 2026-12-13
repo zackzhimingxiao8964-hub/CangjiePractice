@@ -1,0 +1,176 @@
+package com.cangjie.practice.data
+
+import com.cangjie.practice.engine.JudgeMode
+import com.cangjie.practice.platform.FileSettingsStore
+import com.cangjie.practice.platform.SettingsStore
+import com.cangjie.practice.ui.UiLanguage
+import com.cangjie.practice.ui.theme.ThemePreset
+import com.cangjie.practice.ui.theme.ThemeMode
+import com.cangjie.practice.ui.theme.resolveAppearance
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import java.io.File
+import java.util.Locale
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+/** 設定：舊版 key 點轉、還原返嚟嘅怪值點夾。 */
+class PrefsTest {
+
+    private lateinit var dir: File
+    private lateinit var store: SettingsStore
+
+    @BeforeTest
+    fun setUp() {
+        dir = File.createTempFile("prefs", "").let { it.delete(); it.mkdirs(); it }
+        store = FileSettingsStore(File(dir, "settings.properties"))
+    }
+
+    @AfterTest
+    fun tearDown() {
+        store.flushPending()
+        dir.deleteRecursively()
+    }
+
+    @Test
+    fun newInstallFollowsSystemAndDoesNotPersistTransientChanges() {
+        val prefs = Prefs(store)
+        assertEquals(ThemeMode.SYSTEM, prefs.themeMode)
+        assertFalse(prefs.pureBlack)
+        val light = resolveAppearance(prefs.themeMode, false, true, prefs.pureBlack)
+        val normal = resolveAppearance(prefs.themeMode, true, false, prefs.pureBlack)
+        val expanded = resolveAppearance(prefs.themeMode, true, true, prefs.pureBlack)
+        assertFalse(light.dark || light.black || light.expanded)
+        assertTrue(normal.dark && !normal.black && !normal.expanded)
+        assertTrue(expanded.dark && expanded.black && expanded.expanded)
+        assertFalse(prefs.pureBlack)
+        assertEquals(ThemeMode.SYSTEM, prefs.themeMode)
+    }
+
+    @Test
+    fun manualAppearanceIsIndependentOfSystemNightAndExpandedOptions() {
+        for (systemDark in listOf(false, true)) {
+            for (expanded in listOf(false, true)) {
+                for (preferBlack in listOf(false, true)) {
+                    val light = resolveAppearance(ThemeMode.LIGHT, systemDark, expanded, preferBlack)
+                    val dark = resolveAppearance(ThemeMode.DARK, systemDark, expanded, preferBlack)
+                    val auto = resolveAppearance(ThemeMode.SYSTEM, systemDark, expanded, preferBlack)
+                    assertFalse(light.dark || light.black || light.expanded)
+                    assertTrue(dark.dark && !dark.expanded)
+                    assertEquals(preferBlack, dark.black)
+                    assertEquals(systemDark, auto.dark)
+                    assertEquals(systemDark && (preferBlack || expanded), auto.black)
+                    assertEquals(systemDark && expanded, auto.expanded)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `interface language follows the locale unless explicitly selected`() {
+        val prefs = Prefs(store)
+        val hongKong = UiLanguage.HONG_KONG
+        val taiwan = UiLanguage.TAIWAN
+
+        assertEquals(hongKong, UiLanguage.fromLocale(Locale.forLanguageTag("zh-Hant-HK")))
+        assertEquals(hongKong, UiLanguage.fromLocale(Locale.forLanguageTag("yue-Hant-HK")))
+        assertEquals(taiwan, UiLanguage.fromLocale(Locale.forLanguageTag("zh-TW")))
+        assertEquals(taiwan, UiLanguage.fromLocale(Locale.forLanguageTag("zh-Hant")))
+        assertEquals(taiwan, UiLanguage.resolve(prefs.uiLanguageTag, taiwan))
+
+        prefs.uiLanguageTag = hongKong.tag
+        store.flushPending()
+        val reopened = Prefs(FileSettingsStore(File(dir, "settings.properties")))
+        assertEquals(hongKong, UiLanguage.resolve(reopened.uiLanguageTag, taiwan))
+
+        store.restore(mapOf("uiLanguage" to "s:unsupported"))
+        prefs.reload()
+        assertEquals(taiwan, UiLanguage.resolve(prefs.uiLanguageTag, taiwan))
+        store.restore(emptyMap())
+        prefs.reload()
+        assertEquals(taiwan, UiLanguage.resolve(prefs.uiLanguageTag, taiwan))
+    }
+
+    @Test
+    fun `還原舊版備份之後即刻轉做新設定，唔使等重開 App`() {
+        val prefs = Prefs(store)
+        // 1.6 或之前嘅「嚴格模式」開關、舊版第四個主題「純黑」、1.9 或之前嘅「顯示字義」
+        store.restore(mapOf("strict" to "b:true", "theme" to "i:3", "meaningHint" to "b:true"))
+        prefs.reload()
+        assertEquals(JudgeMode.STRICT, prefs.judgeMode)
+        assertEquals(2, prefs.themeMode)
+        assertTrue(prefs.pureBlack)
+        assertEquals(MeaningMode.CHINESE, prefs.meaningMode)
+        assertFalse(store.contains("strict"))
+        assertFalse(store.contains("meaningHint"))
+    }
+
+    @Test
+    fun `鍵盤大小：預設一倍，範圍以外嘅值夾返入去`() {
+        val prefs = Prefs(store)
+        assertEquals(1f, prefs.keyboardFactor)
+        // 手改過或者將來版本嘅備份可能帶住範圍以外嘅數
+        prefs.keyboardScale = 500
+        assertEquals(Prefs.KEYBOARD_SCALES.last / 100f, prefs.keyboardFactor)
+        prefs.keyboardScale = 10
+        assertEquals(Prefs.KEYBOARD_SCALES.first / 100f, prefs.keyboardFactor)
+    }
+
+    @Test
+    fun `typed backup integers cannot create negative sizes or unbounded practice sessions`() {
+        store.restore(mapOf(
+            "sessionSize" to "i:2147483647", "charSize" to "i:-2147483648",
+            "dailyGoal" to "i:0", "gen" to "i:4", "reviewCap" to "i:2147483647",
+            "lessonDone" to "i:2147483647", "newPerDay" to "i:-1"
+        ))
+        val prefs = Prefs(store)
+        assertEquals(60, prefs.sessionSize)
+        assertEquals(72, prefs.charSize)
+        assertEquals(10, prefs.dailyGoal)
+        assertEquals(5, prefs.generation)
+        assertEquals(100, prefs.reviewCap)
+        assertEquals(Curriculum.COUNT, prefs.lessonDone)
+        assertEquals(5, prefs.newPerDay)
+        prefs.sessionSize = Int.MAX_VALUE
+        assertEquals(60, store.getInt("sessionSize", 0))
+    }
+
+    @Test
+    fun allSixPresetsPersistAndRetainPracticeAndContrastSettings() {
+        val prefs = Prefs(store)
+        prefs.contrastLevel = 2
+        prefs.generation = 3
+        prefs.sessionSize = 15
+        assertEquals(6, ThemePreset.entries.size)
+        assertEquals(6, ThemePreset.entries.map { it.preview(0f).primary }.toSet().size)
+        for (theme in ThemePreset.entries) {
+            theme.applyTo(prefs)
+            store.flushPending()
+            val restored = Prefs(FileSettingsStore(File(dir, "settings.properties")))
+            assertEquals(theme, ThemePreset.entries.single { it.isSelected(restored) })
+            assertEquals(2, restored.contrastLevel)
+            assertEquals(3, restored.generation)
+            assertEquals(15, restored.sessionSize)
+            for (level in listOf(0f, .5f, 1f)) {
+                val scheme = theme.preview(level)
+                if (theme.black) assertEquals(Color.Black, scheme.surface)
+                for ((bg, fg) in listOf(
+                    scheme.surface to scheme.onSurface, scheme.primary to scheme.onPrimary,
+                    scheme.primaryContainer to scheme.onPrimaryContainer,
+                    scheme.secondaryContainer to scheme.onSecondaryContainer,
+                    scheme.surfaceContainerLow to scheme.onSurfaceVariant
+                )) {
+                    val a = bg.luminance()
+                    val b = fg.luminance()
+                    assertTrue((maxOf(a, b) + .05f) / (minOf(a, b) + .05f) >= 4.5f, theme.label)
+                }
+            }
+            prefs.seedColor = 0xFF111111.toInt()
+            assertFalse(theme.isSelected(prefs))
+        }
+    }
+}

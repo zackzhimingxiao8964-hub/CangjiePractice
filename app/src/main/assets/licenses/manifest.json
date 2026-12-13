@@ -1,0 +1,86 @@
+[
+  {
+    "file": "Cangjie5-MIT.txt",
+    "source": "https://raw.githubusercontent.com/Jackchows/Cangjie5/master/LICENSE",
+    "sha256": "cf2746abe0b37ba14fb0e735eb868d418e4d335b9040887f579da958f95ffa77",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "Cangjie3-Plus-MIT.txt",
+    "source": "https://raw.githubusercontent.com/Arthurmcarthur/Cangjie3-Plus/master/LICENSE",
+    "sha256": "4a8820e0f68cc6fa95586fd211172cc20d6de23a5e44fb451ed67563444f8461",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "Plangothic-OFL-1.1.txt",
+    "source": "https://raw.githubusercontent.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project/main/LICENSE-OFL.txt",
+    "sha256": "e564f06d018e7b95bc3594c96a17f1d41865af4038c375e7aa974dd69df38602",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "Noto-Serif-CJK-OFL-1.1.txt",
+    "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/LICENSE",
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "Unicode-v3.txt",
+    "source": "https://www.unicode.org/license.txt",
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "OpenCC-Apache-2.0.txt",
+    "source": "https://raw.githubusercontent.com/BYVoid/OpenCC/master/LICENSE",
+    "sha256": "b534e465949558eec2597b04f5092b5e161236a68dfbfd04d547592ac3964308",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "CC-BY-SA-4.0.txt",
+    "source": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+    "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "CC-BY-SA-3.0.txt",
+    "source": "https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt",
+    "sha256": "3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "CC-BY-ND-3.0-TW.html",
+    "source": "https://creativecommons.org/licenses/by-nd/3.0/tw/legalcode",
+    "sha256": "04e6ef69a223b6e13c93c97a918ad5fd0dbb9fc34ae307f4449ed264e2d4108f",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "CJKVI-IDS-README.txt",
+    "source": "https://raw.githubusercontent.com/cjkvi/cjkvi-ids/master/README.md",
+    "sha256": "810382e8b554a6adca612e915191cd031b9bb02121c12aa3387131af57ea46de",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "CHISE-IDS-README.txt",
+    "source": "https://raw.githubusercontent.com/chise/ids/main/README.md",
+    "sha256": "1a77ce743b5bd2814e748599587b7792992ec7413bcc824336bab14f07c9f741",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "GPL-2.0.txt",
+    "source": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt",
+    "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "reviewed": "2026-11-03"
+  },
+  {
+    "file": "Application-GPL-3.0.txt",
+    "source": "https://www.gnu.org/licenses/gpl-3.0.txt",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "reviewed": "2026-11-04"
+  },
+  {
+    "file": "Noto-Sans-CJK-OFL-1.1.txt",
+    "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/LICENSE",
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "reviewed": "2026-12-12"
+  }
+]

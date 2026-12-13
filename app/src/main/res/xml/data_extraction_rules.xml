@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12（API 31）或以上嘅備份規則（android:dataExtractionRules）。
+  舊系統見 backup_rules.xml，兩個檔要一齊改。
+
+  cloud-backup    上 Google 雲嗰份
+  device-transfer 換機嗰陣直接過檔嗰份（冇 25 MB 限制，但係一樣冇必要抄碼表）
+
+  點解淨係揀呢幾個檔，見 backup_rules.xml 嘅註。
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="settings.xml" />
+        <include domain="file" path="progress.db" />
+        <include domain="file" path="progress.db-wal" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="settings.xml" />
+        <include domain="file" path="progress.db" />
+        <include domain="file" path="progress.db-wal" />
+    </device-transfer>
+</data-extraction-rules>

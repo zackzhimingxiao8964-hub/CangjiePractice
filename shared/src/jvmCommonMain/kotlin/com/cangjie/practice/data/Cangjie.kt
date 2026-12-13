@@ -1,0 +1,249 @@
+package com.cangjie.practice.data
+
+/** 倉頡字母（主根）、鍵盤佈局與練習範圍定義。 */
+object Cangjie {
+
+    /** 26 個鍵對應的倉頡字母。X 為「難」，Z 為「重」（三代起已不用作字根）。 */
+    val radicalOf: Map<Char, Char> = mapOf(
+        'a' to '日', 'b' to '月', 'c' to '金', 'd' to '木', 'e' to '水',
+        'f' to '火', 'g' to '土', 'h' to '竹', 'i' to '戈', 'j' to '十',
+        'k' to '大', 'l' to '中', 'm' to '一', 'n' to '弓', 'o' to '人',
+        'p' to '心', 'q' to '手', 'r' to '口', 's' to '尸', 't' to '廿',
+        'u' to '山', 'v' to '女', 'w' to '田', 'x' to '難', 'y' to '卜', 'z' to '重'
+    )
+
+    fun keyOf(radical: Char): Char? = radicalOf.entries.firstOrNull { it.value == radical }?.key
+
+    /** "jnd" -> "十弓木" */
+    fun toRadicals(code: String): String =
+        code.map { radicalOf[it.lowercaseChar()] ?: it }.joinToString("")
+
+    /** 四大類別，用於字根表。 */
+    val categories: List<Pair<String, String>> = listOf(
+        "哲理類" to "abcdefg",
+        "筆畫類" to "hijklmn",
+        "人體類" to "opqr",
+        "字形類" to "stuvwy",
+        "特殊鍵" to "xz"
+    )
+
+    val categoryNote: Map<String, String> = mapOf(
+        "哲理類" to "取自天地萬物，共七個字母。",
+        "筆畫類" to "取自基本筆畫形狀，共七個字母。",
+        "人體類" to "取自人體部位，共四個字母。",
+        "字形類" to "取自常見字形結構，共六個字母。",
+        "特殊鍵" to "「難」用於難以拆分的特殊字形；「重」自第三代起已不再用作字根。"
+    )
+
+    /** 標準 QWERTY 鍵盤上的倉頡佈局。 */
+    val keyboardRows: List<String> = listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
+
+    val mnemonic = "日月金木水火土，竹戈十大中一弓，人心手口，尸廿山女田卜。"
+
+    const val MAX_CODE_LEN = 6
+}
+
+/** 練習範圍點分組：按常用程度，定係按 Unicode 區塊逐個區練。 */
+enum class ScopeGroup(val title: String) {
+    LEVEL("按常用程度"),
+    BLOCK("按 Unicode 區塊")
+}
+
+/**
+ * 練習取字範圍。
+ *
+ * tier 由資料庫預先計算：1–3 為香港小學程度，4–5 為 Big5 常用／次常用，餘此類推；
+ * **tier 0 唔係漢字**（部首、筆畫、假名、注音、標點…），所有範圍都由 1 起計，唔會出到嗰啲。
+ *
+ * [blockId] 唔空嘅話就係區塊範圍，同 [UnicodeBlocks] 對得返，取字只限該區碼位。
+ */
+enum class Scope(
+    val label: String,
+    val desc: String,
+    val minTier: Int,
+    val maxTier: Int,
+    val blockId: String = ""
+) {
+    P12("香港小一至小二", "", 1, 1),
+    P34("香港小三至小四", "", 2, 2),
+    P56("香港小五至小六", "", 3, 3),
+    PRIMARY("香港小學用字", "", 1, 3),
+    COMMON("常用字", "小學用字 + Big5 常用字區", 1, 4),
+    COMMON2("常用 + 次常用", "Big5 全部一萬三千餘字", 1, 5),
+    HKSCS("加香港增補字", "再加 HKSCS 及國際核心字集", 1, 6),
+    URO("基本區全部", "CJK 統一漢字 U+4E00–U+9FFF", 1, 7),
+    BMP("基本平面全部", "再加擴展 A 區與相容漢字", 1, 8),
+    ALL("全部 Unicode 漢字", "連擴展 B 至 J 區，逾十萬字", 1, 9),
+    RARE("只練罕用字", "擴展 B 區以上", 9, 9),
+
+    // 逐個 Unicode 區塊。順序照碼位排。
+    B_URO("基本區", "最常用嘅兩萬個字", 1, 9, "URO"),
+    B_EXT_A("擴展 A 區", "1999 年加入，多數係古籍用字", 1, 9, "ExtA"),
+    B_EXT_B("擴展 B 區", "2001 年加入，全部區入面最大", 1, 9, "ExtB"),
+    B_EXT_C("擴展 C 區", "2009 年加入", 1, 9, "ExtC"),
+    B_EXT_D("擴展 D 區", "2010 年加入，得二百幾字", 1, 9, "ExtD"),
+    B_EXT_E("擴展 E 區", "2015 年加入", 1, 9, "ExtE"),
+    B_EXT_F("擴展 F 區", "2017 年加入", 1, 9, "ExtF"),
+    B_EXT_G("擴展 G 區", "2020 年加入，第三平面之始", 1, 9, "ExtG"),
+    B_EXT_H("擴展 H 區", "2022 年加入", 1, 9, "ExtH"),
+    B_EXT_I("擴展 I 區", "2023 年加入，康熙字典補遺", 1, 9, "ExtI"),
+    B_EXT_J("擴展 J 區", "2025 年加入，最新嗰批", 1, 9, "ExtJ"),
+    B_COMPAT("相容漢字", "為咗同舊編碼對應而重複收錄", 1, 9, "Compat"),
+    B_COMPAT_SUPP("相容漢字補充", "相容漢字嘅補充區", 1, 9, "CompatSupp");
+
+    val block: UnicodeBlocks.Block? get() = if (blockId.isEmpty()) null else UnicodeBlocks.byId(blockId)
+
+    val group: ScopeGroup get() = if (blockId.isEmpty()) ScopeGroup.LEVEL else ScopeGroup.BLOCK
+
+    /** 取字嘅碼位範圍；非區塊範圍就係成個 Unicode。 */
+    val cpFrom: Int get() = block?.first ?: 0
+    val cpTo: Int get() = block?.last ?: 0x10FFFF
+
+    /** 選單第二行嘅字。區塊範圍順手講埋佢個碼位範圍。 */
+    val detail: String get() = block?.range ?: desc
+
+    /**
+     * 呢個字啱唔啱呢個範圍。條件同 [CangjieDb] 取字嗰個 WHERE 一模一樣：
+     * tier 由 1 起（tier 0 唔係漢字），區塊範圍再加碼位限制。
+     *
+     * 錯字簿唔記得隻字當初喺邊個範圍答錯，所以攞返出嚟重溫之前要用呢個篩一次，
+     * 唔係揀咗「只練罕用字」都會撞返啲常用字出嚟。
+     */
+    fun contains(info: CharInfo): Boolean =
+        info.tier >= minTier.coerceAtLeast(1) && info.tier <= maxTier &&
+            info.cp >= cpFrom && info.cp <= cpTo
+
+    companion object {
+        val DEFAULT = COMMON
+    }
+}
+
+data class LookupMatch(val info: CharInfo, val code: String)
+
+data class CharInfo(
+    val cp: Int,
+    val cj3: List<String>,
+    val cj5: List<String>,
+    val strokes: Int,
+    val radical: Int,
+    val jyutping: String,
+    val pinyin: String,
+    val definition: String,
+    val tier: Int,
+    val block: String,
+    /**
+     * 台灣注音。Unihan 冇呢欄，係起碼表嗰陣由普通話拼音轉返嚟（`tools/bopomofo.py`）。
+     * 兩地讀音有分歧就跟台灣審定音，所以次序可能同 [pinyin] 唔同（見 [taiwanDiffers]）：
+     * 「地」拼音 `de dì`（大陸音行先），注音 `ㄉㄧˋ ˙ㄉㄜ`（台灣音行先）。
+     */
+    val bopomofo: String = "",
+    /**
+     * 讀音邊度嚟：低 4 bit 粵拼、bit 4–7 拼音，值見 [ReadingSource]；
+     * bit 8 = 兩地讀音有分歧（見 [taiwanDiffers]）。
+     */
+    private val readingSrc: Int = 0,
+    /**
+     * 中文釋義原文（教育部《重編國語辭典修訂本》），緊湊格式見 [CharMeaning.unpack]。
+     * 收一萬一千幾個單字，罕用字多數係空 —— 嗰啲就靠 [definition] 嘅英文。
+     */
+    val meaningZh: String = "",
+    /** CC-CEDICT 單字英文，每個讀音一條，見 [EnglishSense.unpack]。 */
+    val englishPacked: String = "",
+    /** 粵典（words.hk）粵語釋義，淨係「已公開」條目，見 [YueEntry.unpack]。 */
+    val yuePacked: String = "",
+    /** 香港標準字形嘅碼位：等於 [cp] 即係本身就係，0 即係唔知（見 `tools/lexicon.py` standards）。 */
+    val hkForm: Int = 0,
+    /** 台灣（教育部）標準字形嘅碼位，同上。 */
+    val twForm: Int = 0,
+    /**
+     * 呢個字唔係台灣正字嗰陣（教育部淨係寫「「線」的異體字。」，或者根本冇收），
+     * 台灣正字嗰個字嘅釋義原文。一樣係原文照搬。
+     */
+    val meaningZhStd: String = "",
+    /** 粵典冇收呢個字、但係收咗佢香港寫法嗰陣，香港寫法嘅粵典釋義。 */
+    val yueStdPacked: String = ""
+) {
+    /** 中文釋義，多音字一個音一條。原文照搬，冇改過（授權禁止改作）。 */
+    val meanings: List<CharMeaning> get() = CharMeaning.unpack(meaningZh)
+
+    /** 台灣正字嘅教育部釋義（見 [meaningZhStd]）。 */
+    val standardMeanings: List<CharMeaning> get() = CharMeaning.unpack(meaningZhStd)
+
+    /** 粵典粵語釋義；呢個字冇收就係空，香港寫法嘅見 [cantoneseStd]。 */
+    val cantonese: List<YueEntry> get() = YueEntry.unpack(yuePacked)
+    val cantoneseStd: List<YueEntry> get() = YueEntry.unpack(yueStdPacked)
+
+    /** CC-CEDICT 英文，常用讀音行先。 */
+    val englishSenses: List<EnglishSense> get() = EnglishSense.unpack(englishPacked)
+
+    /**
+     * 出題卡嗰一行英文：Unihan 最精簡，行先；Unihan 冇收就用 CC-CEDICT 第一個讀音，
+     * 再冇就用粵典嘅英文解釋。
+     */
+    val englishGloss: String
+        get() = definition
+            .ifEmpty { englishSenses.firstOrNull()?.defs.orEmpty() }
+            .ifEmpty { (cantonese.ifEmpty { cantoneseStd }).firstOrNull()?.senses?.firstOrNull()?.eng.orEmpty() }
+
+    fun formIn(region: Region): Int = if (region == Region.HK) hkForm else twForm
+
+    /**
+     * 呢個地區標準寫法唔係呢個字嗰陣，回嗰個寫法（香港寫「衞」、台灣寫「衛」）；
+     * 本身就係標準、或者唔知，回 null。
+     */
+    fun otherForm(region: Region): String? {
+        val f = formIn(region)
+        return if (f > 0 && f != cp) String(Character.toChars(f)) else null
+    }
+
+    val jyutpingSource: ReadingSource get() = ReadingSource.of(readingSrc and 15)
+
+    /** 注音同拼音同一個來源 —— 注音本身就係由拼音轉。 */
+    val pinyinSource: ReadingSource get() = ReadingSource.of((readingSrc shr 4) and 15)
+
+    /**
+     * 台灣審定音同大陸普通話音唔同（Unihan `kMandarin` 收咗兩個值，
+     * 第一個係 zh-Hans、第二個係 zh-Hant）。[bopomofo] 跟台灣嗰個、[pinyin] 跟大陸嗰個，
+     * 所以呢啲字兩行讀音望落唔對頭，UI 要標一標，唔好等人以為係錯。
+     */
+    val taiwanDiffers: Boolean get() = (readingSrc shr 8) and 1 == 1
+
+    val text: String get() = String(Character.toChars(cp))
+
+    fun codes(gen: Int): List<String> = if (gen == 3) cj3 else cj5
+
+    fun primary(gen: Int): String = codes(gen).firstOrNull() ?: ""
+
+    fun hasGen(gen: Int): Boolean = codes(gen).isNotEmpty()
+
+    /** 三代與五代取碼是否不同。 */
+    val gensDiffer: Boolean
+        get() = cj3.isNotEmpty() && cj5.isNotEmpty() && cj3.first() != cj5.first()
+
+    val unicodeLabel: String get() = "U+%04X".format(cp)
+}
+
+/**
+ * 讀音邊度嚟。Unihan 得四萬幾個字有普通話音、三萬個有粵音，碼表十萬個字
+ * 一大半（多數係擴展 B 區以上嘅罕用字）字典查唔到音，所以起碼表嗰陣會用
+ * 異體字同聲旁補（見 `tools/readings.py`）。推返嚟嘅要標清楚，唔好扮字典。
+ */
+enum class ReadingSource(val label: String) {
+    NONE(""),
+    DICT(""),
+    VARIANT("異體"),
+    PHONETIC("推測"),
+    GUESS("存疑");
+
+    val isInferred: Boolean get() = this == VARIANT || this == PHONETIC || this == GUESS
+
+    companion object {
+        fun of(v: Int): ReadingSource = entries.getOrElse(v) { NONE }
+    }
+}
+
+val KANGXI_RADICALS =
+    "一丨丶丿乙亅二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又口囗土士夂夊夕大女子宀寸小尢尸屮山巛工己巾干幺广廴廾弋弓彐彡彳" +
+    "心戈戶手支攴文斗斤方无日曰月木欠止歹殳毋比毛氏气水火爪父爻爿片牙牛犬玄玉瓜瓦甘生用田疋疒癶白皮皿目矛矢石示禸禾穴立" +
+    "竹米糸缶网羊羽老而耒耳聿肉臣自至臼舌舛舟艮色艸虍虫血行衣襾見角言谷豆豕豸貝赤走足身車辛辰辵邑酉釆里" +
+    "金長門阜隶隹雨青非面革韋韭音頁風飛食首香馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠"

@@ -1,0 +1,18 @@
+{
+  "release": "jdk-25.0.5+8",
+  "archive": "OpenJDK25U-jdk-sources_25.0.5_8.tar.gz",
+  "bytes": 120593019,
+  "download": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk-sources_25.0.5_8.tar.gz",
+  "sha256": "f331d870d998f9c144c361c220960f8ad2de169dc1b1c4dc4145291c501c2341",
+  "metadata": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk-sources_25.0.5_8.tar.gz.json",
+  "license": "GPL-2.0-with-classpath-exception",
+  "license_evidence": "https://adoptium.net/docs/faq/",
+  "reviewed": "2026-11-04",
+  "distribution_note": "Exact upstream full JDK source. Preserve bundled JRE legal directory and provide corresponding source alongside distributed runtime or an appropriate compliant source offer. src.zip alone is not the complete native JDK source.",
+  "linux_jre": {
+    "name": "OpenJDK25U-jre_x64_linux_hotspot_25.0.5_8.tar.gz",
+    "sha256": "6fac98f0c8202efc3135a9e9e42aa61963ec42d1c5cbb40caf231e7b14a24ef6",
+    "download": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jre_x64_linux_hotspot_25.0.5_8.tar.gz",
+    "checksum_source": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jre_x64_linux_hotspot_25.0.5_8.tar.gz.sha256.txt"
+  }
+}

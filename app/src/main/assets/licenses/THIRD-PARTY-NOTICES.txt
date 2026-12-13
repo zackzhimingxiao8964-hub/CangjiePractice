@@ -1,0 +1,107 @@
+Cangjie Practice — bundled data and artwork notices
+Data sources updated 2026-12-13. This notice does not select a license for the application's
+own source code. Software runtime dependency notices must also be retained.
+
+Cangjie 5
+Source: https://github.com/Jackchows/Cangjie5/tree/c9b64e77951cba48bdfa5de8eaedd1a908666b9b
+Copyright (c) 2025 朱邦復（發明）/倉頡之友·馬來西亞（修訂）/倉頡五代補完計劃（修訂）
+MIT license: Cangjie5-MIT.txt
+
+Cangjie 3 Plus
+Source: https://github.com/Arthurmcarthur/Cangjie3-Plus/tree/26a3e71f6328ab3aa0505304803bb8d8092ee785
+Copyright (c) 2025 朱邦復（發明）/倉頡之友·馬來西亞（修訂）/倉頡三代補完計劃（修訂）
+MIT license: Cangjie3-Plus-MIT.txt
+U+2B81E in Cangjie 3 is a local extension retained from the previous release.
+Cangjie 3 supplements from cj3_supplement.txt include compatibility ideographs and radical symbols.
+Cangjie 3 Big5 compatibility codes added from cj3-special.txt for 捏 and 撐.
+Source: https://github.com/Arthurmcarthur/Cangjie3-Plus/blob/26a3e71f6328ab3aa0505304803bb8d8092ee785/cj3-special.txt
+
+Unicode Unihan
+Source: https://www.unicode.org/reports/tr38/
+Copyright © 1991-2026 Unicode, Inc.
+Unicode License v3: Unicode-v3.txt
+Data formatting/selection and inferred readings are described in tools/readings.py.
+
+CC-CEDICT
+Source: https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+Community maintained, published by MDBG; includes CEDICT, Copyright (C) 1997,
+1998 Paul Andrew Denisowski. Input download header identifies CC BY-SA 4.0.
+The selected/reformatted CC-CEDICT dictionary data are available under
+CC BY-SA 4.0: CC-BY-SA-4.0.txt. Changes include traditional-character cross
+references, Pinyin tone marks, selection and compact field serialization.
+
+CC-CEDICT Cantonese Readings
+Source: https://cantonese.org/download.html
+Copyright (c) 2015 Pleco Software Incorporated (input version 2015-09-23).
+CC BY-SA 3.0: CC-BY-SA-3.0.txt. The release lexicon uses these readings,
+rather than words.hk dictionary readings. Fields are selected and reformatted.
+
+Ministry of Education, Taiwan — 重編國語辭典修訂本
+Source: https://dict.revised.moe.edu.tw/
+Download: https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_reviseddict_download.html
+Input version: dict_revised_2015_20260929.
+CC BY-ND 3.0 Taiwan: CC-BY-ND-3.0-TW.html.
+Original definition text is retained; only storage delimiters and displayed
+layout are adapted. No application-wide relicensing of this material is made.
+
+OpenCC
+Source: https://github.com/BYVoid/OpenCC
+Apache License 2.0: OpenCC-Apache-2.0.txt.
+HKVariants/TWVariants are selected and converted into preferred-codepoint fields.
+
+CHISE / CJKVI IDS
+Sources: https://github.com/cjkvi/cjkvi-ids
+         https://gitlab.chise.org/CHISE/ids
+         https://github.com/chise/ids
+Copyright (c) 2014-2017 CJKVI Database; based on CHISE IDS Database.
+CJKVI-IDS-README.txt states that ids.txt follows CHISE terms, and other
+data are GPLv2 except its specifically named ids-ext-cde.txt exception.
+The actual input filename is ids-ext-cdef.txt; do not assume that exception
+covers it. CHISE-IDS-README.txt identifies CHISE terms as GPL version 2
+or (at the recipient's option) any later version. GPL-2.0.txt is included.
+This release retains derived split data and IDS-inferred phonetic readings.
+The source archive includes the exact input IDS files in third_party/data/
+cjkvi-ids/ and conversion code in tools/. Changed data consist of component
+selection, code alignment, serialization and phonetic inference. The scope
+of GPL obligations for the combined database/application remains a release
+review item; including this notice alone does not resolve that question.
+
+Noto Sans CJK HK Regular 2.004
+https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004
+SIL Open Font License 1.1, included in Noto-Sans-CJK-OFL-1.1.txt.
+The original OTF is distributed unchanged.
+
+Plangothic P1 / P2
+Source: https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project
+Copyright (c) 2024 by Fitzgerald P. Köeingsegg. All rights reserved.
+(Exact copyright string embedded in both bundled font files.)
+SIL Open Font License 1.1: Plangothic-OFL-1.1.txt.
+Bundled font binaries are unmodified. Reserved font names include Plangothic
+and 遍黑 as stated by the upstream project. Embedded versions: P1 6.400
+(July 4, 2026), P2 3.179 (July 5, 2026).
+
+Noto Serif CJK TC Bold
+Source: https://github.com/notofonts/noto-cjk
+Adobe and Google. The application icon contains a glyph outline rendered
+from this font; the font binary is not bundled. Font license text supplied
+for reference: Noto-Serif-CJK-OFL-1.1.txt.
+
+Ranking inputs
+SUBTLEX-CH: Cai, Q., & Brysbaert, M. (2010), PLOS ONE 5(6), e10729,
+https://doi.org/10.1371/journal.pone.0010729 . Used to order examples; no
+numeric word-frequency columns are shipped in the application database.
+words.hk corpus frequency table: https://words.hk/faiman/analysis/existingwordcount/
+This separately published public-domain corpus frequency table is used only
+for ranking. The words.hk non-commercial dictionary export is not included
+in the sanitized release database.
+
+Cangjie6, 217 auxiliary shapes (Cjrm and Cjr5m), Wikimedia Commons, CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+Original SVG path data are embedded in AuxGlyphs.kt. See the source archive
+third_party/data/radicals/manifest.json for each file, revision and hash.
+Shape groups follow https://zh.wikibooks.org/w/index.php?oldid=178023 .
+Explanations and passages are credited on the Sources screen. Individual
+adaptations of explanatory text still require attribution review.
+
+Exact downloaded license/notice file URLs and SHA-256 hashes are recorded
+in manifest.json. See docs/COMMERCIAL-READINESS.md in the source archive.

@@ -1,0 +1,2169 @@
+{
+  "title": "Cangjie auxiliary shapes",
+  "checked": "2026-12-13",
+  "author": "Cangjie6",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "commons_file_prefix": "https://commons.wikimedia.org/wiki/File:",
+  "metadata_source": "https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo%7Crevisions&iiprop=sha1%7Ctimestamp%7Cuser%7Cextmetadata&rvprop=ids",
+  "group_source": "https://zh.wikibooks.org/w/index.php?oldid=178023",
+  "groups": [
+    [
+      "Cjrm-a0.svg",
+      "Cjrm-a1.svg",
+      "Cjrm-a2.svg"
+    ],
+    [
+      "Cjrm-a3.svg"
+    ],
+    [
+      "Cjrm-b0.svg",
+      "Cjrm-b1.svg",
+      "Cjrm-b2.svg",
+      "Cjrm-b3.svg",
+      "Cjrm-b4.svg",
+      "Cjrm-b5.svg",
+      "Cjrm-b6.svg"
+    ],
+    [
+      "Cjrm-b9.svg",
+      "Cjrm-b7.svg",
+      "Cjrm-b10.svg",
+      "Cjrm-b8.svg"
+    ],
+    [
+      "Cjrm-b11.svg"
+    ],
+    [
+      "Cjrm-b19.svg",
+      "Cjrm-b20.svg"
+    ],
+    [
+      "Cjrm-b12.svg",
+      "Cjrm-b14.svg",
+      "Cjrm-b23.svg",
+      "Cjrm-b13.svg",
+      "Cjrm-b15.svg"
+    ],
+    [
+      "Cjrm-b16.svg",
+      "Cjrm-b17.svg"
+    ],
+    [
+      "Cjrm-c0.svg",
+      "Cjrm-c1.svg"
+    ],
+    [
+      "Cjrm-c2.svg"
+    ],
+    [
+      "Cjrm-c3.svg",
+      "Cjrm-c4.svg",
+      "Cjrm-c5.svg"
+    ],
+    [
+      "Cjrm-c6.svg",
+      "Cjrm-c9.svg"
+    ],
+    [
+      "Cjrm-d0.svg",
+      "Cjrm-d1.svg",
+      "Cjrm-d2.svg",
+      "Cjrm-d7.svg"
+    ],
+    [
+      "Cjrm-d3.svg",
+      "Cjrm-d4.svg"
+    ],
+    [
+      "Cjrm-d5.svg",
+      "Cjrm-d6.svg"
+    ],
+    [
+      "Cjrm-e0.svg",
+      "Cjrm-e1.svg"
+    ],
+    [
+      "Cjrm-e3.svg",
+      "Cjrm-e4.svg",
+      "Cjrm-e5.svg"
+    ],
+    [
+      "Cjrm-e2.svg"
+    ],
+    [
+      "Cjrm-e7.svg",
+      "Cjrm-e6.svg",
+      "Cjrm-e8.svg"
+    ],
+    [
+      "Cjr5m-e1.svg"
+    ],
+    [
+      "Cjrm-f0.svg",
+      "Cjrm-f1.svg"
+    ],
+    [
+      "Cjrm-f2.svg"
+    ],
+    [
+      "Cjrm-f3.svg",
+      "Cjrm-f5.svg",
+      "Cjrm-f7.svg"
+    ],
+    [
+      "Cjrm-f4.svg",
+      "Cjrm-f6.svg"
+    ],
+    [
+      "Cjrm-f8.svg",
+      "Cjrm-f9.svg",
+      "Cjrm-f11.svg"
+    ],
+    [
+      "Cjrm-g0.svg",
+      "Cjrm-g1.svg"
+    ],
+    [
+      "Cjrm-g2.svg",
+      "Cjrm-g3.svg"
+    ],
+    [
+      "Cjrm-h0.svg",
+      "Cjrm-h1.svg"
+    ],
+    [
+      "Cjrm-h2.svg",
+      "Cjrm-h3.svg",
+      "Cjrm-h4.svg",
+      "Cjrm-h5.svg"
+    ],
+    [
+      "Cjrm-h6.svg"
+    ],
+    [
+      "Cjrm-i0.svg"
+    ],
+    [
+      "Cjrm-i1.svg",
+      "Cjrm-i4.svg"
+    ],
+    [
+      "Cjrm-i2.svg"
+    ],
+    [
+      "Cjrm-i3.svg"
+    ],
+    [
+      "Cjrm-j0.svg",
+      "Cjrm-j1.svg",
+      "Cjrm-j3.svg"
+    ],
+    [
+      "Cjrm-j2.svg"
+    ],
+    [
+      "Cjrm-k0.svg",
+      "Cjrm-k1.svg",
+      "Cjrm-k11.svg"
+    ],
+    [
+      "Cjrm-k2.svg"
+    ],
+    [
+      "Cjrm-k4.svg",
+      "Cjrm-k5.svg"
+    ],
+    [
+      "Cjrm-k3.svg"
+    ],
+    [
+      "Cjrm-l0.svg"
+    ],
+    [
+      "Cjrm-l1.svg",
+      "Cjrm-l2.svg"
+    ],
+    [
+      "Cjrm-l3.svg",
+      "Cjrm-l4.svg",
+      "Cjrm-l5.svg"
+    ],
+    [
+      "Cjrm-l6.svg"
+    ],
+    [
+      "Cjrm-m0.svg"
+    ],
+    [
+      "Cjrm-m1.svg",
+      "Cjrm-m6.svg"
+    ],
+    [
+      "Cjrm-m2.svg"
+    ],
+    [
+      "Cjrm-m3.svg"
+    ],
+    [
+      "Cjrm-m4.svg",
+      "Cjrm-m5.svg"
+    ],
+    [
+      "Cjrm-n0.svg"
+    ],
+    [
+      "Cjrm-n1.svg"
+    ],
+    [
+      "Cjrm-n2.svg",
+      "Cjrm-n3.svg",
+      "Cjrm-n12.svg",
+      "Cjrm-n11.svg"
+    ],
+    [
+      "Cjrm-n4.svg",
+      "Cjrm-n5.svg"
+    ],
+    [
+      "Cjrm-n7.svg",
+      "Cjrm-n8.svg",
+      "Cjrm-n9.svg",
+      "Cjrm-n10.svg"
+    ],
+    [
+      "Cjrm-o0.svg",
+      "Cjrm-o2.svg",
+      "Cjrm-o3.svg",
+      "Cjrm-o4.svg",
+      "Cjrm-o5.svg"
+    ],
+    [
+      "Cjrm-o6.svg"
+    ],
+    [
+      "Cjrm-o7.svg",
+      "Cjrm-o8.svg"
+    ],
+    [
+      "Cjrm-o9.svg",
+      "Cjrm-o10.svg"
+    ],
+    [
+      "Cjrm-o11.svg",
+      "Cjrm-o12.svg",
+      "Cjrm-o13.svg",
+      "Cjrm-o14.svg"
+    ],
+    [
+      "Cjrm-p0.svg"
+    ],
+    [
+      "Cjrm-p1.svg"
+    ],
+    [
+      "Cjrm-p2.svg",
+      "Cjrm-p3.svg"
+    ],
+    [
+      "Cjrm-p4.svg",
+      "Cjrm-p5.svg",
+      "Cjrm-p6.svg",
+      "Cjrm-p7.svg",
+      "Cjrm-p8.svg",
+      "Cjrm-p9.svg"
+    ],
+    [
+      "Cjrm-p10.svg",
+      "Cjrm-p11.svg",
+      "Cjrm-p12.svg"
+    ],
+    [
+      "Cjrm-p13.svg",
+      "Cjrm-p14.svg"
+    ],
+    [
+      "Cjrm-p15.svg",
+      "Cjrm-p17.svg",
+      "Cjrm-p16.svg"
+    ],
+    [
+      "Cjrm-q0.svg"
+    ],
+    [
+      "Cjrm-q1.svg"
+    ],
+    [
+      "Cjrm-q2.svg",
+      "Cjrm-q3.svg",
+      "Cjrm-q4.svg",
+      "Cjrm-q9.svg"
+    ],
+    [
+      "Cjrm-q5.svg",
+      "Cjrm-q6.svg"
+    ],
+    [
+      "Cjrm-q7.svg",
+      "Cjrm-q8.svg"
+    ],
+    [
+      "Cjrm-r0.svg"
+    ],
+    [
+      "Cjrm-s0.svg",
+      "Cjrm-s1.svg"
+    ],
+    [
+      "Cjrm-s2.svg"
+    ],
+    [
+      "Cjrm-s3.svg",
+      "Cjrm-s4.svg",
+      "Cjrm-s5.svg"
+    ],
+    [
+      "Cjrm-s6.svg",
+      "Cjrm-s7.svg",
+      "Cjrm-s8.svg"
+    ],
+    [
+      "Cjrm-s9.svg",
+      "Cjrm-s10.svg"
+    ],
+    [
+      "Cjr5m-s1.svg"
+    ],
+    [
+      "Cjrm-t0.svg"
+    ],
+    [
+      "Cjrm-t1.svg",
+      "Cjrm-t2.svg"
+    ],
+    [
+      "Cjrm-t3.svg",
+      "Cjrm-t4.svg",
+      "Cjrm-t5.svg",
+      "Cjrm-t6.svg",
+      "Cjrm-t7.svg",
+      "Cjrm-t8.svg",
+      "Cjrm-t9.svg"
+    ],
+    [
+      "Cjrm-t10.svg",
+      "Cjrm-t11.svg"
+    ],
+    [
+      "Cjrm-t12.svg",
+      "Cjrm-t15.svg"
+    ],
+    [
+      "Cjrm-t13.svg",
+      "Cjrm-t16.svg"
+    ],
+    [
+      "Cjrm-u0.svg"
+    ],
+    [
+      "Cjrm-u1.svg"
+    ],
+    [
+      "Cjrm-u2.svg",
+      "Cjrm-u5.svg"
+    ],
+    [
+      "Cjrm-u3.svg",
+      "Cjrm-u4.svg"
+    ],
+    [
+      "Cjrm-v0.svg",
+      "Cjrm-v1.svg"
+    ],
+    [
+      "Cjrm-v2.svg",
+      "Cjrm-v3.svg",
+      "Cjrm-v4.svg"
+    ],
+    [
+      "Cjrm-v5.svg",
+      "Cjrm-v6.svg"
+    ],
+    [
+      "Cjrm-v7.svg",
+      "Cjrm-v8.svg"
+    ],
+    [
+      "Cjrm-v9.svg"
+    ],
+    [
+      "Cjrm-v10.svg"
+    ],
+    [
+      "Cjrm-w0.svg"
+    ],
+    [
+      "Cjrm-w1.svg",
+      "Cjrm-w2.svg"
+    ],
+    [
+      "Cjrm-w3.svg"
+    ],
+    [
+      "Cjrm-y0.svg",
+      "Cjrm-y1.svg"
+    ],
+    [
+      "Cjrm-y2.svg",
+      "Cjrm-y3.svg",
+      "Cjrm-y4.svg",
+      "Cjrm-y5.svg"
+    ],
+    [
+      "Cjrm-y6.svg"
+    ],
+    [
+      "Cjrm-y7.svg",
+      "Cjrm-y8.svg",
+      "Cjrm-y11.svg"
+    ]
+  ],
+  "files": {
+    "Cjrm-a0.svg": {
+      "glyph": "a0",
+      "revision": 861594358,
+      "uploaded": "2018-08-23T08:23:46Z",
+      "commons_sha1": "194cce7eeb960de81e47688adfa0d63ca05c0d6b",
+      "sha256": "49f67841e6a681499c471adb2eab6b2d1a129b59afa41809adca18137839327a",
+      "method": "download"
+    },
+    "Cjrm-a1.svg": {
+      "glyph": "a1",
+      "revision": 861594362,
+      "uploaded": "2018-08-23T08:23:46Z",
+      "commons_sha1": "6aeef0d48941e69cfc7e562fc6f447ff9ae8188c",
+      "sha256": "caddafb9c8579f4ff1508fe663badf2b2b97b64d40e16715742a55c1cf27d99b",
+      "method": "download"
+    },
+    "Cjrm-a2.svg": {
+      "glyph": "a2",
+      "revision": 861594363,
+      "uploaded": "2018-08-23T08:54:14Z",
+      "commons_sha1": "9ca0bee5b38f718a53effd517f0461c92ded1e7e",
+      "sha256": "4a5c168271d489cd4effcbd09b4e3fe709d3a557f7a903d16b2c4d8dcd1dfaaf",
+      "method": "download"
+    },
+    "Cjrm-a3.svg": {
+      "glyph": "a3",
+      "revision": 861594367,
+      "uploaded": "2018-08-23T08:54:13Z",
+      "commons_sha1": "083eb3776bf941d3665e63fe13ef154d14defe81",
+      "sha256": "c853f8c9fb97d48f47b5b6cf64380517a4c7a6e70ca6f78c8563bc9b1a6f76f8",
+      "method": "download"
+    },
+    "Cjrm-b0.svg": {
+      "glyph": "b0",
+      "revision": 861594369,
+      "uploaded": "2018-08-23T08:54:14Z",
+      "commons_sha1": "dc2153bf06b44bc63f0eba132ff21fb2e19ead91",
+      "sha256": "8ea1da9e887c8e3d0e43514e34fa0b784ad5656784d28afcfff002e03ff95906",
+      "method": "download"
+    },
+    "Cjrm-b1.svg": {
+      "glyph": "b1",
+      "revision": 861594373,
+      "uploaded": "2018-08-23T08:54:16Z",
+      "commons_sha1": "880c6daec01b77c18d3cc42d6117c7801d51ba83",
+      "sha256": "64d6009821d9fb683640da3dbd43a1192c9b057cb881d7a321836d2387afa5e8",
+      "method": "download"
+    },
+    "Cjrm-b10.svg": {
+      "glyph": "b10",
+      "revision": 861594380,
+      "uploaded": "2018-08-23T08:54:24Z",
+      "commons_sha1": "b7a1c24a29067bc856eb72affbeb04593afe0e63",
+      "sha256": "daca791dbcb6fdce21bfb65be86a1b5837ddf98a37880c5b08073d78f5b7e9ee",
+      "method": "download"
+    },
+    "Cjrm-b11.svg": {
+      "glyph": "b11",
+      "revision": 861594384,
+      "uploaded": "2018-08-23T08:54:24Z",
+      "commons_sha1": "cdf14d5c23e102aed787cb9be312aa5eb25de16c",
+      "sha256": "967a3f4930af72fe6705c97299da6f8c2eca48ec5082a84f8f8f4499fdd5cbfb",
+      "method": "download"
+    },
+    "Cjrm-b12.svg": {
+      "glyph": "b12",
+      "revision": 861594389,
+      "uploaded": "2018-08-23T08:54:25Z",
+      "commons_sha1": "ac8cdac7229f0d0afa84a864d986e35af059965c",
+      "sha256": "cd87e834acf10d5f9c190db4f46fee50fa92bbfca58923efe59a6de1dfe0a9d4",
+      "method": "download"
+    },
+    "Cjrm-b13.svg": {
+      "glyph": "b13",
+      "revision": 861594391,
+      "uploaded": "2018-08-23T08:54:27Z",
+      "commons_sha1": "47bd3ce4ff8b2c08939cdbe5b986aa97051edc29",
+      "sha256": "d99af994bec573371a93806781c7f3c4000efc15c2d6473d861f249284f97f6f",
+      "method": "download"
+    },
+    "Cjrm-b14.svg": {
+      "glyph": "b14",
+      "revision": 861594396,
+      "uploaded": "2018-08-23T08:54:26Z",
+      "commons_sha1": "fa12d13bcd8b059f8222290a43492f7d4ec207ea",
+      "sha256": "532acd4254d8edc4c1cbf8d51f73bd9e9f19bcc66e317eb85ee819a64fb8b5d0",
+      "method": "download"
+    },
+    "Cjrm-b15.svg": {
+      "glyph": "b15",
+      "revision": 861594400,
+      "uploaded": "2018-08-23T08:54:27Z",
+      "commons_sha1": "e1d616f5d01cafb2e98b9f5e6829fb70e5d7f533",
+      "sha256": "495f93a8b962a2bd6be97a8099c0bb161d03522516738bca2c7b52f95ba8abb4",
+      "method": "download"
+    },
+    "Cjrm-b16.svg": {
+      "glyph": "b16",
+      "revision": 861594403,
+      "uploaded": "2018-08-23T08:54:29Z",
+      "commons_sha1": "ad8a2ca5cb6e5bcb387b8388c48114611f232c6c",
+      "sha256": "e56c1f9df3fbb5e48ea7ebc27a20cecef98ca1a1333ef4e665c9e8b63a903588",
+      "method": "download"
+    },
+    "Cjrm-b17.svg": {
+      "glyph": "b17",
+      "revision": 861594409,
+      "uploaded": "2018-08-23T08:54:29Z",
+      "commons_sha1": "f35b1effe6412e9c0368426bca93504a47f1df2b",
+      "sha256": "379bd322949f00298f057d280a700b1f954ed45df0d9be888f78ba7b76612c69",
+      "method": "download"
+    },
+    "Cjrm-b19.svg": {
+      "glyph": "b19",
+      "revision": 861594415,
+      "uploaded": "2018-08-23T08:54:31Z",
+      "commons_sha1": "d7a387311a8dea8196f19ed7397741206ff0a6ed",
+      "sha256": "8e5e696a2786aedbb7c3edc56fdcaff10e9117369f0c8a64b136d2a7873070ba",
+      "method": "download"
+    },
+    "Cjrm-b2.svg": {
+      "glyph": "b2",
+      "revision": 861594418,
+      "uploaded": "2018-08-23T08:54:16Z",
+      "commons_sha1": "19a6ecb6391b925d0bacd1eccadd2888bb52f7d6",
+      "sha256": "3172b9a5d959e519582219e59b75c98d539c29c9ae3cd43b1fe6a97879c344ff",
+      "method": "download"
+    },
+    "Cjrm-b20.svg": {
+      "glyph": "b20",
+      "revision": 861594422,
+      "uploaded": "2018-08-23T08:54:32Z",
+      "commons_sha1": "db3bb30266a1d2b521537553a60d3a4598059688",
+      "sha256": "c355b397896dd6757355167f58bd96bb1878ba88427d57fd0ec1ba185998ec58",
+      "method": "download"
+    },
+    "Cjrm-b23.svg": {
+      "glyph": "b23",
+      "revision": 861594432,
+      "uploaded": "2019-09-07T23:26:27Z",
+      "commons_sha1": "b0d21777db07913ad39efe048ccb9a3c47756712",
+      "sha256": "2d8ad3dbc6017d97bb151dbf6603758a0bb3cb17d653201804894996079873ef",
+      "method": "download"
+    },
+    "Cjrm-b3.svg": {
+      "glyph": "b3",
+      "revision": 861594434,
+      "uploaded": "2018-08-23T08:54:16Z",
+      "commons_sha1": "3e481c64327be684f95313484ec305dfaef99992",
+      "sha256": "4922eadf4433702178995d2a1284a2fbc8d81a899bcf6399e9dbbb022b789238",
+      "method": "download"
+    },
+    "Cjrm-b4.svg": {
+      "glyph": "b4",
+      "revision": 861594441,
+      "uploaded": "2018-08-23T08:54:19Z",
+      "commons_sha1": "c2eae92c97879f0b61ba1cb383874f53a92fa222",
+      "sha256": "281dbc1fc5a5730998a420b1463592d3fab68cc8b82863e1d5ffd7d4e01ca421",
+      "method": "download"
+    },
+    "Cjrm-b5.svg": {
+      "glyph": "b5",
+      "revision": 861594447,
+      "uploaded": "2018-08-23T08:54:19Z",
+      "commons_sha1": "0b3c913f6639204cef328cb014501e481b008cec",
+      "sha256": "d6f784fe89921de5adc8bb462efdd3d1d924355fb66de3b22e834d71f4c0de00",
+      "method": "download"
+    },
+    "Cjrm-b6.svg": {
+      "glyph": "b6",
+      "revision": 861594449,
+      "uploaded": "2018-08-23T08:54:19Z",
+      "commons_sha1": "8faedb542479b50983c0d43bfc485118b42083d0",
+      "sha256": "0ac62e864e071eea17f0f5770b4950622ffd23708efa01bac2e137ec9242d2de",
+      "method": "download"
+    },
+    "Cjrm-b7.svg": {
+      "glyph": "b7",
+      "revision": 861594453,
+      "uploaded": "2018-08-23T08:54:21Z",
+      "commons_sha1": "ca92ac9ce8b3922ce1a266c242bb8aca2084c584",
+      "sha256": "ebe171f5778810c85a375ac58aaaa0769eec00314cc63e2da7f53ddc0daf251d",
+      "method": "download"
+    },
+    "Cjrm-b8.svg": {
+      "glyph": "b8",
+      "revision": 861594458,
+      "uploaded": "2018-08-23T08:54:22Z",
+      "commons_sha1": "d8edc0fc8555d0513563966a1f65c31aaf2248ee",
+      "sha256": "b4fce803403b4226d577d972fd0114c5e4345455cd5464f830c2abf1b0ba40d2",
+      "method": "download"
+    },
+    "Cjrm-b9.svg": {
+      "glyph": "b9",
+      "revision": 861594465,
+      "uploaded": "2018-08-23T08:54:22Z",
+      "commons_sha1": "8bb439090d739fd0dc9736c70944b2c696dcc785",
+      "sha256": "246c46301940f11147e45a8f3c00475d3c8ff1487952b85edd9da74601376701",
+      "method": "download"
+    },
+    "Cjrm-c0.svg": {
+      "glyph": "c0",
+      "revision": 861594468,
+      "uploaded": "2018-08-23T08:54:35Z",
+      "commons_sha1": "b92f6b8740b45596d6f9ea7263cc13229b744cf4",
+      "sha256": "dba48d05a2e1d388cc8f5373462d7d0e8845b9fb06bd547e304014439a41c4e1",
+      "method": "download"
+    },
+    "Cjrm-c1.svg": {
+      "glyph": "c1",
+      "revision": 861594472,
+      "uploaded": "2018-08-23T08:54:35Z",
+      "commons_sha1": "b6a15766872bf7fbebcb6565d3d02be1ab715083",
+      "sha256": "1ed8e4cf14182d907d030cd262742e13afcc1fed23e262cd7585a7b51a9cd2a9",
+      "method": "download"
+    },
+    "Cjrm-c2.svg": {
+      "glyph": "c2",
+      "revision": 861594477,
+      "uploaded": "2018-08-23T08:54:36Z",
+      "commons_sha1": "d695ea67860e2bf110b50fb6ee1f087e15a94e83",
+      "sha256": "02b67c65b41e10795f5e58635af76e06a4125c7c2b07475dd8fd6de1a941a4cc",
+      "method": "download"
+    },
+    "Cjrm-c3.svg": {
+      "glyph": "c3",
+      "revision": 861594480,
+      "uploaded": "2018-08-23T08:54:38Z",
+      "commons_sha1": "77ec1ba8131a8f8d26ab3f7c4f585284ca10fdd4",
+      "sha256": "e6044eb7ebb59d0b54644a0f3e0cf3812f68e928e77b0f5a5c10735152c4d72a",
+      "method": "download"
+    },
+    "Cjrm-c4.svg": {
+      "glyph": "c4",
+      "revision": 861594482,
+      "uploaded": "2018-08-23T08:54:38Z",
+      "commons_sha1": "d76549c334b5d01b27c2a804dc7692d8afc39e9a",
+      "sha256": "5ea3e4fc377ccf4db33c6240d0b5c409dbd536cf8d1f51649891e9b36bbbe701",
+      "method": "download"
+    },
+    "Cjrm-c5.svg": {
+      "glyph": "c5",
+      "revision": 861594491,
+      "uploaded": "2018-08-23T08:54:39Z",
+      "commons_sha1": "7bf57ecb08de9ddf3685d8665983abddc77fe125",
+      "sha256": "61e248ee083828750c35a47d895320ab3e6c5964e1a3e65185a0f7a6d1af5050",
+      "method": "download"
+    },
+    "Cjrm-c6.svg": {
+      "glyph": "c6",
+      "revision": 861594494,
+      "uploaded": "2018-08-23T08:54:41Z",
+      "commons_sha1": "98b69912f3b2010031fdb8f1047c4483c4e3645d",
+      "sha256": "d9f2b6949c8a92205d7b58a47d10f98d8220790803f78e44c727e65697e9c7b9",
+      "method": "download"
+    },
+    "Cjrm-c9.svg": {
+      "glyph": "c9",
+      "revision": 861594511,
+      "uploaded": "2018-08-23T08:54:43Z",
+      "commons_sha1": "8c3952252417a346f797596e66eea664ebb2d7b5",
+      "sha256": "d77eceb1aac32139cfa6fff3d593036c2d6d99d9a1c1e82c8e0a9804fcaff1ba",
+      "method": "reserialized"
+    },
+    "Cjrm-d0.svg": {
+      "glyph": "d0",
+      "revision": 861594514,
+      "uploaded": "2018-08-23T08:54:43Z",
+      "commons_sha1": "cd097fe3eb0b61b17ded0fd45376547b5bb75dec",
+      "sha256": "d5849f852f79fde99c6fe0dfdfc696a66f734019edeaa3380fd16320ed0fde76",
+      "method": "reserialized"
+    },
+    "Cjrm-d1.svg": {
+      "glyph": "d1",
+      "revision": 861594518,
+      "uploaded": "2018-08-23T08:54:44Z",
+      "commons_sha1": "56836ad2344ba2f36f009ea664830a17ee083b40",
+      "sha256": "871b7b328d9a40a08d27fe5cfb6c078e96dfe2764ae8e5cc60f60ccc77f3cdfa",
+      "method": "reserialized"
+    },
+    "Cjrm-d2.svg": {
+      "glyph": "d2",
+      "revision": 861594522,
+      "uploaded": "2018-08-23T08:54:45Z",
+      "commons_sha1": "9df7c6aa141ca66c606185b6469d62bf18050908",
+      "sha256": "e992bce18782ac77fae77c4ff02a48a3f82df51f314eb4a94a7036ac139f9784",
+      "method": "reserialized"
+    },
+    "Cjrm-d3.svg": {
+      "glyph": "d3",
+      "revision": 861594526,
+      "uploaded": "2018-08-23T08:54:46Z",
+      "commons_sha1": "64aed95c90e78e58fc4a0c9827f7fd762c2a7133",
+      "sha256": "03f2975cee4872bd9109e977d22678df04a08cf3092d0a1b14dff65e8f96b81b",
+      "method": "reserialized"
+    },
+    "Cjrm-d4.svg": {
+      "glyph": "d4",
+      "revision": 861594528,
+      "uploaded": "2018-08-23T08:54:47Z",
+      "commons_sha1": "0c1ea0314379a1a8573fa1c8ada6f2d39aaa6258",
+      "sha256": "e7270cd09accfb6ef8b03a1bf2aa62fcef5677087a13a593ef02c35cd508682b",
+      "method": "reserialized"
+    },
+    "Cjrm-d5.svg": {
+      "glyph": "d5",
+      "revision": 861594535,
+      "uploaded": "2018-08-23T08:54:49Z",
+      "commons_sha1": "33a59e90b12c6096eb4570190f12c7f743d6e908",
+      "sha256": "45d0dc6863a02a967ea01feac53b55092f460de2f49fd04ebff1b4dbabf32851",
+      "method": "reserialized"
+    },
+    "Cjrm-d6.svg": {
+      "glyph": "d6",
+      "revision": 861594537,
+      "uploaded": "2018-08-23T08:54:49Z",
+      "commons_sha1": "63bd9f5b0983162dc2d4df54028be3f262134d15",
+      "sha256": "48020788257addf9ec9e9549caf13ae4583404a23851d8925a96dca9bd4267de",
+      "method": "reserialized"
+    },
+    "Cjrm-d7.svg": {
+      "glyph": "d7",
+      "revision": 861594543,
+      "uploaded": "2018-08-23T08:54:50Z",
+      "commons_sha1": "0ebeed2d03f1876298213c98c5ec20ff08f365d9",
+      "sha256": "9a2d620cbc58bea0fc2958b7ef9fc5629ddf6ce1234b75520a4bcb5c59a5d333",
+      "method": "download"
+    },
+    "Cjrm-e0.svg": {
+      "glyph": "e0",
+      "revision": 861594551,
+      "uploaded": "2018-08-23T09:19:21Z",
+      "commons_sha1": "d2f068dd6085c3a8684e911af0ff9b7bd20e87be",
+      "sha256": "3f5dad99916f741a1ad8853da18afab111a91a80f5dd8653e1b9457818542e33",
+      "method": "reserialized"
+    },
+    "Cjrm-e1.svg": {
+      "glyph": "e1",
+      "revision": 861594554,
+      "uploaded": "2018-08-23T09:19:21Z",
+      "commons_sha1": "f9bb68eabe5d6d8651d4b6523040a5ffacb32656",
+      "sha256": "d852f508f21e01077a6f7e39f0b69d26aaec53d0105e9d7108672085e31eff4c",
+      "method": "reserialized"
+    },
+    "Cjrm-e2.svg": {
+      "glyph": "e2",
+      "revision": 861594557,
+      "uploaded": "2018-08-23T09:19:21Z",
+      "commons_sha1": "008bd0a52ff571add425a4050d73729bb74dd547",
+      "sha256": "934a6575d7227de39b4eb90d52a8196e4a0f96fa1a0b8c995a2b9a52c3535cc7",
+      "method": "reserialized"
+    },
+    "Cjrm-e3.svg": {
+      "glyph": "e3",
+      "revision": 861594561,
+      "uploaded": "2018-08-23T09:19:24Z",
+      "commons_sha1": "460584e312db28e4048107a9f0fe3c289dca6cd5",
+      "sha256": "9ea7d470dcb5b81bef2527db9112833ce38269432df0f830101e7e059a8dd0af",
+      "method": "reserialized"
+    },
+    "Cjrm-e4.svg": {
+      "glyph": "e4",
+      "revision": 861594563,
+      "uploaded": "2018-08-23T09:19:24Z",
+      "commons_sha1": "a3c584a0f0023f222ab401105a3700d37197698e",
+      "sha256": "fd9e0e608c0665c6a3102ab2ca4eaeeee444858b2c8a1ffe5ded05217b4b1f6a",
+      "method": "reserialized"
+    },
+    "Cjrm-e5.svg": {
+      "glyph": "e5",
+      "revision": 861594568,
+      "uploaded": "2018-08-23T09:19:24Z",
+      "commons_sha1": "f49d309d50651187bbffb159c25014f3f05bec6c",
+      "sha256": "3f74b17fcbe7abe255dd0746294a7167cff25c6b0628efec7593a58bf05f25bb",
+      "method": "reserialized"
+    },
+    "Cjrm-e6.svg": {
+      "glyph": "e6",
+      "revision": 861594571,
+      "uploaded": "2018-08-23T09:19:27Z",
+      "commons_sha1": "8090328b6c7c79a89d161e7b5f13128b9018e467",
+      "sha256": "82e0cbc1fa8c1cb0b35d6fea926d0d4ce8558e1c75bd9b86c432edb627f59839",
+      "method": "reserialized"
+    },
+    "Cjrm-e7.svg": {
+      "glyph": "e7",
+      "revision": 861594576,
+      "uploaded": "2018-08-23T09:19:27Z",
+      "commons_sha1": "8b0c9911b1f6e58d8925ece0e55d83c74705dd06",
+      "sha256": "53864bdb0324812771d77bc4aa651f8e0c9d4c4b98857b0466a2b141dbcfed5e",
+      "method": "reserialized"
+    },
+    "Cjrm-e8.svg": {
+      "glyph": "e8",
+      "revision": 861594581,
+      "uploaded": "2018-08-23T09:19:27Z",
+      "commons_sha1": "b72ed5e4c5d5de8da2eac6ce72dc20f05034ec3d",
+      "sha256": "7be3e45c0c3ad2d8fc0c54022cfbd521df3f2ee9e7725f3fa6c2c736a88efa70",
+      "method": "reserialized"
+    },
+    "Cjr5m-e1.svg": {
+      "glyph": "e9",
+      "revision": 861592148,
+      "uploaded": "2018-08-23T16:42:10Z",
+      "commons_sha1": "30939d3bba5c39b2526df43610881f436e1951bd",
+      "sha256": "8a53d24755b7f57a264e6ad3b69032a646e2740f55e94448ad4dc102e839b66d",
+      "method": "download"
+    },
+    "Cjrm-f0.svg": {
+      "glyph": "f0",
+      "revision": 861594588,
+      "uploaded": "2018-08-23T09:19:29Z",
+      "commons_sha1": "a6135588216f97497a93f06db5b5d9781a563466",
+      "sha256": "815877bfda40104ef34eec60a9141cff30906f88502b3e735fe89b3f1f8c214a",
+      "method": "reserialized"
+    },
+    "Cjrm-f1.svg": {
+      "glyph": "f1",
+      "revision": 861594599,
+      "uploaded": "2018-08-23T09:19:29Z",
+      "commons_sha1": "68f8fe7a47f396d07f496cc592718679b0a7f944",
+      "sha256": "1582cc43dad4b7edfb46e2f2f3aa9f84087137063efec5465bd37bdbf9d438fe",
+      "method": "reserialized"
+    },
+    "Cjrm-f11.svg": {
+      "glyph": "f11",
+      "revision": 861594607,
+      "uploaded": "2019-09-07T23:26:23Z",
+      "commons_sha1": "47cb3cf4b8215e3126805e7a4ed6f15b4548175c",
+      "sha256": "7e1fe27d8577f94f3c5d444c932ccff54ebea0785cebc58c8230fc254c8cdab1",
+      "method": "reserialized"
+    },
+    "Cjrm-f2.svg": {
+      "glyph": "f2",
+      "revision": 861594610,
+      "uploaded": "2018-08-23T09:19:30Z",
+      "commons_sha1": "aa93841c3052183bb2c4b1338f42f667c914c461",
+      "sha256": "2cfb856da6c82ae66d19bd65e201a93dca2aa06ef3a04198147bba7cdc2e86ec",
+      "method": "reserialized"
+    },
+    "Cjrm-f3.svg": {
+      "glyph": "f3",
+      "revision": 861594612,
+      "uploaded": "2018-08-23T09:19:32Z",
+      "commons_sha1": "d70594f607f1157d289fdeb9c4869bad30b3b9f1",
+      "sha256": "3dc507271bd760d0c277a5c82f7855f68d5b9887eb6abb9dd28421703f917f82",
+      "method": "reserialized"
+    },
+    "Cjrm-f4.svg": {
+      "glyph": "f4",
+      "revision": 861594614,
+      "uploaded": "2018-08-23T09:19:32Z",
+      "commons_sha1": "b17da04f8f1cba74fb6891849b1d29fba0f77f9c",
+      "sha256": "bb379d63571dbcdfac1b7b742efdfd26d4974635b402401bb4e3a99ed5141072",
+      "method": "reserialized"
+    },
+    "Cjrm-f5.svg": {
+      "glyph": "f5",
+      "revision": 861594620,
+      "uploaded": "2018-08-23T09:19:32Z",
+      "commons_sha1": "c79a2a4d28395075aadab9d8127fb2e85d5515a3",
+      "sha256": "85215d942e785c7ab74b821448ea231053db7d3f135d61c91214cfaa49ce3f5b",
+      "method": "reserialized"
+    },
+    "Cjrm-f6.svg": {
+      "glyph": "f6",
+      "revision": 861594625,
+      "uploaded": "2018-08-23T09:19:35Z",
+      "commons_sha1": "2dfc60859121206e144fbbc5fae9723410a27e6a",
+      "sha256": "ebf200858a0630fbd645fc476a9e34d88024cbd45e947f26f1c94e08bad778a7",
+      "method": "reserialized"
+    },
+    "Cjrm-f7.svg": {
+      "glyph": "f7",
+      "revision": 861594627,
+      "uploaded": "2018-08-23T09:19:35Z",
+      "commons_sha1": "4cfbbb6b3f80893b40afeb11bab9a0892190e486",
+      "sha256": "1d6e4dedde24e3f900bd739183f4786335f886801f2b1885711a332b8963ee6d",
+      "method": "reserialized"
+    },
+    "Cjrm-f8.svg": {
+      "glyph": "f8",
+      "revision": 861594631,
+      "uploaded": "2018-08-23T09:19:35Z",
+      "commons_sha1": "6b9a451a7d217ae07d270cb9e82c253cb19b0bc1",
+      "sha256": "33f95e726145216535f7607f912853b02d92cda7a382b69a8818bffbf3aee8ce",
+      "method": "reserialized"
+    },
+    "Cjrm-f9.svg": {
+      "glyph": "f9",
+      "revision": 861594636,
+      "uploaded": "2018-08-23T09:19:38Z",
+      "commons_sha1": "6c66b7b6f7870ed526121f9685fbf59cba3153c2",
+      "sha256": "34e57965d1893e0edd1fe01a64e8c5030d8102b3157e614a3b0a07d90ccf3a92",
+      "method": "reserialized"
+    },
+    "Cjrm-g0.svg": {
+      "glyph": "g0",
+      "revision": 861594640,
+      "uploaded": "2018-08-23T09:19:38Z",
+      "commons_sha1": "fb32dac3511d327e1d354bcb1f32547cba9ce9ba",
+      "sha256": "30470438c50b4379434bf8cc752bc0b522867b3cefa49b46d759a65410c6b4d8",
+      "method": "reserialized"
+    },
+    "Cjrm-g1.svg": {
+      "glyph": "g1",
+      "revision": 861594643,
+      "uploaded": "2018-08-23T09:19:40Z",
+      "commons_sha1": "680506d930a92d6ef518a3b2f83301ca157b59a8",
+      "sha256": "a9c9afff310ca4444c12627b7bb1add961e0847dee7615afc0fa3a593979c3b0",
+      "method": "reserialized"
+    },
+    "Cjrm-g2.svg": {
+      "glyph": "g2",
+      "revision": 861594645,
+      "uploaded": "2018-08-23T09:19:41Z",
+      "commons_sha1": "30f86ede4e6e37889ab1ddbbbbad959796d2d57f",
+      "sha256": "21d9f86125334c2b4431f5ae8e78fccc533e139cebe745e44eceb39adbd063ad",
+      "method": "reserialized"
+    },
+    "Cjrm-g3.svg": {
+      "glyph": "g3",
+      "revision": 861594648,
+      "uploaded": "2018-08-23T09:19:41Z",
+      "commons_sha1": "1429515c2fd64a84bfe4c61a247e122c33aa5edd",
+      "sha256": "da77cdd672cb22eaa0b68e84bf197845e814ee651d60a3725773497987f62490",
+      "method": "reserialized"
+    },
+    "Cjrm-h0.svg": {
+      "glyph": "h0",
+      "revision": 861594657,
+      "uploaded": "2018-08-23T09:19:43Z",
+      "commons_sha1": "e448c6a4cfbe38a7895d7d960f19cbe68ef6ab9c",
+      "sha256": "20350f5b5edb246e7f402b693b3e86f6b83a6efb300f57053b9db56f055e3c58",
+      "method": "reserialized"
+    },
+    "Cjrm-h1.svg": {
+      "glyph": "h1",
+      "revision": 861594664,
+      "uploaded": "2018-08-23T09:19:43Z",
+      "commons_sha1": "2794af55ce5091983f373ec56c3ce2914adb356d",
+      "sha256": "85e3e25bd9b16e2c85aea4bd5e79f124e963367842b60095b7fbfac5d2efc1b7",
+      "method": "reserialized"
+    },
+    "Cjrm-h2.svg": {
+      "glyph": "h2",
+      "revision": 861594668,
+      "uploaded": "2018-08-23T09:19:46Z",
+      "commons_sha1": "f571213277cf2208c56b5f3faec48eb1634b348e",
+      "sha256": "ce5e3e89a1138071d210673d70a09fbd8c1475e101437fe6f0cb0fefd01f14fc",
+      "method": "reserialized"
+    },
+    "Cjrm-h3.svg": {
+      "glyph": "h3",
+      "revision": 861594670,
+      "uploaded": "2018-08-23T09:19:46Z",
+      "commons_sha1": "9258186fdbc680b2fee0a425ca96de5648868cb0",
+      "sha256": "5637a0e9d8440f86ccb2e384726d1ab429c64f6f38ece67ce410352c2b0da90a",
+      "method": "reserialized"
+    },
+    "Cjrm-h4.svg": {
+      "glyph": "h4",
+      "revision": 861594673,
+      "uploaded": "2018-08-23T09:19:46Z",
+      "commons_sha1": "410771c0979d2c1c6035ead0592e608956efe575",
+      "sha256": "3db272f1fbeec470464253eb9a64f0e7055d2f19bf5bebd1c1e3df22a58a3b06",
+      "method": "reserialized"
+    },
+    "Cjrm-h5.svg": {
+      "glyph": "h5",
+      "revision": 861594676,
+      "uploaded": "2018-08-23T09:19:49Z",
+      "commons_sha1": "693fca1622971edda783a46c873e656f52b6a604",
+      "sha256": "3630235ba749b26e2613f967bad58b08919efde11b86aa6b91b2ecea5899780a",
+      "method": "reserialized"
+    },
+    "Cjrm-h6.svg": {
+      "glyph": "h6",
+      "revision": 861594678,
+      "uploaded": "2018-08-23T09:19:49Z",
+      "commons_sha1": "a6ccfb1d758d317aabf51f0ff4a196dbdc50f752",
+      "sha256": "27073f02efe5886f338ae84c2941a20ae4b8512d2ad4bc47c3ddcfa520da03d2",
+      "method": "reserialized"
+    },
+    "Cjrm-i0.svg": {
+      "glyph": "i0",
+      "revision": 861594681,
+      "uploaded": "2018-08-23T09:19:49Z",
+      "commons_sha1": "cfcc10c747876d404471f5be7ebf8a44fc81aed9",
+      "sha256": "fbf1a38d5f03dcf5db1a4d7d5d9569e54587407a4a4df41425e995d68c0d3c9c",
+      "method": "reserialized"
+    },
+    "Cjrm-i1.svg": {
+      "glyph": "i1",
+      "revision": 861594684,
+      "uploaded": "2018-08-23T09:19:51Z",
+      "commons_sha1": "a41d5d5d39635e8ddc762e664dc82b02f71c6c67",
+      "sha256": "8fb2e9d7dd2fe2d9b85c8a0fea0e4e8bd5a158f6cea47cea0532a426fc90d28b",
+      "method": "reserialized"
+    },
+    "Cjrm-i2.svg": {
+      "glyph": "i2",
+      "revision": 861594689,
+      "uploaded": "2018-08-23T09:19:52Z",
+      "commons_sha1": "5cd2975996a461119afd2a6b0aba44aef774c003",
+      "sha256": "e86afc55ecfcfd2b01d34cd9a0ff3abe683ccb3c6e94a751a8e81daef5f5de6f",
+      "method": "reserialized"
+    },
+    "Cjrm-i3.svg": {
+      "glyph": "i3",
+      "revision": 861594693,
+      "uploaded": "2018-08-23T09:19:52Z",
+      "commons_sha1": "60c0b2cde9728fdf651fc879e91cf6527906f480",
+      "sha256": "c97d6fce99f7cbaf34041dd15be4f788959cad4b8452f470ce237a656e9900dc",
+      "method": "reserialized"
+    },
+    "Cjrm-i4.svg": {
+      "glyph": "i4",
+      "revision": 861594696,
+      "uploaded": "2018-09-05T02:21:57Z",
+      "commons_sha1": "03d25a3ad33e46ab389d71c9ae4419f0e7fac7ff",
+      "sha256": "a2fab53d8147e6cd665fd059a9abbc7f1e22c2826bbdbb27544f6f32faa919fd",
+      "method": "reserialized"
+    },
+    "Cjrm-j0.svg": {
+      "glyph": "j0",
+      "revision": 861594702,
+      "uploaded": "2018-08-23T09:19:55Z",
+      "commons_sha1": "f38ea8a361323de0e83ac6a1218a61a4f14fede7",
+      "sha256": "e6feba55ac9a25c1b359d4c0dbb18decd9b6911a74304a3b24fa09e9758b3006",
+      "method": "reserialized"
+    },
+    "Cjrm-j1.svg": {
+      "glyph": "j1",
+      "revision": 861594703,
+      "uploaded": "2018-08-23T09:19:57Z",
+      "commons_sha1": "8526f20445e43ba8b03f638552b698d8522d069a",
+      "sha256": "33068069e126554f6a1f1f1b8cad8659774ca9e5dae269979548f34d6a305a13",
+      "method": "reserialized"
+    },
+    "Cjrm-j2.svg": {
+      "glyph": "j2",
+      "revision": 861594706,
+      "uploaded": "2018-08-23T09:19:57Z",
+      "commons_sha1": "0d2171ccb7a787c09b92e72f94f0919f83e0e122",
+      "sha256": "bb81d7a76cf412780f8b71e542b570e9579053b58ec1db11f7509ccdde548638",
+      "method": "reserialized"
+    },
+    "Cjrm-j3.svg": {
+      "glyph": "j3",
+      "revision": 861594707,
+      "uploaded": "2018-08-23T09:19:58Z",
+      "commons_sha1": "7c0424f52dfe565d4e1f1ae90d777367c89e697c",
+      "sha256": "90d5dae6e81e32d6649eba949261d9706f3f981591c2490e06aeb290c7d61630",
+      "method": "reserialized"
+    },
+    "Cjrm-k0.svg": {
+      "glyph": "k0",
+      "revision": 861594710,
+      "uploaded": "2018-08-23T10:06:21Z",
+      "commons_sha1": "246a2c036bd83050b106fbd61047198394de6f20",
+      "sha256": "5481b17b6a4586715766529f2099de6a0cf96aaa89c56309fca87bb79775f385",
+      "method": "reserialized"
+    },
+    "Cjrm-k1.svg": {
+      "glyph": "k1",
+      "revision": 861594715,
+      "uploaded": "2018-08-23T10:05:42Z",
+      "commons_sha1": "94537bee1744054988307e254a3b2e6cfb9d64f6",
+      "sha256": "33ffaaf093f161ccf28abc5be51bf15a39a480921261260a95817849c9e1641a",
+      "method": "reserialized"
+    },
+    "Cjrm-k11.svg": {
+      "glyph": "k11",
+      "revision": 861594720,
+      "uploaded": "2018-08-23T10:05:49Z",
+      "commons_sha1": "afa3ddd551f1aeee2be6f7fba07d4b9f4af40ead",
+      "sha256": "6e2afec5678fc6637a2b187e6cbcab6dbb600d84c0ee4a44bf9b6c976d635fb8",
+      "method": "reserialized"
+    },
+    "Cjrm-k2.svg": {
+      "glyph": "k2",
+      "revision": 861594727,
+      "uploaded": "2018-08-23T10:05:42Z",
+      "commons_sha1": "4609db95248b2390bcb7f42393bd9e0df8314ae9",
+      "sha256": "d3ba8786156be7c049c1aafb5a5716705887cb4b320238650a0a4ff762b3b2ea",
+      "method": "reserialized"
+    },
+    "Cjrm-k3.svg": {
+      "glyph": "k3",
+      "revision": 861594732,
+      "uploaded": "2018-08-23T10:05:42Z",
+      "commons_sha1": "04674d2e28f2cdced499aec0c18517cd54a37e9b",
+      "sha256": "4ef21060fcf702d8a85e8e10e6f55b65c2e73cd707c2599492038fa445740056",
+      "method": "reserialized"
+    },
+    "Cjrm-k4.svg": {
+      "glyph": "k4",
+      "revision": 861594737,
+      "uploaded": "2018-08-23T10:05:44Z",
+      "commons_sha1": "4193fa0b5970d9133635f38bc16f251cb0f12506",
+      "sha256": "5f83183695ec431d10d45b1b382ab07bce67b963c6338057ed3dc32f0414f8c4",
+      "method": "reserialized"
+    },
+    "Cjrm-k5.svg": {
+      "glyph": "k5",
+      "revision": 861594743,
+      "uploaded": "2018-08-23T10:05:45Z",
+      "commons_sha1": "794b9bb9f8561e6a5dcdfa89792866862a659e1a",
+      "sha256": "e241176586be0566b92e3cd5f6ab6f47e4e4955698b7e1238ce328202d9cc8b7",
+      "method": "reserialized"
+    },
+    "Cjrm-l0.svg": {
+      "glyph": "l0",
+      "revision": 861594760,
+      "uploaded": "2018-08-23T10:05:52Z",
+      "commons_sha1": "1d2b2ea02007ebabd2706265fc64e00838c2ccbe",
+      "sha256": "1e9c65c27dd4352805efaed0fd507089a503111da0b9bdca726e03f05442176b",
+      "method": "reserialized"
+    },
+    "Cjrm-l1.svg": {
+      "glyph": "l1",
+      "revision": 861594764,
+      "uploaded": "2018-08-23T10:05:52Z",
+      "commons_sha1": "0e0e8ef741992dbaac1330905dc8e537cf63ff2e",
+      "sha256": "43d7cdc29e4ec9caf102aa86296aec8468f57bf2e22a8901f731951c976cd8f7",
+      "method": "reserialized"
+    },
+    "Cjrm-l2.svg": {
+      "glyph": "l2",
+      "revision": 861594776,
+      "uploaded": "2018-08-23T10:05:53Z",
+      "commons_sha1": "edfcc41b4c06266f2fe66aad1f5e28cafe3ad00f",
+      "sha256": "6e4d1f2205faa879b4b338335d69e3eb01846a2e18a1aa73732ee35d8f81b3b5",
+      "method": "reserialized"
+    },
+    "Cjrm-l3.svg": {
+      "glyph": "l3",
+      "revision": 861594781,
+      "uploaded": "2018-08-23T10:05:55Z",
+      "commons_sha1": "cf7515f4103e3d525ffbd54ff92c335399df9123",
+      "sha256": "47e1418d1e4ff824fc7b40d38ce41ede047d564257c9d682f1d0e534e8dfe99d",
+      "method": "reserialized"
+    },
+    "Cjrm-l4.svg": {
+      "glyph": "l4",
+      "revision": 861594791,
+      "uploaded": "2018-08-23T10:05:55Z",
+      "commons_sha1": "cc5aca6a999d50841b7481fbfd50df7d0ae5654c",
+      "sha256": "e7ca647c049c706c15b5776825c4be4bb8e47413c5c74d7dc80e245d824345ca",
+      "method": "reserialized"
+    },
+    "Cjrm-l5.svg": {
+      "glyph": "l5",
+      "revision": 861594799,
+      "uploaded": "2018-08-23T10:05:56Z",
+      "commons_sha1": "725fef0d963ea88c42887a791ddf80aac07b9670",
+      "sha256": "10008890d79c621bcafda5d3340bdd79c642e43cae0ccfc2fb031b8cf088cd9e",
+      "method": "reserialized"
+    },
+    "Cjrm-l6.svg": {
+      "glyph": "l6",
+      "revision": 861594809,
+      "uploaded": "2018-08-23T10:05:57Z",
+      "commons_sha1": "ae8c5bdd4d730c51b42f1fd6a83c04e8c0991b89",
+      "sha256": "a1b41176fe6eb7b03141aaf3928f6014953b9e0db9be46e28d591633060fa1ac",
+      "method": "reserialized"
+    },
+    "Cjrm-m0.svg": {
+      "glyph": "m0",
+      "revision": 861594833,
+      "uploaded": "2018-08-23T10:06:03Z",
+      "commons_sha1": "1bc6a524983a81fa4fbe0b8f57d53668529935cd",
+      "sha256": "c8474c596dbcb6ec4f092381035e34f2eef12678d6d2aa597bf61a5e08df0b5c",
+      "method": "reserialized"
+    },
+    "Cjrm-m1.svg": {
+      "glyph": "m1",
+      "revision": 861594836,
+      "uploaded": "2018-08-23T10:06:03Z",
+      "commons_sha1": "715efa0504fd826368357504165ba88fa93cc03b",
+      "sha256": "6eafe79b834d3a63f6e0ed8fce9dad4dbfc9b50b629a19a0981d21bd751f080a",
+      "method": "reserialized"
+    },
+    "Cjrm-m2.svg": {
+      "glyph": "m2",
+      "revision": 861594840,
+      "uploaded": "2018-08-23T10:06:05Z",
+      "commons_sha1": "feb09eb9f6182de281af7bb2b0e9143bfb07beaa",
+      "sha256": "724dd308829de92b2f5316b6377aa7c42beb175f691b0303e5a4412432a96a09",
+      "method": "reserialized"
+    },
+    "Cjrm-m3.svg": {
+      "glyph": "m3",
+      "revision": 861594843,
+      "uploaded": "2018-08-23T10:06:06Z",
+      "commons_sha1": "0e66340414f5a475b48c37d097ac8f254759bf36",
+      "sha256": "69001a4cf2d81974906814cc1a043d9a1c29940e26624ff22909239425f44e17",
+      "method": "reserialized"
+    },
+    "Cjrm-m4.svg": {
+      "glyph": "m4",
+      "revision": 861594847,
+      "uploaded": "2018-08-23T10:06:06Z",
+      "commons_sha1": "712fc1f18f8dfa486d3ff60fd727ec8ea9c2a184",
+      "sha256": "40af05d6fb9bcd7adf5f0c85c340395297f22f8cfe67b5f302e863a62cf5c652",
+      "method": "reserialized"
+    },
+    "Cjrm-m5.svg": {
+      "glyph": "m5",
+      "revision": 861594849,
+      "uploaded": "2018-08-23T10:06:08Z",
+      "commons_sha1": "42e7ee2f31a368170e7196c69df03643daa9e504",
+      "sha256": "0315e06ce5ca0649c890cf65b8cbf6f6312ac5b38ea1e519d5b564977b27a7be",
+      "method": "reserialized"
+    },
+    "Cjrm-m6.svg": {
+      "glyph": "m6",
+      "revision": 861594854,
+      "uploaded": "2018-08-23T10:06:08Z",
+      "commons_sha1": "cb12856861b86447f4884a473f45f4624ea6b7de",
+      "sha256": "89c73421c4452fc3f326fba126d37b6e47b571109f9e8876f67581bdebaea072",
+      "method": "reserialized"
+    },
+    "Cjrm-n0.svg": {
+      "glyph": "n0",
+      "revision": 861594858,
+      "uploaded": "2018-08-23T10:06:08Z",
+      "commons_sha1": "3afd7bebba38cbbbba2a4f711863fa081401c418",
+      "sha256": "ae728af94175002742eceb0a156c8a4faf250f96b112086373f58286bda38f54",
+      "method": "reserialized"
+    },
+    "Cjrm-n1.svg": {
+      "glyph": "n1",
+      "revision": 861594863,
+      "uploaded": "2018-08-23T10:06:11Z",
+      "commons_sha1": "12685bd353a4c7e3a7dd6e53fa41eadef9cfc1ea",
+      "sha256": "34d8d148fd9b376c8d731c2f1acf4db311cdd6a61246680253c5f9bfa88152c1",
+      "method": "reserialized"
+    },
+    "Cjrm-n10.svg": {
+      "glyph": "n10",
+      "revision": 861594864,
+      "uploaded": "2018-08-23T10:06:18Z",
+      "commons_sha1": "8e806fc0160718bc39439372a7e46d96f04acbd8",
+      "sha256": "0240ba9375b9df7da6e614fb88a7dac37d61fa774f696b6bb740ddb8c0236802",
+      "method": "reserialized"
+    },
+    "Cjrm-n11.svg": {
+      "glyph": "n11",
+      "revision": 861594867,
+      "uploaded": "2018-08-23T10:06:19Z",
+      "commons_sha1": "f8ed0e35b9fff07820f2e57cb5c0fe2b115484d8",
+      "sha256": "03dcf183919a83c6e91365f3d15b78d7a567a9ec977e9c0645f8fcf7c65b5bee",
+      "method": "reserialized"
+    },
+    "Cjrm-n12.svg": {
+      "glyph": "n12",
+      "revision": 861594869,
+      "uploaded": "2018-08-23T10:06:19Z",
+      "commons_sha1": "6cbaebba77f4c9a5379675bbfc7e8cf2dae4f23c",
+      "sha256": "f70999fa4c85b546c4cd9f115b48e7ea7cc291a032e07efff91b05848d1febca",
+      "method": "reserialized"
+    },
+    "Cjrm-n2.svg": {
+      "glyph": "n2",
+      "revision": 861594872,
+      "uploaded": "2018-08-23T10:06:11Z",
+      "commons_sha1": "e199c0c306cedab2b9fa77a16b71438a9dc7d1e4",
+      "sha256": "3ac5abee65612d7a3b4ee6ff048e80e78cc5a3318a3d86e21b19c0c801cd3849",
+      "method": "reserialized"
+    },
+    "Cjrm-n3.svg": {
+      "glyph": "n3",
+      "revision": 861594875,
+      "uploaded": "2018-08-23T10:06:11Z",
+      "commons_sha1": "d0d3463760b4e77dedda8476bc1a4c79c401564f",
+      "sha256": "586145cb0e4baee7d59ead82525253f8d81c53eb1dd8c43f52e0db586c831160",
+      "method": "reserialized"
+    },
+    "Cjrm-n4.svg": {
+      "glyph": "n4",
+      "revision": 861594878,
+      "uploaded": "2018-08-23T10:06:13Z",
+      "commons_sha1": "f63ef09ad1bfb87a2faf3515ce07d1f89127cded",
+      "sha256": "57e896a3f6b00d7c2f01c15604cb70f4041e7f2627e36fb689d575beaa28f4a3",
+      "method": "reserialized"
+    },
+    "Cjrm-n5.svg": {
+      "glyph": "n5",
+      "revision": 861594886,
+      "uploaded": "2018-08-23T10:06:13Z",
+      "commons_sha1": "78f76de2c90472e96cd8bbd9270036ebe3b6d3f2",
+      "sha256": "4920b990f5dd028f2e8f5375a162bfc6f43a7179463bb40d05951b0057094682",
+      "method": "reserialized"
+    },
+    "Cjrm-n7.svg": {
+      "glyph": "n7",
+      "revision": 861594906,
+      "uploaded": "2018-08-23T10:06:16Z",
+      "commons_sha1": "58efbcc69bfe5544f5cf648310b822617cafae33",
+      "sha256": "e5fae867121b2e6c10ead0efcd69464fcdc9f1bb1478299243f3813cca72eee0",
+      "method": "reserialized"
+    },
+    "Cjrm-n8.svg": {
+      "glyph": "n8",
+      "revision": 861594913,
+      "uploaded": "2018-08-23T10:06:16Z",
+      "commons_sha1": "605a1d877450e1c516c2dc6f5da014affb633150",
+      "sha256": "1af6e196e6c23e35be978c3423ffbf2a484811f63d61c3d488a1243adc98c6b9",
+      "method": "reserialized"
+    },
+    "Cjrm-n9.svg": {
+      "glyph": "n9",
+      "revision": 861594944,
+      "uploaded": "2018-08-23T10:06:16Z",
+      "commons_sha1": "4f0320c4f2c9529e8af16c23c36fe12c2ee246b2",
+      "sha256": "e31482fff738a615389a46f6d0da5002e9e52f3a55b539338ad51f0703d7bce7",
+      "method": "reserialized"
+    },
+    "Cjrm-o0.svg": {
+      "glyph": "o0",
+      "revision": 861594952,
+      "uploaded": "2018-08-23T10:38:01Z",
+      "commons_sha1": "2f97094bf879a0241151cf4625a3a037e980142d",
+      "sha256": "c6eeaa773d883ab6ab59f14b610529d12bf18896ce44f8910ee39a376d96f39c",
+      "method": "reserialized"
+    },
+    "Cjrm-o10.svg": {
+      "glyph": "o10",
+      "revision": 861594967,
+      "uploaded": "2018-08-23T10:38:10Z",
+      "commons_sha1": "ab20b0ac076578d37f24663927845547243ae796",
+      "sha256": "2133658bddac6ab94328aa2e38675418825c2e29bb36d2a198a60a89aa387056",
+      "method": "reserialized"
+    },
+    "Cjrm-o11.svg": {
+      "glyph": "o11",
+      "revision": 861594978,
+      "uploaded": "2018-08-23T10:38:10Z",
+      "commons_sha1": "9b8f8583c214e04d0047768d980c45308287ba5c",
+      "sha256": "df1a455cd91b9b2040ca61bf5060c5c88e498778f66843281b3986599c8ba5a7",
+      "method": "reserialized"
+    },
+    "Cjrm-o12.svg": {
+      "glyph": "o12",
+      "revision": 861594985,
+      "uploaded": "2018-08-23T10:38:12Z",
+      "commons_sha1": "106a9492ba8bb7b0cb0b8189dbbc02aa9c70dddc",
+      "sha256": "8db5287fcfe5d4a4c3dce285075a2f9a469ed595e37008119a871c91e1e9dc18",
+      "method": "reserialized"
+    },
+    "Cjrm-o13.svg": {
+      "glyph": "o13",
+      "revision": 861594993,
+      "uploaded": "2018-08-23T10:38:12Z",
+      "commons_sha1": "bf6aaf39047b7cfa5df3d5ccd5e45b8e2a9c1f9c",
+      "sha256": "99d29a89d6ac9a204907049dd9ddb5184fc15ec997cc2aab8e8c49c02dea6d2e",
+      "method": "reserialized"
+    },
+    "Cjrm-o14.svg": {
+      "glyph": "o14",
+      "revision": 861595000,
+      "uploaded": "2018-09-05T02:26:53Z",
+      "commons_sha1": "19996f258ffb963b7e01ea61e40de86837d8c2ca",
+      "sha256": "f7aa05741b83b55b7550c55e4d01d86499ec4b80e1ff2899619421a93d4ad162",
+      "method": "reserialized"
+    },
+    "Cjrm-o2.svg": {
+      "glyph": "o2",
+      "revision": 861595010,
+      "uploaded": "2018-08-23T10:38:01Z",
+      "commons_sha1": "2cc8df1f55d5c17708ccd4d05a3b5e833d925d52",
+      "sha256": "1bc69d9e80a833efb8c51d3ad88a22eda517309ab5eee6064c3ba785022d19aa",
+      "method": "reserialized"
+    },
+    "Cjrm-o3.svg": {
+      "glyph": "o3",
+      "revision": 861595019,
+      "uploaded": "2018-08-23T10:38:04Z",
+      "commons_sha1": "20b28dfe9c2292465898f847677ddd2183ce8bbf",
+      "sha256": "f32ebb081b03efe84c95af66a04156c409437248db994f7081fbefba52f6dcf5",
+      "method": "reserialized"
+    },
+    "Cjrm-o4.svg": {
+      "glyph": "o4",
+      "revision": 861595027,
+      "uploaded": "2018-08-23T10:38:04Z",
+      "commons_sha1": "4df835b990ae326378be236f4dcf7f1c3e8df6ba",
+      "sha256": "1016a9e954c4ea4b5a4ce638fca19fbf556152cb7d814564d37adbb137d85565",
+      "method": "reserialized"
+    },
+    "Cjrm-o5.svg": {
+      "glyph": "o5",
+      "revision": 861595037,
+      "uploaded": "2018-08-23T10:38:04Z",
+      "commons_sha1": "7d4ab9886e81699751647531ee8bd7dd1af3d4cb",
+      "sha256": "80cdbdc6d58101375febe7dad0dbff1099b71ae99efa5c707a4b3c07e8e7feb1",
+      "method": "reserialized"
+    },
+    "Cjrm-o6.svg": {
+      "glyph": "o6",
+      "revision": 861595047,
+      "uploaded": "2018-08-23T10:38:07Z",
+      "commons_sha1": "ecfcda205250cd2508f8363beffe837b087b2b50",
+      "sha256": "10991b07c5f044ef8700d84591e6f1946ff3852968226734763c86b2b03c1508",
+      "method": "reserialized"
+    },
+    "Cjrm-o7.svg": {
+      "glyph": "o7",
+      "revision": 861595056,
+      "uploaded": "2018-08-23T10:38:07Z",
+      "commons_sha1": "6420540d01bd5df98168c08b3cf4dfca0b3ad25d",
+      "sha256": "f645432eb08e8abeac1e407bed0a46a7cfa8533067387b6cf8687d424a449732",
+      "method": "reserialized"
+    },
+    "Cjrm-o8.svg": {
+      "glyph": "o8",
+      "revision": 861595063,
+      "uploaded": "2018-08-23T10:38:07Z",
+      "commons_sha1": "a240408d2f156a608945fa76c3837b34f140f00a",
+      "sha256": "c40b76abf2a33791f47988e2c6f5e57e4f38ed0463902a2e65665115b5f5c47d",
+      "method": "reserialized"
+    },
+    "Cjrm-o9.svg": {
+      "glyph": "o9",
+      "revision": 861595070,
+      "uploaded": "2018-09-05T02:21:45Z",
+      "commons_sha1": "4406331111bac817bf6df974f33e66c1cc95a412",
+      "sha256": "c9bd3aba5e7775ccdb09251b8cef85b287dae53631e80b61cb58604c61fe27f6",
+      "method": "reserialized"
+    },
+    "Cjrm-p0.svg": {
+      "glyph": "p0",
+      "revision": 861595083,
+      "uploaded": "2018-08-23T10:38:13Z",
+      "commons_sha1": "2b1ce0258bb5227670e8cb508aba0a7699b1243a",
+      "sha256": "bd0b9c16347b536923361841022b8381916239ba9841663cd929888d12c462ed",
+      "method": "reserialized"
+    },
+    "Cjrm-p1.svg": {
+      "glyph": "p1",
+      "revision": 861595091,
+      "uploaded": "2018-08-23T10:38:15Z",
+      "commons_sha1": "93291bbc8ecac787a125d4c1cfa95d405880c728",
+      "sha256": "af59c10b0beb58c1c14771e6ae4a92742b89a6c4420a6df3974597bff5b03799",
+      "method": "reserialized"
+    },
+    "Cjrm-p10.svg": {
+      "glyph": "p10",
+      "revision": 861595098,
+      "uploaded": "2018-08-23T10:38:23Z",
+      "commons_sha1": "1f20af829a69f2d9abd3c2effa2e3e9604d4d25b",
+      "sha256": "ddd5004c94ad418b78b058c82533670fa5f6f9a450b1f4c65a091a5d932b9c24",
+      "method": "reserialized"
+    },
+    "Cjrm-p11.svg": {
+      "glyph": "p11",
+      "revision": 861595107,
+      "uploaded": "2018-08-23T10:38:24Z",
+      "commons_sha1": "b9a42c890e2b93dbd2cd978eb9214a625ac5dd82",
+      "sha256": "f804f8ea46da3d4c1f3482f41c1af0ed0f635ce9891e442f44923e97f9711531",
+      "method": "reserialized"
+    },
+    "Cjrm-p12.svg": {
+      "glyph": "p12",
+      "revision": 861595118,
+      "uploaded": "2018-08-23T10:38:24Z",
+      "commons_sha1": "4d1f8985a3562855cdb4e79b5eb42c0f306716ef",
+      "sha256": "dbd87e2f6c8f853625e58f2eaeda792d624cb0452aaf18c5bb2d02c3f48889e6",
+      "method": "reserialized"
+    },
+    "Cjrm-p13.svg": {
+      "glyph": "p13",
+      "revision": 861595128,
+      "uploaded": "2018-08-23T10:38:26Z",
+      "commons_sha1": "ea8cc1f8195da2981e30a4fd44fa92e4bf9a7d10",
+      "sha256": "dde69e084dbdc011789b606858e39a5479181de7ba87cd7bb75a3ef0d2ec7b69",
+      "method": "reserialized"
+    },
+    "Cjrm-p14.svg": {
+      "glyph": "p14",
+      "revision": 861595137,
+      "uploaded": "2018-08-23T10:38:26Z",
+      "commons_sha1": "a391a7e518df2ec493ae2fb9865db395d008e89c",
+      "sha256": "e7e2e80bc840b1e5d9141f28e6262e42aff1a664f882d4961abfbc5ec44ea623",
+      "method": "reserialized"
+    },
+    "Cjrm-p15.svg": {
+      "glyph": "p15",
+      "revision": 861595152,
+      "uploaded": "2018-08-23T10:38:26Z",
+      "commons_sha1": "e60879b31810e175c1a67119fb1f2d174051e19f",
+      "sha256": "0a6f8f7afebf703f6e707d2d3baec81d04acdea6fe6238f8f22c7e34953521cb",
+      "method": "reserialized"
+    },
+    "Cjrm-p16.svg": {
+      "glyph": "p16",
+      "revision": 861595164,
+      "uploaded": "2018-09-03T09:43:11Z",
+      "commons_sha1": "e72808b053cd58a9685b3424dfd3ba7000d387aa",
+      "sha256": "185cc257becce072031b781617ba6568e7cd43841142d69af85b147e41689dc0",
+      "method": "reserialized"
+    },
+    "Cjrm-p17.svg": {
+      "glyph": "p17",
+      "revision": 861595173,
+      "uploaded": "2018-09-03T09:46:34Z",
+      "commons_sha1": "4be69a48de1810f7080f28df6afcc30f66b40356",
+      "sha256": "48fb794ea5de2d4aa035a53bc02b5c3b0aaee437b45c5847ceba94628bbbb45a",
+      "method": "reserialized"
+    },
+    "Cjrm-p2.svg": {
+      "glyph": "p2",
+      "revision": 861595183,
+      "uploaded": "2018-08-23T10:38:15Z",
+      "commons_sha1": "005f70193dc0ef8969cc1b4cac803a199c3706d1",
+      "sha256": "f8101b7ed075bc1b450f6e9bf8c0e2b721300eefcd3077fa529196c857cfdeab",
+      "method": "reserialized"
+    },
+    "Cjrm-p3.svg": {
+      "glyph": "p3",
+      "revision": 861595194,
+      "uploaded": "2018-08-23T10:38:16Z",
+      "commons_sha1": "877b84781e439d50dfcb0afca6f64fe7ff7ffb74",
+      "sha256": "e1d129716a142a6f48a9e6ba09d3199c8f61c16f538e823966abeaa2fd204bab",
+      "method": "reserialized"
+    },
+    "Cjrm-p4.svg": {
+      "glyph": "p4",
+      "revision": 861595202,
+      "uploaded": "2018-08-23T10:38:18Z",
+      "commons_sha1": "a9b5895d69d2653f9d130383c41fbe54bb412a22",
+      "sha256": "19b0d83fe2ce2025dfad8531520ffbf98e73f813be103befda13ae43e2317dd3",
+      "method": "reserialized"
+    },
+    "Cjrm-p5.svg": {
+      "glyph": "p5",
+      "revision": 861595209,
+      "uploaded": "2018-08-23T10:38:18Z",
+      "commons_sha1": "95c28a00c51048ba7ddacb9acc437b924be65c9b",
+      "sha256": "330ad41e37f691e0e296fb86350eb2d6c9751f3c6552adc86ac642d64412a625",
+      "method": "reserialized"
+    },
+    "Cjrm-p6.svg": {
+      "glyph": "p6",
+      "revision": 861595221,
+      "uploaded": "2018-08-23T10:38:18Z",
+      "commons_sha1": "a43e78ac48b6cbd885536b6f18ef260ea74ce208",
+      "sha256": "9b57dbbfd2a0ade43ac191af22bfbc016ff7b6e43e9baa644b2c6d4536ad66b2",
+      "method": "reserialized"
+    },
+    "Cjrm-p7.svg": {
+      "glyph": "p7",
+      "revision": 861595231,
+      "uploaded": "2018-08-23T10:38:21Z",
+      "commons_sha1": "3ebe2813a43fd3a6c15af162ee6542277b732f62",
+      "sha256": "d045bdd9fa8bfe695df34f0daeda023263a0cfaf1c4810c7e4463a8d95f665e0",
+      "method": "reserialized"
+    },
+    "Cjrm-p8.svg": {
+      "glyph": "p8",
+      "revision": 861595243,
+      "uploaded": "2018-08-23T10:38:21Z",
+      "commons_sha1": "f43c11d8d5a06873d044620bf9aa1d11cedc0ce3",
+      "sha256": "29966969c56bb1e60cf090c3472890014a85f6677b70119c9f1db984c0e8d7c6",
+      "method": "download"
+    },
+    "Cjrm-p9.svg": {
+      "glyph": "p9",
+      "revision": 861595250,
+      "uploaded": "2018-08-23T10:38:21Z",
+      "commons_sha1": "d8aea63b04bb1ad4137e17cbb44e33e120cfff5b",
+      "sha256": "d81cc78f9d7843ad9fee97209f4d5fc95773516d84e76c23177780fc1f839842",
+      "method": "reserialized"
+    },
+    "Cjrm-q0.svg": {
+      "glyph": "q0",
+      "revision": 861595259,
+      "uploaded": "2018-08-23T10:38:29Z",
+      "commons_sha1": "6dd66344f7ec31b29a47e2d6dbe55149f7176854",
+      "sha256": "54bcbe506128f6bbade9388a64bc16f9d013e6afdf96b7354ea24414e16d81a9",
+      "method": "reserialized"
+    },
+    "Cjrm-q1.svg": {
+      "glyph": "q1",
+      "revision": 861595269,
+      "uploaded": "2018-08-23T10:38:31Z",
+      "commons_sha1": "a61c5e6bc4db1f4422b0a80d8ca7d0c743f4c5e0",
+      "sha256": "4f8a386f89d0122c30574e73c1eb17c1a49d92a685e1bd9a40bc4cdc203f84ef",
+      "method": "reserialized"
+    },
+    "Cjrm-q2.svg": {
+      "glyph": "q2",
+      "revision": 861595283,
+      "uploaded": "2018-08-23T10:38:32Z",
+      "commons_sha1": "4e73c9d433a17843462b7c9d65069b1a7501f8b1",
+      "sha256": "22a298f5992cee8958ff497948084953867f72dd8d3c4f3b2df69489b87256c2",
+      "method": "reserialized"
+    },
+    "Cjrm-q3.svg": {
+      "glyph": "q3",
+      "revision": 861595292,
+      "uploaded": "2018-08-23T10:38:32Z",
+      "commons_sha1": "99a2a54b01d0ce23486a56dd357b73d05089cc76",
+      "sha256": "7fa78171ce11eba7b20e1e5190fa96ee500ac0f20d50902722a5469980175c30",
+      "method": "reserialized"
+    },
+    "Cjrm-q4.svg": {
+      "glyph": "q4",
+      "revision": 861595304,
+      "uploaded": "2018-08-23T10:38:34Z",
+      "commons_sha1": "8fdf87338b14699bed105de69aa5594f624c925f",
+      "sha256": "cd36c01f4df510c57e5558af0a9cb416d5d392851238cb2f02df94ccd81cfa6f",
+      "method": "reserialized"
+    },
+    "Cjrm-q5.svg": {
+      "glyph": "q5",
+      "revision": 861595313,
+      "uploaded": "2018-08-23T10:38:34Z",
+      "commons_sha1": "099dd4c82b78c56c6c3ae624153a2436708b4d4d",
+      "sha256": "f832c11d7dc5231e06e616776c5f916c4ee5e437fcdccd96087ed4eb5b913237",
+      "method": "reserialized"
+    },
+    "Cjrm-q6.svg": {
+      "glyph": "q6",
+      "revision": 861595324,
+      "uploaded": "2018-08-23T10:38:35Z",
+      "commons_sha1": "44171d8c9759dc27e6e392e2eb12f71f650db352",
+      "sha256": "24bc80a6d7346400dc95516e5df774188f19e0e28e09d7266f3cd0c9c7123850",
+      "method": "download"
+    },
+    "Cjrm-q7.svg": {
+      "glyph": "q7",
+      "revision": 861595334,
+      "uploaded": "2018-08-23T10:38:37Z",
+      "commons_sha1": "c4fc05e523786d423c8037a7eb7ea62b4fc83f5b",
+      "sha256": "f6708bd0a5dd32deb54c5dad2b6286b8ca271fa8e40aa8148d57ca3c2951f865",
+      "method": "reserialized"
+    },
+    "Cjrm-q8.svg": {
+      "glyph": "q8",
+      "revision": 861595344,
+      "uploaded": "2018-08-23T10:38:37Z",
+      "commons_sha1": "e32d208bb8cdb8648aa5a99c4e5ccdb75f2d9d8e",
+      "sha256": "1a342cb0e37b82b20ceea90596868c834158f50f6bec94a6be6e6a1e8bf659e7",
+      "method": "reserialized"
+    },
+    "Cjrm-q9.svg": {
+      "glyph": "q9",
+      "revision": 861595351,
+      "uploaded": "2018-08-23T10:38:37Z",
+      "commons_sha1": "ed989a97a3c2d741816798fc6674929f3be5df05",
+      "sha256": "04b99d60020c0f688cca768fda09cdc788fd3f76ba4931449e8ea55105d70865",
+      "method": "reserialized"
+    },
+    "Cjrm-r0.svg": {
+      "glyph": "r0",
+      "revision": 861595365,
+      "uploaded": "2018-08-23T10:38:40Z",
+      "commons_sha1": "ffba3753372e8d45a881997c53ef0feea12bee3a",
+      "sha256": "39987da9d8e3dad0fcf0ed1b387c039b71320c5f697c4b2eb837420d0e555453",
+      "method": "reserialized"
+    },
+    "Cjrm-s0.svg": {
+      "glyph": "s0",
+      "revision": 861595399,
+      "uploaded": "2018-08-23T11:05:36Z",
+      "commons_sha1": "da4ce0c80945d2529cfc20e9b8d4d348076946cb",
+      "sha256": "f4eea51c0a5c3219c798bcd163082714b28cbfc4aeffbbb33900251a268dea9c",
+      "method": "reserialized"
+    },
+    "Cjrm-s1.svg": {
+      "glyph": "s1",
+      "revision": 861595417,
+      "uploaded": "2018-08-23T11:05:36Z",
+      "commons_sha1": "873021092cc441629db4bca37b186dfe4a78fed5",
+      "sha256": "fce29cb51b239457fc03b285404b5693a7413927795d81063eabcb04157c3a22",
+      "method": "reserialized"
+    },
+    "Cjrm-s10.svg": {
+      "glyph": "s10",
+      "revision": 861595432,
+      "uploaded": "2018-08-23T11:05:44Z",
+      "commons_sha1": "fbb3c03a2c7017c1c8d3c0ebdf0cc95e732fff95",
+      "sha256": "761ece98abe1ab02a7043d3f6db6ba93e1ce72ec0f442acc1d92f3bde408cdc4",
+      "method": "reserialized"
+    },
+    "Cjr5m-s1.svg": {
+      "glyph": "s11",
+      "revision": 861592156,
+      "uploaded": "2018-08-23T16:42:10Z",
+      "commons_sha1": "827c9c644c818829b850efa365f3ee91c56e755e",
+      "sha256": "62b8a77624c2d7ff1e3ec63a8b931b8bd6e117f42af07a42f548e9197686a282",
+      "method": "download"
+    },
+    "Cjrm-s2.svg": {
+      "glyph": "s2",
+      "revision": 861595443,
+      "uploaded": "2018-08-23T11:05:36Z",
+      "commons_sha1": "e14db8bcddfcbf245ed9a5e256142a2b0ae6a8a4",
+      "sha256": "69a78152aca4856959e58d473cceb6d27721da836534134370be5a5d155a23bf",
+      "method": "reserialized"
+    },
+    "Cjrm-s3.svg": {
+      "glyph": "s3",
+      "revision": 861595460,
+      "uploaded": "2018-08-23T11:05:39Z",
+      "commons_sha1": "583a9c40b57ceb0eda5764bf23c7147bbf2b0115",
+      "sha256": "1c27eb9a42aebc41df2b85c91f7aced53f12ddf22aa7624000f04b3c23e3186c",
+      "method": "reserialized"
+    },
+    "Cjrm-s4.svg": {
+      "glyph": "s4",
+      "revision": 861595475,
+      "uploaded": "2018-08-23T11:05:40Z",
+      "commons_sha1": "03ed8f69cedbd59ff6aced10bf3c8ccc4bf87490",
+      "sha256": "0df83efac3ca0e54615d9f708ad6c5cf5818e68daad931511ff923a78c095649",
+      "method": "reserialized"
+    },
+    "Cjrm-s5.svg": {
+      "glyph": "s5",
+      "revision": 861595491,
+      "uploaded": "2018-08-23T11:05:39Z",
+      "commons_sha1": "2e66bbd83d1f28af557404e3ca129251fedffe80",
+      "sha256": "a6f2dbe18ea793633b2b421fb56a5fc9f6d799ba292f5e50146272688281e4a7",
+      "method": "reserialized"
+    },
+    "Cjrm-s6.svg": {
+      "glyph": "s6",
+      "revision": 861595506,
+      "uploaded": "2018-08-23T11:05:42Z",
+      "commons_sha1": "7e9d5c52a1f9b275b6dfe2f66d2a40b274861faf",
+      "sha256": "bc7b8662bc29e2f2aed1fcb7ca6cdbd3ed1f43cf14aeb42d068e0e21e0bb00e0",
+      "method": "reserialized"
+    },
+    "Cjrm-s7.svg": {
+      "glyph": "s7",
+      "revision": 861595517,
+      "uploaded": "2018-08-23T11:05:42Z",
+      "commons_sha1": "9867ff00e95b8052fe1c4820f5e7400b3e57abf9",
+      "sha256": "992d1eef2602b28cc08d53b966f27ffd662136b3ee7f57b215ced0dfd25704a1",
+      "method": "reserialized"
+    },
+    "Cjrm-s8.svg": {
+      "glyph": "s8",
+      "revision": 861595525,
+      "uploaded": "2018-08-23T11:05:43Z",
+      "commons_sha1": "c48fb6a08785632b8cf7553741dac2d8f38339da",
+      "sha256": "e9aaeffbb719af2bacb495b38fc171ffdddb29c3d3b6f8811493f92f12c3ad12",
+      "method": "reserialized"
+    },
+    "Cjrm-s9.svg": {
+      "glyph": "s9",
+      "revision": 861595537,
+      "uploaded": "2018-08-23T11:05:45Z",
+      "commons_sha1": "31aa28aa61f99f72d11ec58a7b625dd84437ef85",
+      "sha256": "6973e3c05c715ddec0bf4ca859a3b958791fb6dced43a4cead473098e3ea0480",
+      "method": "reserialized"
+    },
+    "Cjrm-t0.svg": {
+      "glyph": "t0",
+      "revision": 861595546,
+      "uploaded": "2018-08-23T11:05:46Z",
+      "commons_sha1": "e2f81cb47bfdf72c57dc6cb9e4e7ccbc7f608388",
+      "sha256": "a4f07cc70cf168cde0bda9774843ab7f524f07a733ea4f7183127897971068c8",
+      "method": "reserialized"
+    },
+    "Cjrm-t1.svg": {
+      "glyph": "t1",
+      "revision": 861595554,
+      "uploaded": "2018-08-23T11:05:47Z",
+      "commons_sha1": "5b321ef0299ab1fb505c7b9e6e8e5ab74875fe3e",
+      "sha256": "2f4622d8cddf2fac57a5059d582b7234dceb89bb1c1bbee5a0f156db2a599b6d",
+      "method": "reserialized"
+    },
+    "Cjrm-t10.svg": {
+      "glyph": "t10",
+      "revision": 861595565,
+      "uploaded": "2018-08-23T11:06:05Z",
+      "commons_sha1": "bce75bc6a873c1a582270af3b6c271fdb2582225",
+      "sha256": "3a20ed4ef3d14ab93aee4b9093da5c4f52653c6deae02b0a2b86d3de2e89e6b4",
+      "method": "reserialized"
+    },
+    "Cjrm-t11.svg": {
+      "glyph": "t11",
+      "revision": 861595574,
+      "uploaded": "2018-08-23T11:06:05Z",
+      "commons_sha1": "c38b869e3b17255ba96947fa4a9de9b1402e54a5",
+      "sha256": "960c1cc317700623265685cc0b5434d0eff31c53a446ffb65523dfad4a3e9330",
+      "method": "reserialized"
+    },
+    "Cjrm-t12.svg": {
+      "glyph": "t12",
+      "revision": 861595584,
+      "uploaded": "2018-08-23T11:06:06Z",
+      "commons_sha1": "00d3f5fc1ad6c54fa6d0bc67e2d220aec235466e",
+      "sha256": "39da32fa04dfc6dab266b9d289a835cd91c94f9c0f9c220e6e77bcd955f46052",
+      "method": "reserialized"
+    },
+    "Cjrm-t13.svg": {
+      "glyph": "t13",
+      "revision": 861595594,
+      "uploaded": "2018-08-23T11:06:08Z",
+      "commons_sha1": "88866fd67bfc3a6ddbbdcc5ab0632a290733f552",
+      "sha256": "1c7b4a02a9c0afdfcf8bcc7c2641f24bf37b583678ad5e8d57fbfe44b6a50503",
+      "method": "reserialized"
+    },
+    "Cjrm-t15.svg": {
+      "glyph": "t15",
+      "revision": 861595597,
+      "uploaded": "2018-08-23T11:06:09Z",
+      "commons_sha1": "57eda3bd97c23df5b9ef2d345c4431aa7479ea6b",
+      "sha256": "8ccbd04dee89ceeb9f8038dfead29de0a4e2dc574b903d028446f492d590125c",
+      "method": "reserialized"
+    },
+    "Cjrm-t16.svg": {
+      "glyph": "t16",
+      "revision": 861595601,
+      "uploaded": "2018-08-23T11:06:10Z",
+      "commons_sha1": "a5fc874a86000f42929d2eb371c5bebca69c7251",
+      "sha256": "d74701b1226fbf797781426a86b67b3c6550cc847c797e514a8f6de407e2f0bc",
+      "method": "reserialized"
+    },
+    "Cjrm-t2.svg": {
+      "glyph": "t2",
+      "revision": 861595609,
+      "uploaded": "2018-08-23T11:05:47Z",
+      "commons_sha1": "3dfc6d43457f28b9cc0523cf3388b23a7ecdd40d",
+      "sha256": "d87f1970919e30e144af04f98ba892d9439aa5f21c31b615b683034afdda2c46",
+      "method": "reserialized"
+    },
+    "Cjrm-t3.svg": {
+      "glyph": "t3",
+      "revision": 861595613,
+      "uploaded": "2018-08-23T11:05:48Z",
+      "commons_sha1": "de25d7896760ced8d2fd2704219f6a32e9211e87",
+      "sha256": "7a2e3c26dcdaacdf7a18b8856c414a0abfa88dd1409dfac3319b5a45fae7082c",
+      "method": "reserialized"
+    },
+    "Cjrm-t4.svg": {
+      "glyph": "t4",
+      "revision": 861595615,
+      "uploaded": "2018-08-23T11:06:00Z",
+      "commons_sha1": "034dd8393f3356657b66d11dd5ecb68d879ad305",
+      "sha256": "9db603c16c560438e9d171c5e1d978a9dc731178f2d43bd2f3e5057fe0a36b1c",
+      "method": "reserialized"
+    },
+    "Cjrm-t5.svg": {
+      "glyph": "t5",
+      "revision": 861595622,
+      "uploaded": "2018-08-23T11:06:00Z",
+      "commons_sha1": "0a675d7682d6834435d95ce4e046903211d296c8",
+      "sha256": "47642c0806c76b61c928819f3130e8583789168f063414c715fa1d92854ee7cb",
+      "method": "reserialized"
+    },
+    "Cjrm-t6.svg": {
+      "glyph": "t6",
+      "revision": 861595625,
+      "uploaded": "2018-08-23T11:06:00Z",
+      "commons_sha1": "d9d7c6d17f79168411d9b1f4e00806f9efe6fd64",
+      "sha256": "d68639de2ba183d3aeb1dc972b6f62d276792b12c5957020a22df12354a5a1f8",
+      "method": "reserialized"
+    },
+    "Cjrm-t7.svg": {
+      "glyph": "t7",
+      "revision": 861595627,
+      "uploaded": "2018-08-23T11:06:03Z",
+      "commons_sha1": "70950b47f19350fad9d7909a185bde7fb9e6eb6b",
+      "sha256": "6e56b770a1c228493a699c4d2e03ab223cc29b2de8b21cb1d0e42eeb4c82283c",
+      "method": "reserialized"
+    },
+    "Cjrm-t8.svg": {
+      "glyph": "t8",
+      "revision": 861595629,
+      "uploaded": "2018-08-23T11:06:03Z",
+      "commons_sha1": "eec996a04f32ddea4d2b0602e72a4eef6a5b594d",
+      "sha256": "52b0eafec367bcb45e2036abcfaba28abfc44110869723fc631c3b42e683e0b1",
+      "method": "reserialized"
+    },
+    "Cjrm-t9.svg": {
+      "glyph": "t9",
+      "revision": 861595632,
+      "uploaded": "2018-08-23T11:06:03Z",
+      "commons_sha1": "fca24b77f0ddf1a87139e12c036c5e13ce0879e6",
+      "sha256": "f4bc002191532c7c3253341ea7f9cf46011526844f5fc7ece8a3e8473cba8a60",
+      "method": "reserialized"
+    },
+    "Cjrm-u0.svg": {
+      "glyph": "u0",
+      "revision": 861595636,
+      "uploaded": "2018-08-23T11:06:13Z",
+      "commons_sha1": "88c61f76e64213ae5762192cd5a38318208c40ba",
+      "sha256": "5ae354e5da4f65d38eb9d83d9ccc3936ded52d7dcd22908c3801402abe2cdf98",
+      "method": "reserialized"
+    },
+    "Cjrm-u1.svg": {
+      "glyph": "u1",
+      "revision": 861595638,
+      "uploaded": "2018-08-23T11:06:13Z",
+      "commons_sha1": "cf16a69145183f647ebab92e431d51786c0610f1",
+      "sha256": "351931e27bda83acd08d8e86a80bee5f1f282c21a5b877b682016843430323c0",
+      "method": "reserialized"
+    },
+    "Cjrm-u2.svg": {
+      "glyph": "u2",
+      "revision": 861595640,
+      "uploaded": "2018-08-23T11:06:14Z",
+      "commons_sha1": "8660b3e36641fa8bd57dd688bfd55140a9e71c83",
+      "sha256": "baeeaf28cdea83b2026529f025b826b7aee73943245aed7a7e6c738ef16a9894",
+      "method": "reserialized"
+    },
+    "Cjrm-u3.svg": {
+      "glyph": "u3",
+      "revision": 861595643,
+      "uploaded": "2018-08-23T11:06:16Z",
+      "commons_sha1": "2b8aa087d727b971556994d8b26e9fccab0ab587",
+      "sha256": "b132238455df952c66ba6c01412c75fdb3353eef25137204fae797fd30a661e6",
+      "method": "reserialized"
+    },
+    "Cjrm-u4.svg": {
+      "glyph": "u4",
+      "revision": 861595644,
+      "uploaded": "2018-08-23T11:06:16Z",
+      "commons_sha1": "553df98757c823abb6bc280936a69a4fb2741b5a",
+      "sha256": "73333d3c074534a8143aa953449dadcc19773a59160fb734a87ad0a43ce8ea95",
+      "method": "reserialized"
+    },
+    "Cjrm-u5.svg": {
+      "glyph": "u5",
+      "revision": 861595649,
+      "uploaded": "2018-08-23T11:06:17Z",
+      "commons_sha1": "b9f5ef38481eb1117559479da00f5a268b8aa7e6",
+      "sha256": "da3520ca6f2677ce0cbafb5a96ac58ed4ba20e142950e6f66007eaa28c389f1a",
+      "method": "reserialized"
+    },
+    "Cjrm-v0.svg": {
+      "glyph": "v0",
+      "revision": 861595664,
+      "uploaded": "2018-08-23T17:19:35Z",
+      "commons_sha1": "d2d52671a8a54cf473c1b65c8797bd29b4e051f2",
+      "sha256": "add54f7b999476ceef9ccda5e4959c1eb52dad95546c926d400dac70ca0fbf8e",
+      "method": "reserialized"
+    },
+    "Cjrm-v1.svg": {
+      "glyph": "v1",
+      "revision": 861595666,
+      "uploaded": "2018-08-23T17:19:35Z",
+      "commons_sha1": "3515f58696174b58acbf4be34f690338ce3bb45d",
+      "sha256": "b94b1fa9db03cd97c6f28a8e75b24eadf8e60d2d994d35b041ca26f4246b5184",
+      "method": "reserialized"
+    },
+    "Cjrm-v10.svg": {
+      "glyph": "v10",
+      "revision": 861595670,
+      "uploaded": "2018-08-23T17:19:44Z",
+      "commons_sha1": "3e6908010d2e82aaa319de41fe82e4ca9a536564",
+      "sha256": "a5bf9c69da036dd1d46c7e1f1f91386bc36b08df06f64b3249d37b98f8ac5fcb",
+      "method": "reserialized"
+    },
+    "Cjrm-v2.svg": {
+      "glyph": "v2",
+      "revision": 861595676,
+      "uploaded": "2018-08-23T17:19:35Z",
+      "commons_sha1": "a242796c17dffa4e47589419bd7d979c245a6052",
+      "sha256": "16d8d50777120c3719a3fb15113ec4f19daedb1c1192118b56089d80bb07554d",
+      "method": "reserialized"
+    },
+    "Cjrm-v3.svg": {
+      "glyph": "v3",
+      "revision": 861595680,
+      "uploaded": "2018-08-23T17:19:38Z",
+      "commons_sha1": "1f8eadf378f1b802981df3a4531f8a20ecf8bf75",
+      "sha256": "ef86644b898fcc52bbaab3a954a1455b3c743d03ada6ddcc8a42b6f41b76f11f",
+      "method": "reserialized"
+    },
+    "Cjrm-v4.svg": {
+      "glyph": "v4",
+      "revision": 861595686,
+      "uploaded": "2018-08-23T17:19:38Z",
+      "commons_sha1": "dea84aec76d5313b2812642a3f01b8b08f2d5d0c",
+      "sha256": "e31e7dd8b920a4666584191d6255710830fb6db1a5b4daa1f644cfaf5a307d4d",
+      "method": "reserialized"
+    },
+    "Cjrm-v5.svg": {
+      "glyph": "v5",
+      "revision": 861595690,
+      "uploaded": "2018-08-23T17:19:38Z",
+      "commons_sha1": "9284f6ae9793a7b7b064e822e648543b569dffbb",
+      "sha256": "29fe4a4c5af67c36629712639f78a101a50886bfc9ee2f6d500f3de7a89f8379",
+      "method": "reserialized"
+    },
+    "Cjrm-v6.svg": {
+      "glyph": "v6",
+      "revision": 861595696,
+      "uploaded": "2018-08-23T17:19:41Z",
+      "commons_sha1": "08eee72a9f50acc37ec1665bdc0cad8aba090522",
+      "sha256": "7f18347dc90695872efe4d3f61c530b49217c2cd601c8e3f3694c820452d85e6",
+      "method": "reserialized"
+    },
+    "Cjrm-v7.svg": {
+      "glyph": "v7",
+      "revision": 861595701,
+      "uploaded": "2018-08-23T17:19:41Z",
+      "commons_sha1": "08fb54ee2b1cfbe86d1be0f4960ba07dca65ab4d",
+      "sha256": "d0d54530a2b2c0b6fec2d1e52dfaa25fb4de030bca7949218a207530663f048b",
+      "method": "reserialized"
+    },
+    "Cjrm-v8.svg": {
+      "glyph": "v8",
+      "revision": 861595706,
+      "uploaded": "2018-08-23T17:19:41Z",
+      "commons_sha1": "949c8b371b989b19b52613e7aa013e6ec76b177a",
+      "sha256": "78a14136079a746968d76bee2780322e944ca8933ea2f893d8813fb4041705aa",
+      "method": "reserialized"
+    },
+    "Cjrm-v9.svg": {
+      "glyph": "v9",
+      "revision": 861595708,
+      "uploaded": "2018-08-23T17:19:45Z",
+      "commons_sha1": "de90bb7bb1f55f3766f61f99a5182e04cae2049a",
+      "sha256": "aa5b72b339b50a7fe822a61050f2fa39c4de80f0668ee01c3810e4957dfe95df",
+      "method": "reserialized"
+    },
+    "Cjrm-w0.svg": {
+      "glyph": "w0",
+      "revision": 861595710,
+      "uploaded": "2018-08-23T17:19:47Z",
+      "commons_sha1": "50f58cecebc5077a98f4e71d04b5ed2db36dccd1",
+      "sha256": "bd41065756e183716a174593f2fd3282f1677a403564d4db4a4fff284da36f35",
+      "method": "reserialized"
+    },
+    "Cjrm-w1.svg": {
+      "glyph": "w1",
+      "revision": 861595713,
+      "uploaded": "2018-08-23T17:19:46Z",
+      "commons_sha1": "9b4f499f76a932bfef8dbc29d20f5d50651b229f",
+      "sha256": "8c44a44a4264a07030ac2458c7ab7f10ede647402718b1c3b85cf501b42f9d0b",
+      "method": "reserialized"
+    },
+    "Cjrm-w2.svg": {
+      "glyph": "w2",
+      "revision": 861595729,
+      "uploaded": "2018-08-23T17:19:48Z",
+      "commons_sha1": "c1ac220d1f2e1a75cd8bc4412ab0728e1b8e5955",
+      "sha256": "e5ef127b84b899d49c2df13b0f827f1943a220ed5469b77a2b062c6b881141ba",
+      "method": "reserialized"
+    },
+    "Cjrm-w3.svg": {
+      "glyph": "w3",
+      "revision": 861595731,
+      "uploaded": "2018-08-23T17:19:49Z",
+      "commons_sha1": "e91df50108acecfcfe759f35fb95efb9f5d90d6d",
+      "sha256": "d5d573d5cb2a0085c4eac21424953d22bfccb4bb86d30396c34dd89ce11a9746",
+      "method": "reserialized"
+    },
+    "Cjrm-y0.svg": {
+      "glyph": "y0",
+      "revision": 861595812,
+      "uploaded": "2018-08-23T17:21:13Z",
+      "commons_sha1": "d0b0f3be026473fe3ad8de8c3fc0eb985ba8ff30",
+      "sha256": "ccb0ce18847328ccbf15f1159d89839927ab6269343198f794b38b51c3453d10",
+      "method": "reserialized"
+    },
+    "Cjrm-y1.svg": {
+      "glyph": "y1",
+      "revision": 861595816,
+      "uploaded": "2018-08-23T17:21:15Z",
+      "commons_sha1": "6941ad519024d491f5f547fb59f2bb663dd08f42",
+      "sha256": "a60ca04e9a55e4416b278a73d18ea3ea88b15cc08254df609af24dc8a3b668a1",
+      "method": "reserialized"
+    },
+    "Cjrm-y11.svg": {
+      "glyph": "y11",
+      "revision": 861595827,
+      "uploaded": "2018-09-05T20:00:33Z",
+      "commons_sha1": "4c87e3fa46f524812d373a1240b255c654e68eb7",
+      "sha256": "164004f1f57296d89d48b4f373d32ce8f06aa947265fbe4fa4a49d47564eabd6",
+      "method": "reserialized"
+    },
+    "Cjrm-y2.svg": {
+      "glyph": "y2",
+      "revision": 861595837,
+      "uploaded": "2018-08-23T17:21:16Z",
+      "commons_sha1": "3ac2ba5c2626777d19a0ed9c6e22b549f29bf355",
+      "sha256": "8f73cbfbe8ac1f0afbda6473e0fc39160624de25ed7f84eeaff81b283bd54788",
+      "method": "reserialized"
+    },
+    "Cjrm-y3.svg": {
+      "glyph": "y3",
+      "revision": 861595840,
+      "uploaded": "2018-08-23T17:21:27Z",
+      "commons_sha1": "dca3ecb57ea358963a80f4177d9006746bff1474",
+      "sha256": "9398466760382f563ff104264edd6fe36f4e05bc9cb8df0b6f75760670676961",
+      "method": "reserialized"
+    },
+    "Cjrm-y4.svg": {
+      "glyph": "y4",
+      "revision": 861595845,
+      "uploaded": "2018-08-23T17:21:29Z",
+      "commons_sha1": "5985b7ce1ac4caf0d5f0e27be13128519a95e1d9",
+      "sha256": "babced5457dce236ea7b2b311a9849469f8e4b067ee05b4bc7e3a8a366ea7cf0",
+      "method": "reserialized"
+    },
+    "Cjrm-y5.svg": {
+      "glyph": "y5",
+      "revision": 861595849,
+      "uploaded": "2018-08-23T17:21:30Z",
+      "commons_sha1": "c31cf12e35a29b871ce67d6ba866abd0be0af14c",
+      "sha256": "356d8ebc854858baf80f31986f27c57e76b4cf0f6db975ee82e988ec8216cb92",
+      "method": "reserialized"
+    },
+    "Cjrm-y6.svg": {
+      "glyph": "y6",
+      "revision": 861595851,
+      "uploaded": "2018-08-23T17:21:40Z",
+      "commons_sha1": "631f9e01e45fc6482f0929e4bcaa8fdbeb6c08be",
+      "sha256": "86659406f87112c2edc279d9f5c8fed22ed13b504eb2b13c57855778ff2e02cd",
+      "method": "reserialized"
+    },
+    "Cjrm-y7.svg": {
+      "glyph": "y7",
+      "revision": 861595854,
+      "uploaded": "2018-08-23T17:21:41Z",
+      "commons_sha1": "0fae8b9a5c246d1423fca170687efc4b09161b5c",
+      "sha256": "1e1b7b8e60bdfc374bcf4a3a1912586bb2f6de832b41c539eb6280c45293c3c9",
+      "method": "reserialized"
+    },
+    "Cjrm-y8.svg": {
+      "glyph": "y8",
+      "revision": 861595858,
+      "uploaded": "2018-08-23T17:21:41Z",
+      "commons_sha1": "487e00edc0b505d4c8d9bb16e3ac4fc82888be77",
+      "sha256": "1b8842573ec36309bfbf0f819bc5211858a2eab6d86f4417a5c09aea39e80bbb",
+      "method": "reserialized"
+    }
+  }
+}

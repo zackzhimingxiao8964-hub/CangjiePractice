@@ -1,0 +1,3 @@
+# Optional. For re-exporting the vector and bitmap application icons.
+fonttools==4.69.1
+Pillow==13.0.0

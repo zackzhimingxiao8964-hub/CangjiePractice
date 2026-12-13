@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 或以下嘅 Auto Backup 規則（android:fullBackupContent）。
+  API 31+ 見 data_extraction_rules.xml，兩個檔要一齊改。
+
+  淨係列出要備份嗰幾樣，其餘一律唔備份 —— 有 <include> 嘅 domain 就只備份列咗嘅嘢。
+  最緊要係 **唔好備份 cangjie-v*.db**：嗰廿二 MB 係開機嗰陣由 App 內置資源解出嚟嘅，
+  隨時砌得返，而 Auto Backup 每個 App 得 25 MB 配額 —— 超咗成個備份會靜靜雞失敗，
+  連設定同練習紀錄都上唔到雲。
+
+  progress.db 開咗 WAL，所以 -wal 都要一齊帶走，唔係最近嗰批作答紀錄會唔見咗。
+  -shm 唔使 —— SQLite 開檔嗰陣自己會重新整返一個。
+-->
+<full-backup-content>
+    <include domain="sharedpref" path="settings.xml" />
+    <include domain="file" path="progress.db" />
+    <include domain="file" path="progress.db-wal" />
+</full-backup-content>

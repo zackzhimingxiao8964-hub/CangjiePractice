@@ -1,0 +1,44 @@
+{
+  "profile": "without-wordshk-dictionary-v1",
+  "database_version": "9",
+  "source_sha256": "acf0419ce6ab5a1007f5931052d387a88d5d0ddff49f110e1c828564996fa41b",
+  "source_inputs_sha256": {
+    "cedict_ts.u8": "39758f408b1a8c180c8e6b772bde9ae2ffab1794119e65bc0a42f3fc9163e9eb",
+    "cccedict-canto-readings.txt": "93ecbd7b7d58741bb8205107c736632438bf42dc07042b4090a66ce765432b0b",
+    "SUBTLEX-CH-WF": "086536450b1f77d0c7ff3ac0fc8375897162ace807d3167bec48b4c493434077",
+    "wordshk-wordfreq.csv": "33b08d2e4cab4bdf9b481c956da68be09784c2638f999da7f88fb70cf9fc4960"
+  },
+  "output_sha256": "305a34cc54a3a56011146e3e25a8dfc8adbf59714f8e0017f6f8b2c4538d9d24",
+  "output_bytes": 13703724,
+  "before": {
+    "chars": 103943,
+    "codes": 248875,
+    "splits": 83188,
+    "words": 31321,
+    "word_links": 40919,
+    "wordshk_chars": 1727,
+    "wordshk_words": 10023,
+    "wordshk_glosses": 10023,
+    "orphan_links": 0,
+    "integrity": "ok"
+  },
+  "after": {
+    "chars": 103943,
+    "codes": 248875,
+    "splits": 83188,
+    "words": 29606,
+    "word_links": 38676,
+    "wordshk_chars": 0,
+    "wordshk_words": 0,
+    "wordshk_glosses": 0,
+    "orphan_links": 0,
+    "integrity": "ok"
+  },
+  "retained_license_review": [
+    "CHISE/CJKVI IDS: GPLv2 / CHISE terms, corresponding source data and conversion scripts must accompany distribution; application combination review outstanding",
+    "CC-CEDICT: adapted dictionary data CC BY-SA 4.0; CC-Canto readings CC BY-SA 3.0",
+    "MOE definitions: original text retained under CC BY-ND 3.0 TW"
+  ],
+  "applied": true,
+  "backup_relative_path": ".tools/original-data/cangjie-acf0419ce6ab5a1007f5931052d387a88d5d0ddff49f110e1c828564996fa41b.dbz"
+}

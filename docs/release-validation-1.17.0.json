@@ -1,0 +1,970 @@
+{
+  "version": "1.17.0",
+  "date": "2026-12-13",
+  "version_code": 11700,
+  "application_packages_sha256": {
+    "CangjiePractice-1.17.0.exe": "307a906db885f455ae8eba0b5b9ea8b8adcbb7cbf153e58a8339d15cf24a7453",
+    "CangjiePractice-1.17.0.msi": "81ffb6decb5e8f6b7c590cae403a3e5a74223732923207f7471205e4b0ab2037",
+    "cangjie-practice-1.17.0-linux-x64.tar.gz": "4b7a4ce60f028fb68c7bfefe6d57a30e394c55853e9cd9684cfe483fef9c3b33",
+    "cangjie-practice_1.17.0_amd64.deb": "392d8d9414ab546fccc2846dfc802f1ef91ebf84951a50a725c4ae463705b979",
+    "倉頡練習-1.17.0.apk": "32419971f467fc4228023cb3724dbc23745ad29851bdc740f585f6ce5c17d28c",
+    "CangjiePractice-1.17.0-windows-x64.zip": "594679f6c5d74f63160b73e0b392345e27c07bfeaf522854305541283031514b"
+  },
+  "build": {
+    "gradle_tasks": 136,
+    "jvm": {
+      "available": true,
+      "passed": true,
+      "tests": 159,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "parse_errors": [],
+      "scope": "Shared JVM desktop tests; not Android device or Linux graphical acceptance tests"
+    },
+    "suites": 20,
+    "python_tests": 32,
+    "python_skipped": 0,
+    "python_failures": 0,
+    "release_lint_issues": 0
+  },
+  "database": {
+    "database_version": "11",
+    "output_sha256": "be0491cc32fd6ff4a621d1180454cb96116ff68edf16bddffbd66bc9b71ed6dc",
+    "after": {
+      "chars": 103943,
+      "codes": 250344,
+      "splits": 84594,
+      "words": 29606,
+      "word_links": 38676,
+      "wordshk_chars": 0,
+      "wordshk_words": 0,
+      "wordshk_glosses": 0,
+      "orphan_links": 0,
+      "integrity": "ok"
+    },
+    "validation": {
+      "unicode_version": "18.0.0",
+      "unicode_data_sha256": "0736451de439ae7baf1425136617da495e09ee5afbe6e394374db7009ea08950",
+      "unicode_assigned_han": 102999,
+      "assigned_han": 102999,
+      "reverse_rows": {
+        "3": 117903,
+        "5": 132441
+      },
+      "splits_by_generation": {
+        "3": 81369,
+        "5": 80168
+      },
+      "alternate_splits": {
+        "3": 724,
+        "5": 700
+      },
+      "local_cj3_extensions": [
+        "U+2B81E"
+      ],
+      "mismatches": 0
+    },
+    "repeat_build_sha256": "be0491cc32fd6ff4a621d1180454cb96116ff68edf16bddffbd66bc9b71ed6dc"
+  },
+  "logical_upgrade_vs_full_rebuild": {
+    "tables": 6,
+    "identical_rows": 507194,
+    "differences": 0
+  },
+  "offline_glyph_check": {
+    "unicode_version": "18.0.0",
+    "nonempty_han": 102999,
+    "by_font": {
+      "NotoSansCJKhk-Regular.otf": 27924,
+      "plangothic_p1.ttf": 61646,
+      "plangothic_p2.ttf": 13429
+    },
+    "system_fallback_symbols": [
+      "U+2252"
+    ]
+  },
+  "roots": {
+    "third": {
+      "groups": 99,
+      "vectors": 215
+    },
+    "fifth": {
+      "groups": 101,
+      "vectors": 217,
+      "added": {
+        "e9": "Cjr5m-e1",
+        "s11": "Cjr5m-s1"
+      }
+    },
+    "commons_matches": 217,
+    "source_methods": {
+      "download": 37,
+      "reserialized": 180
+    },
+    "unchecked": [],
+    "wikibooks_group_order_checked": true
+  },
+  "android": {
+    "v2_signature_verified": true,
+    "signer_matches_1_16_2": true,
+    "zipalign_16KiB": true,
+    "android16": {
+      "upgrade": {
+        "before": {
+          "version": "versionName=1.16.2",
+          "sha256": "47f46333f25b8c6e4e7b2a7cc156758c994392802c82a876fd8454058a592f68",
+          "locale": "[zh-Hant-TW]"
+        },
+        "after": {
+          "version": "versionName=1.17.0",
+          "sha256": "32419971f467fc4228023cb3724dbc23745ad29851bdc740f585f6ce5c17d28c",
+          "locale": "[zh-Hant-TW]"
+        },
+        "before_labels": [
+          "常用字・倉頡三代・複習 1",
+          "1 / 20",
+          "選擇範圍",
+          "重新開始",
+          "岫",
+          "粵 zau6",
+          "普 xiù",
+          "8 畫",
+          "U+5CAB"
+        ],
+        "after_labels": [
+          "常用字・倉頡三代・複習 1",
+          "1 / 20",
+          "選擇範圍",
+          "重新開始",
+          "潛",
+          "粵 cim4",
+          "普 qián",
+          "15 畫",
+          "U+6F5B"
+        ]
+      },
+      "practice20": {
+        "correct": 17,
+        "incorrect": 2,
+        "unscored_skip": 1,
+        "shown_accuracy_percent": 89
+      },
+      "timed": {
+        "seconds": 60,
+        "correct": 18,
+        "incorrect": 0
+      },
+      "survival": {
+        "correct": 1,
+        "incorrect": 3
+      },
+      "passage": {
+        "text": "練練，𠮷𨋢。𰀀𳑹",
+        "scored": 6,
+        "correct": 6,
+        "codes_checked": [
+          "VFDW",
+          "VFDWF"
+        ]
+      },
+      "lesson_1": {
+        "recognition_correct": 8,
+        "split_correct": 6,
+        "typing_correct": 10,
+        "progress_reopened": "1 / 21",
+        "unlocked": "水"
+      },
+      "themes": {
+        "晴海": {
+          "surface": [
+            246,
+            249,
+            255
+          ],
+          "main": [
+            0,
+            97,
+            164
+          ]
+        },
+        "杏紙": {
+          "surface": [
+            252,
+            249,
+            241
+          ],
+          "main": [
+            140,
+            79,
+            40
+          ]
+        },
+        "春櫻": {
+          "surface": [
+            255,
+            248,
+            249
+          ],
+          "main": [
+            140,
+            74,
+            95
+          ]
+        },
+        "夜靛": {
+          "surface": [
+            20,
+            18,
+            25
+          ],
+          "main": [
+            210,
+            188,
+            255
+          ]
+        },
+        "松煙": {
+          "surface": [
+            15,
+            21,
+            18
+          ],
+          "main": [
+            138,
+            213,
+            183
+          ]
+        },
+        "墨夜": {
+          "surface": [
+            0,
+            0,
+            0
+          ],
+          "main": [
+            198,
+            198,
+            198
+          ]
+        }
+      },
+      "theme_reopened": "松煙",
+      "hk_tw_pixels_changed": {
+        "骨": 613,
+        "直": 465,
+        "花": 472,
+        "龍": 229
+      },
+      "layouts": {
+        "small": {
+          "size": "720x1280",
+          "density": 360,
+          "fontScale": "1.4",
+          "has_keys": true
+        },
+        "tablet": {
+          "size": "1600x1060",
+          "density": 240,
+          "fontScale": "1.0",
+          "has_keys": true
+        },
+        "landscape": {
+          "size": "1544x720",
+          "density": 300,
+          "fontScale": "1.0",
+          "has_keys": true
+        }
+      },
+      "compact_wrong_answer": "霰 MBTBK / 日 A at 320dp and 1.4 font scale",
+      "lookups": {
+        "ＯＩＡＲ": [
+          "倉"
+        ],
+        "人Ｉ日r": [
+          "倉"
+        ],
+        "XVOP": [
+          "㤀"
+        ],
+        "明": [
+          "明"
+        ]
+      }
+    },
+    "android17": {
+      "system": {
+        "release_sha256": "32419971f467fc4228023cb3724dbc23745ad29851bdc740f585f6ce5c17d28c",
+        "android": "17",
+        "sdk": "37",
+        "build_id": "CE2A.260420.051.A3",
+        "simulator": "AOSP x86_64 rev 6, Android Emulator 37.3.10",
+        "release17-darkStart": {
+          "night": "Night mode: yes",
+          "signal": "0",
+          "surface": [
+            20,
+            20,
+            15
+          ],
+          "selected": [
+            "倉頡五代",
+            "跟系統"
+          ],
+          "status": false
+        },
+        "release17-Expanded0": {
+          "night": "Night mode: yes",
+          "signal": "1",
+          "surface": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            "倉頡五代",
+            "跟系統"
+          ],
+          "status": true
+        },
+        "release17-Standard1": {
+          "night": "Night mode: yes",
+          "signal": "0",
+          "surface": [
+            20,
+            20,
+            15
+          ],
+          "selected": [
+            "倉頡五代",
+            "跟系統"
+          ],
+          "status": false
+        },
+        "release17-Expanded2": {
+          "night": "Night mode: yes",
+          "signal": "1",
+          "surface": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            "倉頡五代",
+            "跟系統"
+          ],
+          "status": true
+        },
+        "release17-Standard3": {
+          "night": "Night mode: yes",
+          "signal": "0",
+          "surface": [
+            20,
+            20,
+            15
+          ],
+          "selected": [
+            "倉頡五代",
+            "跟系統"
+          ],
+          "status": false
+        },
+        "release17-light": {
+          "night": "Night mode: no",
+          "signal": "0",
+          "surface": [
+            252,
+            249,
+            241
+          ],
+          "selected": [
+            "倉頡五代",
+            "跟系統"
+          ],
+          "status": false
+        }
+      },
+      "manual": {
+        "override-dark-17": {
+          "night": "Night mode: yes",
+          "signal": "1",
+          "surface": [
+            20,
+            20,
+            15
+          ],
+          "selected": [
+            "倉頡五代",
+            "深色"
+          ],
+          "status": false
+        },
+        "override-light-17": {
+          "night": "Night mode: yes",
+          "signal": "1",
+          "surface": [
+            252,
+            249,
+            241
+          ],
+          "selected": [
+            "倉頡五代",
+            "淺色"
+          ],
+          "status": false
+        },
+        "override-auto-17": {
+          "night": "Night mode: yes",
+          "signal": "1",
+          "surface": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            "倉頡五代",
+            "跟系統"
+          ],
+          "status": true
+        },
+        "manual-black-17": {
+          "enabled": true,
+          "signal": "0",
+          "surface": [
+            0,
+            0,
+            0
+          ]
+        },
+        "manual-standard-17": {
+          "enabled": false,
+          "signal": "0",
+          "surface": [
+            20,
+            20,
+            15
+          ]
+        }
+      },
+      "roots": {
+        "E_before": [
+          84,
+          545
+        ],
+        "E_after": [
+          84,
+          545
+        ],
+        "openedAt": [
+          187,
+          546
+        ],
+        "five_water_groups": 5,
+        "five_non": "中一尸卜",
+        "three_water_groups": 4,
+        "three_non_S_matches": 0,
+        "release_sha256": "32419971f467fc4228023cb3724dbc23745ad29851bdc740f585f6ce5c17d28c"
+      },
+      "glyph_sample": {
+        "倉": {
+          "cp": "U+5009",
+          "code": "人戈日口　OIAR",
+          "center": [
+            79,
+            629
+          ],
+          "ink": 853,
+          "shape": "67553f229e29b6608b67e4f5ca81d6536233f3dfdd555aafcd60f3a13cbc162b"
+        },
+        "頡": {
+          "cp": "U+9821",
+          "code": "土口一月金　GRMBC",
+          "center": [
+            79,
+            785
+          ],
+          "ink": 974,
+          "shape": "9ac68aaaeb3d806190fd3a91404a505a7b016a74358df85aa1f20c30f27d9e9b"
+        },
+        "𠮷": {
+          "cp": "U+20BB7",
+          "code": "土口　GR",
+          "center": [
+            79,
+            918
+          ],
+          "ink": 760,
+          "shape": "fecd52c8ba8ec0c11ab59528a87415657e4180315413b6db144f361e69bfd95a"
+        },
+        "𨋢": {
+          "cp": "U+282E2",
+          "code": "十十卜廿　JJYT",
+          "center": [
+            79,
+            1051
+          ],
+          "ink": 743,
+          "shape": "888a26a1b8156e12d8940f869f0a7f30df174cef76744ebcfbed594a6705e028"
+        },
+        "𰀀": {
+          "cp": "U+30000",
+          "code": "一女　MV",
+          "center": [
+            79,
+            1184
+          ],
+          "ink": 506,
+          "shape": "4e19ff26656705f6596441284877e4d266282ebd2460736008c8dd76394c0ebf"
+        },
+        "𳑹": {
+          "cp": "U+33479",
+          "code": "卜人中　YOL",
+          "center": [
+            79,
+            1298
+          ],
+          "ink": 642,
+          "shape": "2cae10d05986e9c1dc8caaa8fb47c2791166da429f62c4e223783b9ec132a567"
+        }
+      },
+      "quiz": {
+        "glyph_to_key": {
+          "nearest": "t1",
+          "matches": 898,
+          "samples": 900,
+          "input": "T",
+          "scored": true
+        },
+        "key_to_glyph": {
+          "key": "S",
+          "nearest": [
+            [
+              [
+                37,
+                "s4"
+              ],
+              [
+                75,
+                "n11"
+              ],
+              [
+                77,
+                "s3"
+              ],
+              [
+                87,
+                "m0"
+              ],
+              [
+                98,
+                "i4"
+              ]
+            ],
+            [
+              [
+                11,
+                "c9"
+              ],
+              [
+                20,
+                "c6"
+              ],
+              [
+                88,
+                "t7"
+              ],
+              [
+                91,
+                "i1"
+              ],
+              [
+                95,
+                "m0"
+              ]
+            ],
+            [
+              [
+                30,
+                "b15"
+              ],
+              [
+                95,
+                "f6"
+              ],
+              [
+                96,
+                "f4"
+              ],
+              [
+                107,
+                "i4"
+              ],
+              [
+                110,
+                "m0"
+              ]
+            ],
+            [
+              [
+                9,
+                "o11"
+              ],
+              [
+                57,
+                "m0"
+              ],
+              [
+                60,
+                "o10"
+              ],
+              [
+                64,
+                "i4"
+              ],
+              [
+                64,
+                "y6"
+              ]
+            ]
+          ],
+          "selection": 1,
+          "scored": true
+        },
+        "app_sha256": "32419971f467fc4228023cb3724dbc23745ad29851bdc740f585f6ce5c17d28c",
+        "score": "答啱 2・答錯 0・準確率 100%"
+      }
+    },
+    "animation": {
+      "android": "Android 16 x86_64, 720 x 1544, 300 dpi, 60 Hz",
+      "action": "明 / CJ5 / zh-Hant-TW, replay animation with gfxinfo reset immediately before each replay",
+      "design": "First three per version on the same boot before and after APK upgrade. Seven more on current version, then seven on the original in a fresh disposable boot. Tail measures use only the available zero-flag framestats samples of the additional runs.",
+      "ui": "HandleInputStart to SyncQueued",
+      "draw": "DrawStart to SyncQueued",
+      "full": "IntendedVsync to FrameCompleted",
+      "old": {
+        "version": "1.16.2",
+        "frames": 2208,
+        "jank": 18,
+        "jank_percent": 0.815,
+        "p95_ms_by_run": [
+          18,
+          18,
+          18,
+          28,
+          17,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "median_p95_ms": 18.0,
+        "first_three": {
+          "runs": [
+            {
+              "rendered": 220,
+              "jank": 1,
+              "p95ms": 18
+            },
+            {
+              "rendered": 221,
+              "jank": 1,
+              "p95ms": 18
+            },
+            {
+              "rendered": 221,
+              "jank": 2,
+              "p95ms": 18
+            }
+          ],
+          "total": 662,
+          "jank": 4
+        },
+        "extra_seven": [
+          {
+            "frame_count": 220,
+            "jank": 2,
+            "p95_ms": 28,
+            "frame_tail": 120,
+            "ui_median_ms": 0.89,
+            "ui_p95_ms": 1.409,
+            "draw_median_ms": 0.294,
+            "draw_p95_ms": 0.62,
+            "full_median_ms": 22.579,
+            "full_p95_ms": 30.95
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 17,
+            "frame_tail": 120,
+            "ui_median_ms": 0.857,
+            "ui_p95_ms": 1.283,
+            "draw_median_ms": 0.277,
+            "draw_p95_ms": 0.376,
+            "full_median_ms": 13.088,
+            "full_p95_ms": 18.373
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.836,
+            "ui_p95_ms": 1.174,
+            "draw_median_ms": 0.271,
+            "draw_p95_ms": 0.351,
+            "full_median_ms": 17.209,
+            "full_p95_ms": 18.629
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.825,
+            "ui_p95_ms": 1.167,
+            "draw_median_ms": 0.264,
+            "draw_p95_ms": 0.341,
+            "full_median_ms": 17.413,
+            "full_p95_ms": 18.631
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.825,
+            "ui_p95_ms": 1.206,
+            "draw_median_ms": 0.261,
+            "draw_p95_ms": 0.391,
+            "full_median_ms": 17.355,
+            "full_p95_ms": 18.716
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.789,
+            "ui_p95_ms": 1.08,
+            "draw_median_ms": 0.257,
+            "draw_p95_ms": 0.385,
+            "full_median_ms": 17.21,
+            "full_p95_ms": 18.811
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.779,
+            "ui_p95_ms": 1.096,
+            "draw_median_ms": 0.254,
+            "draw_p95_ms": 0.4,
+            "full_median_ms": 17.728,
+            "full_p95_ms": 19.056
+          }
+        ],
+        "extra_frame_tail_total": 840,
+        "median_of_tail_run_medians_ms": {
+          "ui": 0.825,
+          "draw": 0.264,
+          "full": 17.355
+        }
+      },
+      "current": {
+        "version": "1.17.0",
+        "frames": 2208,
+        "jank": 19,
+        "jank_percent": 0.861,
+        "p95_ms_by_run": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          27,
+          18,
+          18
+        ],
+        "median_p95_ms": 18.0,
+        "first_three": {
+          "runs": [
+            {
+              "rendered": 220,
+              "jank": 2,
+              "p95ms": 18
+            },
+            {
+              "rendered": 221,
+              "jank": 2,
+              "p95ms": 18
+            },
+            {
+              "rendered": 221,
+              "jank": 2,
+              "p95ms": 18
+            }
+          ],
+          "total": 662,
+          "jank": 6
+        },
+        "extra_seven": [
+          {
+            "frame_count": 220,
+            "jank": 1,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.669,
+            "ui_p95_ms": 0.911,
+            "draw_median_ms": 0.244,
+            "draw_p95_ms": 0.442,
+            "full_median_ms": 17.474,
+            "full_p95_ms": 18.448
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.682,
+            "ui_p95_ms": 1.031,
+            "draw_median_ms": 0.246,
+            "draw_p95_ms": 0.459,
+            "full_median_ms": 17.559,
+            "full_p95_ms": 18.707
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.656,
+            "ui_p95_ms": 0.897,
+            "draw_median_ms": 0.237,
+            "draw_p95_ms": 0.371,
+            "full_median_ms": 17.372,
+            "full_p95_ms": 18.709
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.67,
+            "ui_p95_ms": 0.982,
+            "draw_median_ms": 0.24,
+            "draw_p95_ms": 0.508,
+            "full_median_ms": 17.452,
+            "full_p95_ms": 18.563
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 27,
+            "frame_tail": 120,
+            "ui_median_ms": 0.621,
+            "ui_p95_ms": 0.968,
+            "draw_median_ms": 0.245,
+            "draw_p95_ms": 0.471,
+            "full_median_ms": 26.683,
+            "full_p95_ms": 33.036
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.619,
+            "ui_p95_ms": 0.898,
+            "draw_median_ms": 0.227,
+            "draw_p95_ms": 0.435,
+            "full_median_ms": 17.636,
+            "full_p95_ms": 18.85
+          },
+          {
+            "frame_count": 221,
+            "jank": 2,
+            "p95_ms": 18,
+            "frame_tail": 120,
+            "ui_median_ms": 0.611,
+            "ui_p95_ms": 0.922,
+            "draw_median_ms": 0.225,
+            "draw_p95_ms": 0.432,
+            "full_median_ms": 17.613,
+            "full_p95_ms": 18.769
+          }
+        ],
+        "extra_frame_tail_total": 840,
+        "median_of_tail_run_medians_ms": {
+          "ui": 0.656,
+          "draw": 0.24,
+          "full": 17.559
+        }
+      },
+      "preliminary_current_excluded_from_comparison": {
+        "runs": [
+          {
+            "rendered": 220,
+            "jank": 2,
+            "p95ms": 26
+          },
+          {
+            "rendered": 221,
+            "jank": 2,
+            "p95ms": 17
+          },
+          {
+            "rendered": 221,
+            "jank": 1,
+            "p95ms": 18
+          }
+        ],
+        "total": 662,
+        "jank": 5
+      }
+    }
+  },
+  "windows_x64": {
+    "smoke": [
+      "portable-verified RELEASE_SMOKE_OK version=1.17.0 dictionary=11 backup=AES-GCM glyphs=15 themes=6 menu=ok elapsedMs=1385",
+      "msi-verified RELEASE_SMOKE_OK version=1.17.0 dictionary=11 backup=AES-GCM glyphs=15 themes=6 menu=ok elapsedMs=1607"
+    ],
+    "zip_msi_shared_files_matched": 220,
+    "msi_mode": "administrative extraction",
+    "installation_tested": false,
+    "authenticode": false
+  },
+  "debian_x64": {
+    "version": "13.8",
+    "vm": "QEMU, Xvfb and Openbox, software rendering",
+    "system_cjk_fonts": 0,
+    "smoke_tar": true,
+    "smoke_deb": true,
+    "dpkg_installed_verified_removed": true,
+    "packaged_regular_files": 473,
+    "gui": [
+      "startup",
+      "/",
+      "Esc",
+      "Enter",
+      "file menu",
+      "settings"
+    ]
+  },
+  "screenshots": {
+    "index": "dist/QA-1.17.0/index.html",
+    "count": 61,
+    "sha256_index": "8b37cfdd65929de23f6e0148062843cde734e809643ef832d39f853983a34c4a"
+  },
+  "limitations": [
+    "Android emulators only. Expanded dark detection uses a system value that manufacturers may not expose. Manual pure black mode is available.",
+    "Only lesson one completed end to end. Not all Android versions, assistive technologies or device sizes tested.",
+    "Automated code, font and vector checks do not prove every reading or inferred decomposition correct. U+2252 needs a system font.",
+    "Short emulator replays do not establish a reliable improvement in actual hardware frame rate.",
+    "Windows setup and removal, native GPU and Wayland, macOS, RPM and commercial licensing clearance remain unverified."
+  ]
+}

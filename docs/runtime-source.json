@@ -1,0 +1,27 @@
+{
+  "release": "jdk-27.0.1.1+4",
+  "java_version": "27.0.1.1",
+  "archive": "OpenJDK27U-jdk-sources_27.0.1.1_4.tar.gz",
+  "bytes": 122473478,
+  "download": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk-sources_27.0.1.1_4.tar.gz",
+  "sha256": "ac7c5686b2c3fd64ccf9a5e102371be2e950237600dbf176659ae7a66e032f12",
+  "metadata": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk-sources_27.0.1.1_4.tar.gz.json",
+  "license": "GPL-2.0-with-classpath-exception",
+  "license_evidence": "https://adoptium.net/docs/faq/",
+  "reviewed": "2026-12-13",
+  "distribution_note": "Exact upstream full JDK source. Preserve bundled JRE legal directory and provide corresponding source alongside distributed runtime or an appropriate compliant source offer. src.zip alone is not the complete native JDK source.",
+  "linux_jre": {
+    "name": "OpenJDK27U-jre_x64_linux_hotspot_27.0.1.1_4.tar.gz",
+    "bytes": 62147203,
+    "sha256": "9e15835ca3451a0089aac2c3667c009bc2743b9cb15030a14c6f5ec05f8d5aaf",
+    "download": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jre_x64_linux_hotspot_27.0.1.1_4.tar.gz",
+    "checksum_source": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jre_x64_linux_hotspot_27.0.1.1_4.tar.gz.sha256.txt"
+  },
+  "windows_jdk": {
+    "name": "OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+    "bytes": 142778498,
+    "sha256": "e3e9ac4d0f9213ae8b79021063bcfe3111aabf42b94b9a28e836fe75e719fd87",
+    "download": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+    "checksum_source": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip.sha256.txt"
+  }
+}

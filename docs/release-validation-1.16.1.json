@@ -1,0 +1,77 @@
+{
+  "version": "1.16.1",
+  "review_date": "2026-11-15",
+  "timezone": "Asia/Singapore",
+  "build": {
+    "host": "Windows 11 x64",
+    "gradle": "9.8.2",
+    "tasks": [
+      ":shared:desktopTest",
+      ":app:lintRelease",
+      ":app:packageApk",
+      ":desktop:exportLinuxRuntime",
+      ":desktop:packageWindowsDist",
+      ":desktop:packageExe",
+      ":desktop:packageMsi"
+    ],
+    "status": "passed"
+  },
+  "tests": {
+    "desktop_jvm": { "passed": 138, "failed": 0, "suites": 17 },
+    "python_tools": { "passed": 15, "failed": 0, "skipped": 0 }
+  },
+  "dictionary": {
+    "version": 10,
+    "characters": 103943,
+    "codes": 248877,
+    "sqlite_integrity": "ok",
+    "changes": ["CJ3 捏 QHXM", "CJ3 撐 QFBQ"],
+    "primary_codes_and_split_rows_match_v9": true
+  },
+  "android": {
+    "lint": { "errors": 0, "warnings": 6 },
+    "apk_signature": {
+      "scheme": "v2",
+      "certificate_sha256": "7c702e6a385d2386d131cfb757e0527442e271dc3874c17e929585858878edf0",
+      "matches_1_16_0": true
+    },
+    "zipalign_4_byte_and_16kb_native_alignment": "passed",
+    "emulator": {
+      "api": 36,
+      "architecture": "x86_64",
+      "upgraded_from": "1.16.0",
+      "settings_preserved": ["Cangjie 3", "Auto-advance disabled"],
+      "practice": ["練 VFDW with touch confirmation", "練 VFDWF with hardware key events"],
+      "practice_result": "2 correct, 0 wrong",
+      "adaptive_ui": [
+        "Phone portrait at default dimensions",
+        "Short landscape at about 800 × 343 dp with a cutout, two-pane typing and quiz with compact navigation",
+        "Narrow portrait at about 274 × 419 dp and 2.0 font scale, scrolling reaches all keyboard rows and submit in typing and quiz",
+        "Tablet at about 1067 × 1467 dp, navigation rail, two-pane practice and dictionary",
+        "Dictionary lookup for VFDWF displayed the matched code and opened the 練 detail pane alongside the search results",
+        "Rotating during Survival left the round active with three lives, level one and the keyboard visible"
+      ]
+    },
+    "physical_devices_tested": false
+  },
+  "windows": {
+    "tested_window_sizes_dp": [[1100, 760], [780, 380], [360, 340]],
+    "gui": [
+      "Wide window shows navigation rail and a separate keyboard column",
+      "Short wide window shows the full keyboard beside the question",
+      "Short narrow window scrolls to the full keyboard and opens the compact navigation menu",
+      "Physical keyboard VID for 槳 advances the question and persists a correct unhinted result"
+    ],
+    "portable_zip_extracted_to_chinese_path_self_test": "passed",
+    "msi_administrative_extraction_and_launcher_self_test": "passed",
+    "windows_installer_gui_cycle_tested": false,
+    "authenticode_publisher_signature": "not configured"
+  },
+  "linux": {
+    "portable_and_debian_packages": "built",
+    "native_execution_tested": false
+  },
+  "macos": {
+    "native_build_and_execution_tested": false
+  }
+}

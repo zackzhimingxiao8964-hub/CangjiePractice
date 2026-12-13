@@ -1,0 +1,47 @@
+{
+  "version": "1.16.2",
+  "review_date": "2026-11-15",
+  "timezone": "Asia/Singapore",
+  "build": {
+    "host": "Windows 11 x64",
+    "gradle": "9.9.1",
+    "tasks": [
+      ":shared:desktopTest",
+      ":app:assembleDebug",
+      ":app:lintRelease",
+      ":app:packageApk",
+      ":desktop:packageWindowsDist",
+      ":desktop:packageExe",
+      ":desktop:packageMsi",
+      ":desktop:exportLinuxRuntime"
+    ],
+    "status": "passed"
+  },
+  "tests": {
+    "desktop_jvm": { "passed": 139, "failed": 0, "suites": 17 },
+    "python_tools": { "passed": 14, "failed": 0, "skipped": 1 }
+  },
+  "android": {
+    "lint": { "errors": 0, "warnings": 7 },
+    "apk_signature_v2": "verified and matches 1.16.1",
+    "zipalign_4_byte_and_16kb_native_alignment": "passed",
+    "emulator_api": 36,
+    "release_upgrade_from_1_16_1": "passed with Cangjie 3 retained",
+    "localization": [
+      "Debug build switches from system fallback Cantonese to Taiwan Traditional Chinese in settings and retains the choice after restart",
+      "Release build follows the Android app locale zh-Hant-TW, and an explicit Hong Kong choice takes precedence and survives restart"
+    ],
+    "physical_devices_tested": false
+  },
+  "windows": {
+    "portable_zip_extracted_to_chinese_path_self_test": "passed",
+    "msi_administrative_extraction_and_launcher_self_test": "passed",
+    "gui_localization": "checked the language dialog, practice buttons, File menu and persistence after restart in the packaged Windows app",
+    "installer_gui_cycle_tested": false,
+    "authenticode_publisher_signature": "not configured"
+  },
+  "linux": {
+    "portable_and_debian_packages": "built",
+    "native_execution_tested": false
+  }
+}

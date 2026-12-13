@@ -2,6 +2,8 @@
 
 **1.19.0**　Android 及桌面離線練習。支援倉頡三代、五代，香港粵語和台灣繁體中文介面。
 
+[下載最新版本](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/latest) · [所有發行版本](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases) · [安裝與備份](#安裝與備份) · [從原始碼建置](#從原始碼建置)
+
 ## 開始練習
 
 1. 在「設定」選擇三代或五代。介面語言和字形地區可以分開設定。
@@ -30,11 +32,13 @@
 
 ## 安裝與備份
 
-| 平台 | 1.19.0 本機成品 |
-|---|---|
-| Android 7.0 或以上 | `apk/倉頡練習-1.19.0.apk`，可用同一簽署證書覆蓋安裝 |
-| Windows x64 | `dist/CangjiePractice-1.19.0-windows-x64.zip`，解壓整個資料夾再開啟 `CangjiePractice.exe`。亦有同版 EXE 和 MSI 安裝包 |
-| Linux x64 | `dist/cangjie-practice-1.19.0-linux-x64.tar.gz`，解壓後執行 `bin/cangjie-practice`。Debian 系另有 `dist/cangjie-practice_1.19.0_amd64.deb` |
+| 平台 | 下載 1.19.0 | 安裝方法 |
+|---|---|---|
+| Android 7.0 或以上 | [APK](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/CangjiePractice-1.19.0.apk) | 可用同一簽署證書覆蓋安裝。 |
+| Windows x64 | [EXE](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/CangjiePractice-1.19.0.exe) · [MSI](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/CangjiePractice-1.19.0.msi) · [免安裝 ZIP](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/CangjiePractice-1.19.0-windows-x64.zip) | 執行安裝檔，或完整解壓 ZIP 後開啟 `CangjiePractice.exe`。 |
+| Linux x64 | [DEB](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/cangjie-practice_1.19.0_amd64.deb) · [tar.gz](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/cangjie-practice-1.19.0-linux-x64.tar.gz) | Debian 系統可用 DEB。使用壓縮包可解壓後執行 `bin/cangjie-practice`。 |
+
+[SHA-256 校驗清單](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/SHA256SUMS-1.19.0.txt) · [程式原始碼](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/CangjiePractice-1.19.0-src.tar.gz) · [OpenJDK 原始碼](https://github.com/zackzhimingxiao8964-hub/CangjiePractice/releases/download/v1.19.0/OpenJDK27U-jdk-sources_27.0.1.1_4.tar.gz)
 
 桌面包已附 Java 執行環境。Windows 成品沒有發行人 Authenticode 簽署。Linux 版本在 Windows 打包，已驗證封裝及內容，本版未在 Linux 實機或虛擬機啟動。建議升級前先從設定匯出 `.cjbak` 備份，另存到安全位置。使用加密備份時請保管好密碼。詳見[私隱政策](PRIVACY.md)和[資料安全](docs/DATA-SAFETY.md)。
 

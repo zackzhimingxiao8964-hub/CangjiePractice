@@ -1,0 +1,36 @@
+.gradle/
+.tools/
+.audit/
+.claude/
+.codex/
+build/
+local.properties
+# 簽名：keystore 同密碼一律唔入版本控制、唔入源碼包
+release.keystore
+*.jks
+*.keystore
+signing.properties
+# 原專案封存檔包含本機簽署資料
+*.7z
+*.p12
+*.pfx
+*.pem
+*.key
+*.cjbak
+.env
+.env.*
+tools/data/
+*.iml
+.idea/
+*.apk
+apk/
+dist/
+# 本機教學簡報及其他封存檔不屬於程式源碼
+/*.pptx
+/*.zip
+/*.rar
+/*.tar.gz
+__pycache__/
+.kotlin/
+hs_err_pid*.log
+replay_pid*.log

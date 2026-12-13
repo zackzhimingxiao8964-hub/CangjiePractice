@@ -12,9 +12,9 @@ Third-party material retains its own license; it is not relicensed by this notic
 | Unicode/Unihan | Unicode License v3 |
 | [words.hk corpus frequencies](https://words.hk/faiman/analysis/existingwordcount/) | Public domain. Used for the HK practice ranking. |
 | [國家教育研究院《臺灣華語文語料庫》通用詞頻表](https://coct.naer.edu.tw/page.jsp?ID=41) | CC BY as identified by the publisher. Written and spoken frequencies transformed into character rankings. Selection and modification details in [the methodology](docs/REGIONAL-FREQUENCY.md). |
-| CC-CEDICT words/definitions | CC BY-SA 4.0 |
+| CC-CEDICT words, definitions and pinyin transcribed into Bopomofo | CC BY-SA 4.0 |
 | CC-Canto readings | CC BY-SA 3.0 |
-| Ministry of Education definitions | CC BY-ND 3.0 TW; original text preserved |
+| Taiwan Ministry of Education definitions and original Bopomofo fields for characters and words | CC BY-ND 3.0 TW. Original text preserved |
 | OpenCC mappings | Apache 2.0 |
 | CJKVI / CHISE IDS, splits and inferred readings | Preserve original GPLv2 / CHISE notices and the corresponding source's stated later-version permissions |
 | Wikibooks-derived radical descriptions/examples | Original Wikibooks contributors; CC BY-SA as credited in Sources.kt; converted to Kotlin structures and glyph placeholders |
@@ -40,7 +40,7 @@ adapted explanatory text are still unknown.
 The release database omits words.hk non-commercial dictionary definitions,
 glosses and dictionary-derived word readings. A separately published
 public-domain corpus frequency table remains only a ranking input. See
-`docs/commercial-data-audit.json` and `docs/dictionary-rebuild.json`.
+`docs/commercial-data-audit.json`, `docs/dictionary-rebuild.json` and `docs/dictionary-v12.json`.
 
 Distribute the version-matched application source archive alongside binaries.
 It contains Kotlin source, build scripts, conversion tools, bundled data/fonts,

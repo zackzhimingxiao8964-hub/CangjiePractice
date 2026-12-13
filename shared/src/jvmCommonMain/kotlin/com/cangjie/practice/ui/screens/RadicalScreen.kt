@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import com.cangjie.practice.ui.SearchKeyboardOptions
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
@@ -35,6 +34,8 @@ import com.cangjie.practice.ui.readablePane
 import com.cangjie.practice.data.auxiliaryShapes
 import com.cangjie.practice.data.AuxShape
 import com.cangjie.practice.data.Cangjie
+import com.cangjie.practice.data.SPECIAL_KEY_EXAMPLES
+import com.cangjie.practice.data.findRadicalGroups
 import com.cangjie.practice.ui.AuxDesc
 import com.cangjie.practice.ui.AuxGlyph
 import com.cangjie.practice.ui.ExampleChars
@@ -44,11 +45,12 @@ import com.cangjie.practice.ui.rememberTeachingCodes
 import com.cangjie.practice.ui.tr
 
 @Composable
-fun RadicalScreen(vm: AppViewModel, onQuiz: () -> Unit = {}, modifier: Modifier = Modifier) {
+fun RadicalScreen(vm: AppViewModel, onQuiz: () -> Unit, onOpenChar: (Int) -> Unit, modifier: Modifier = Modifier) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var expanded by rememberSaveable { mutableStateOf<String?>(null) }
     val codes = rememberTeachingCodes(vm)
-    val groups = auxiliaryShapes(vm.prefs.generation)
+    val gen = vm.prefs.generation
+    val groups = auxiliaryShapes(gen)
     val chartState = rememberLazyListState()
 
     Column(modifier.fillMaxSize().readablePane()) {
@@ -57,12 +59,12 @@ fun RadicalScreen(vm: AppViewModel, onQuiz: () -> Unit = {}, modifier: Modifier 
             Tab(tab == 1, { tab = 1 }, text = { Text(tr("逐個字根", "字根詳情")) })
         }
         if (tab == 0) {
-            ChartTab(groups, chartState, onQuiz) { key ->
+            ChartTab(gen, groups, chartState, onQuiz) { key ->
                 expanded = key.toString()
                 tab = 1
             }
         } else {
-            DetailTab(expanded, { expanded = it }, codes, groups)
+            DetailTab(expanded, { expanded = it }, codes, groups) { onOpenChar(it.codePointAt(0)) }
         }
     }
 }
@@ -71,7 +73,7 @@ fun RadicalScreen(vm: AppViewModel, onQuiz: () -> Unit = {}, modifier: Modifier 
 
 @Composable
 private fun ChartTab(
-    shapes: Map<Char, List<AuxShape>>, state: LazyListState, onQuiz: () -> Unit, onPick: (Char) -> Unit
+    gen: Int, shapes: Map<Char, List<AuxShape>>, state: LazyListState, onQuiz: () -> Unit, onPick: (Char) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
     LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = PaddingValues(bottom = 24.dp)) {
@@ -81,6 +83,14 @@ private fun ChartTab(
                     Cangjie.mnemonic,
                     style = MaterialTheme.typography.titleMedium,
                     color = cs.primary
+                )
+                val generation = if (gen == 3) "倉頡三代" else "倉頡五代"
+                val total = shapes.values.sumOf { groups -> groups.sumOf { it.glyphs.size } }
+                Text(
+                    "$generation ・ ${shapes.size} 個主根 ・ $total 幅字形（含變體）",
+                    Modifier.padding(top = 4.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = cs.onSurfaceVariant
                 )
                 Spacer(Modifier.height(10.dp))
                 FilledTonalButton(onClick = onQuiz) {
@@ -126,7 +136,7 @@ private fun ChartRow(key: Char, groups: List<AuxShape>, onPick: (Char) -> Unit) 
             .padding(horizontal = 12.dp, vertical = 3.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(cs.surfaceVariant.copy(alpha = 0.3f))
-            .clickable(enabled = glyphs.isNotEmpty()) { onPick(key) }
+            .clickable { onPick(key) }
             .padding(10.dp),
         verticalAlignment = Alignment.Top
     ) {
@@ -158,13 +168,13 @@ private fun ChartRow(key: Char, groups: List<AuxShape>, onPick: (Char) -> Unit) 
         Spacer(Modifier.width(10.dp))
         if (glyphs.isEmpty()) {
             Text(
-                tr("冇輔助字形", "無輔助字形"),
-                Modifier.padding(top = 14.dp),
+                specialKeyDescription(key),
+                Modifier.align(Alignment.CenterVertically),
                 style = MaterialTheme.typography.bodySmall,
                 color = cs.onSurfaceVariant
             )
         } else {
-            GlyphGrid(glyphs, cell = 28.dp, perRow = 7)
+            GlyphGrid(glyphs, cell = 28.dp)
         }
     }
 }
@@ -176,27 +186,14 @@ private fun DetailTab(
     expanded: String?,
     onExpand: (String?) -> Unit,
     codes: Map<String, String>,
-    shapes: Map<Char, List<AuxShape>>
+    shapes: Map<Char, List<AuxShape>>,
+    onPick: (String) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
     var query by rememberSaveable { mutableStateOf("") }
     val keyboard = LocalSoftwareKeyboardController.current
     val q = query.trim()
-    // 搵字例（照）、字形所屬字母（F）、主根（火），或者說明入面嘅字眼
-    val matches = remember(q, codes, shapes) {
-        if (q.isEmpty()) emptyList() else {
-            val key = when {
-                q.length == 1 && q[0].code < 128 && q[0].isLetter() -> q[0].uppercaseChar()
-                q.length == 1 -> Cangjie.keyOf(q[0])?.uppercaseChar()
-                else -> null
-            }
-            shapes.entries.flatMap { (k, list) ->
-                list.mapIndexed { i, s -> Triple(k, i + 1, s) }
-            }.filter { (k, _, s) ->
-                k == key || s.examplesFor(k, codes).any { it.contains(q) } || s.desc.contains(q)
-            }
-        }
-    }
+    val matches = remember(q, codes, shapes) { findRadicalGroups(q, shapes, codes) }
     // One heading precedes each group of keys. Opening a chart row must put
     // that key in view, even when its expanded content is taller than the screen.
     val target = remember(expanded) {
@@ -205,9 +202,16 @@ private fun DetailTab(
         }.indexOf(expanded).coerceAtLeast(0)
     }
     val state = rememberLazyListState(initialFirstVisibleItemIndex = if (q.isEmpty()) target else 0)
+    // Keep the restored scroll position on return from an example's dictionary card.
+    var lastQuery by rememberSaveable { mutableStateOf(q) }
+    var lastExpanded by rememberSaveable { mutableStateOf(expanded) }
     LaunchedEffect(q, expanded) {
-        if (q.isNotEmpty()) state.scrollToItem(0)
-        else if (expanded != null) state.scrollToItem(target)
+        if (lastQuery != q || lastExpanded != expanded) {
+            if (q.isNotEmpty()) state.scrollToItem(0)
+            else if (expanded != null) state.scrollToItem(target)
+            lastQuery = q
+            lastExpanded = expanded
+        }
     }
     Column(Modifier.fillMaxSize().imePadding()) {
         OutlinedTextField(
@@ -215,7 +219,7 @@ private fun DetailTab(
             onValueChange = { query = it },
             label = { Text(tr("搵字形", "搜尋字形")) },
             placeholder = {
-                Text(tr("字例「照」、字母 F 或字根「火」", "例字「照」、字母 F 或字根「火」"))
+                Text("氵、三點水、江、水、E")
             },
             singleLine = true,
             keyboardOptions = SearchKeyboardOptions,
@@ -239,13 +243,13 @@ private fun DetailTab(
                 item {
                     Text(
                         if (matches.isEmpty()) tr("搵唔到「$q」", "查無「$q」")
-                        else tr("搵到 ${matches.size} 組", "找到 ${matches.size} 組"),
+                        else tr("搵到 ${matches.size} 項", "找到 ${matches.size} 項"),
                         Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                         style = MaterialTheme.typography.bodySmall,
                         color = cs.onSurfaceVariant
                     )
                 }
-                items(matches.size, key = { "m${matches[it].first}${matches[it].second}" }) { i ->
+                items(matches.size, key = { "m${matches[it].key}-${matches[it].number}" }) { i ->
                     val (key, no, shape) = matches[i]
                     Column(
                         Modifier
@@ -255,12 +259,14 @@ private fun DetailTab(
                             .padding(12.dp)
                     ) {
                         Text(
-                            "${Cangjie.radicalOf[key.lowercaseChar()]}　${key.uppercase()} 鍵・第 $no 組",
+                            "${Cangjie.radicalOf[key.lowercaseChar()]}　$key 鍵" +
+                                if (shape == null) "・特殊鍵" else "・第 $no 組",
                             style = MaterialTheme.typography.titleSmall,
                             color = cs.primary
                         )
                         Spacer(Modifier.height(6.dp))
-                        ShapeRow(key, no, shape, codes)
+                        if (shape == null) SpecialKeyExamples(key, codes, onPick)
+                        else ShapeRow(key, no, shape, codes, onPick = onPick)
                     }
                 }
                 item { SourceNote() }
@@ -280,7 +286,8 @@ private fun DetailTab(
                             shapes = shapes[key.uppercaseChar()].orEmpty(),
                             expanded = expanded == key.toString(),
                             onToggle = { onExpand(if (expanded == key.toString()) null else key.toString()) },
-                            codes = codes
+                            codes = codes,
+                            onPick = onPick
                         )
                     }
                 }
@@ -295,8 +302,8 @@ private fun SpecialKeysNote(category: String) {
     if (category != "特殊鍵") return
     Text(
         tr(
-            "「難」（X）用嚟取特殊字形；「重」（Z）由三代起已經停用。",
-            "「難」（X）用於特殊字形；「重」（Z）自第三代起不再用作字根。"
+            "X 同 Z 冇一般輔助字形，唔會喺字根測驗出題。",
+            "X 與 Z 沒有一般輔助字形，不列入字根測驗。"
         ),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -304,8 +311,28 @@ private fun SpecialKeysNote(category: String) {
 }
 
 @Composable
+private fun specialKeyDescription(key: Char): String = when (key.uppercaseChar()) {
+    'X' -> tr("X 代表指定嘅難字部分，例如「臼」取竹難。", "X 代表指定的難字部分，例如「臼」取竹難。")
+    else -> tr(
+        "三代、五代都唔用 Z 做一般字根。呢份碼表有少數擴展字會用到 Z。",
+        "第三代、第五代都不以 Z 為一般字根。此碼表中少數擴充字會用到 Z。"
+    )
+}
+
+@Composable
+private fun SpecialKeyExamples(key: Char, codes: Map<String, String>, onPick: (String) -> Unit) {
+    Text(specialKeyDescription(key), style = MaterialTheme.typography.bodyMedium)
+    ExampleChars(
+        SPECIAL_KEY_EXAMPLES.getValue(key.uppercaseChar()).filter { key.lowercaseChar() in codes[it].orEmpty() },
+        codes, Modifier.padding(top = 4.dp, bottom = 12.dp),
+        fontSize = 26.sp, highlightKey = key, onPick = onPick
+    )
+}
+
+@Composable
 private fun KeyEntry(
-    key: Char, shapes: List<AuxShape>, expanded: Boolean, onToggle: () -> Unit, codes: Map<String, String>
+    key: Char, shapes: List<AuxShape>, expanded: Boolean, onToggle: () -> Unit, codes: Map<String, String>,
+    onPick: (String) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
     Column(
@@ -316,8 +343,8 @@ private fun KeyEntry(
     ) {
         Row(
             Modifier.fillMaxWidth()
-                .clickable(enabled = shapes.isNotEmpty(), onClick = onToggle)
-                .semantics { if (shapes.isNotEmpty()) stateDescription = if (expanded) "已展開" else "已收起" }
+                .clickable(onClick = onToggle)
+                .semantics { stateDescription = if (expanded) "已展開" else "已收起" }
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -339,19 +366,24 @@ private fun KeyEntry(
             Column(Modifier.weight(1f)) {
                 Text("${key.uppercase()} 鍵", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    if (shapes.isEmpty()) tr("冇輔助字形", "無輔助字形")
+                    if (shapes.isEmpty()) "特殊鍵"
                     else "${shapes.size} 組輔助字形",
                     style = MaterialTheme.typography.bodySmall,
                     color = cs.onSurfaceVariant
                 )
             }
-            if (shapes.isNotEmpty()) {
-                Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
-            }
+            Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
         }
-        AnimatedVisibility(expanded && shapes.isNotEmpty()) {
+        AnimatedVisibility(expanded) {
             Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 6.dp)) {
-                shapes.forEachIndexed { i, s -> ShapeRow(key, i + 1, s, codes) }
+                Text(
+                    tr("撳字例睇字卡同拆碼。", "點選例字可查看字卡與拆碼。"),
+                    Modifier.padding(bottom = 8.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = cs.onSurfaceVariant
+                )
+                if (shapes.isEmpty()) SpecialKeyExamples(key, codes, onPick)
+                shapes.forEachIndexed { i, s -> ShapeRow(key, i + 1, s, codes, onPick = onPick) }
             }
         }
     }
@@ -359,7 +391,10 @@ private fun KeyEntry(
 
 /** 一組輔助字形：字形本體、說明、字例同佢哋嘅碼。字根表同課程「認字根」共用。 */
 @Composable
-internal fun ShapeRow(key: Char, no: Int, s: AuxShape, codes: Map<String, String>, maxExamples: Int = Int.MAX_VALUE) {
+internal fun ShapeRow(
+    key: Char, no: Int, s: AuxShape, codes: Map<String, String>,
+    maxExamples: Int = Int.MAX_VALUE, onPick: ((String) -> Unit)? = null
+) {
     val cs = MaterialTheme.colorScheme
     Row(Modifier.padding(bottom = 4.dp), verticalAlignment = Alignment.Top) {
         Text(
@@ -368,7 +403,7 @@ internal fun ShapeRow(key: Char, no: Int, s: AuxShape, codes: Map<String, String
             style = MaterialTheme.typography.bodyMedium,
             color = cs.onSurfaceVariant
         )
-        GlyphGrid(s.glyphs, cell = 30.dp, perRow = 6)
+        GlyphGrid(s.glyphs, cell = 30.dp)
     }
     AuxDesc(
         s.desc,
@@ -378,7 +413,7 @@ internal fun ShapeRow(key: Char, no: Int, s: AuxShape, codes: Map<String, String
     ExampleChars(
         s.examplesFor(key, codes).take(maxExamples), codes,
         Modifier.padding(top = 4.dp, bottom = 12.dp),
-        fontSize = 26.sp
+        fontSize = 26.sp, highlightKey = key, onPick = onPick
     )
 }
 
@@ -387,10 +422,9 @@ internal fun ShapeRow(key: Char, no: Int, s: AuxShape, codes: Map<String, String
 /** 一格格咁排啲字形本體。 */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun GlyphGrid(glyphs: List<String>, cell: Dp, perRow: Int) {
+private fun GlyphGrid(glyphs: List<String>, cell: Dp) {
     val cs = MaterialTheme.colorScheme
     FlowRow(
-        maxItemsInEachRow = perRow,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {

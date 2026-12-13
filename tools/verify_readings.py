@@ -7,7 +7,7 @@
   1. **格式**      粵拼 `[a-z]+[1-6]`、拼音轉得到注音、注音淨係注音符號加調號。
   2. **對得返官方** 標咗「字典」來源嘅字，粵拼／拼音要同 Unihan 抽返出嚟嗰個一模一樣；
                     官方有音就唔可以走去用推導音。
-  3. **注音**      要等於「台灣序」拼音轉出嚟嘅結果（見 `readings.mandarin_tw`），
+  3. **拼音轉寫**  原欄 bpmf 要等於「台灣序」拼音轉出嚟嘅結果（見 `readings.mandarin_tw`），
                     輕聲個「˙」要喺前面（教育部寫法）。
   4. **分歧旗**    `rsrc` bit 8 要同「注音次序係咪同拼音唔同」對得上。
   5. **來源標記**  有音就要有來源、冇音就唔可以有來源。
@@ -64,6 +64,13 @@ def check(path=DEFAULT, verbose=True):
     db, tmpdir = open_db(path)
     try:
         rows = db.execute('SELECT cp,jp,py,bpmf,rsrc FROM chars').fetchall()
+        # v12 keeps the older Unihan columns intact for the checks below.
+        # Its displayed Taiwan readings are independently sourced and verified.
+        if 'tw_bpmf' in {r[1] for r in db.execute('PRAGMA table_info(chars)')}:
+            from taiwan_readings import verify
+            summary = verify(db)
+            if verbose:
+                print('台灣注音：', summary)
     finally:
         db.close()
         if tmpdir:

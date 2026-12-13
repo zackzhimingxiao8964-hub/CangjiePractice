@@ -90,8 +90,12 @@ class DictionaryRegressionTest {
             val wide = assertNotNull(db.split('寬'.code, gen))
             assertEquals("jtbi", wide.code)
             assertEquals(listOf("宀", "艹", "見", "丶"), wide.parts.map { it.comp })
-            assertEquals("推定字形碼", wide.parts.first().takeLabel)
-            assertEquals("推定", wide.parts.first().takeShort)
+            // Both segments have L in the original data. 宀 → 十 also matches the chart.
+            assertEquals(listOf('L', 'L'), wide.parts.take(2).map { it.take })
+            assertEquals("輔助字形", wide.parts.first().takeLabel)
+            assertEquals("輔形", wide.parts.first().takeShort)
+            assertEquals("推定字形碼", wide.parts[1].takeLabel)
+            assertEquals("推定", wide.parts[1].takeShort)
         }
         assertEquals("sm", assertNotNull(db.split('刁'.code, 3)).code)
     }

@@ -195,7 +195,7 @@ private fun Prompt(q: SplitQuiz.Question) {
         }
         if (item.split != null) {
             Spacer(Modifier.width(8.dp))
-            StructureThumb(item.split, item.text)
+            StructureThumb(item.text, item.split.parts.size)
         }
     }
 }

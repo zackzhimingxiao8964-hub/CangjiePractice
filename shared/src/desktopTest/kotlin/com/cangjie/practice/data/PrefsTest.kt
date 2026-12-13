@@ -37,6 +37,81 @@ class PrefsTest {
     }
 
     @Test
+    fun legacyReadingHintsMigrateOnStartupAndRestoreWithoutOverwritingNewChoices() {
+        store.putBoolean("readingHint", false)
+        store.putBoolean("bopomofoHint", true)
+        val prefs = Prefs(store)
+        assertEquals(ReadingDisplay(false, false, true), prefs.practiceReadings)
+        assertEquals(ReadingDisplay(true, true, true), prefs.dictionaryReadings)
+        assertFalse(store.contains("readingHint"))
+
+        fun restore(vararg entries: Pair<String, String>) {
+            store.restore(Backup.sanitize(mapOf(*entries), prefs.schema))
+            prefs.reload()
+            assertFalse(store.contains("readingHint"))
+        }
+        restore("readingHint" to "b:false")
+        assertEquals(ReadingDisplay(false, false, false), prefs.practiceReadings)
+        restore("readingHint" to "b:true", "pinyinHint" to "b:false")
+        assertEquals(ReadingDisplay(true, false, false), prefs.practiceReadings)
+        restore("readingHint" to "b:false", "jyutpingHint" to "b:true", "pinyinHint" to "s:true")
+        assertEquals(ReadingDisplay(true, false, false), prefs.practiceReadings)
+        assertEquals("b:true", store.snapshot()["jyutpingHint"])
+        assertEquals("b:false", store.snapshot()["pinyinHint"])
+    }
+
+    @Test
+    fun dictionaryWordsOnlyShowChosenReadingsAndMarkConvertedZhuyin() {
+        val word = Word("銀行", "ngan4 hong4", "yínháng", "bank", "", "", 2, "ㄧㄣˊ ㄏㄤˊ")
+        val all = ReadingDisplay(true, true, true)
+        assertEquals("ngan4 hong4・yínháng・ㄧㄣˊ ㄏㄤˊ", all.wordText(word))
+        assertEquals("ngan4 hong4", ReadingDisplay(true, false, false).wordText(word))
+        assertEquals("yínháng", ReadingDisplay(false, true, false).wordText(word))
+        assertEquals("", ReadingDisplay(false, false, false).wordText(word))
+        val derived = word.copy(bopomofoFromPinyin = true)
+        assertEquals("ㄧㄣˊ ㄏㄤˊ＊", ReadingDisplay(false, false, true).wordText(derived))
+        assertEquals("ngan4 hong4・yínháng", all.copy(bopomofo = false).wordText(derived))
+        assertEquals("yínháng・ㄧㄣˊ ㄏㄤˊ", all.wordText(word.copy(jyutping = "")))
+    }
+
+    @Test
+    fun allReadingCombinationsPersistIndependentlyInPracticeAndDictionary() {
+        val prefs = Prefs(store)
+        assertEquals(ReadingDisplay(true, true, false), prefs.practiceReadings)
+        assertEquals(ReadingDisplay(true, true, true), prefs.dictionaryReadings)
+        val info = CharInfo('好'.code, listOf("vnd"), listOf("vnd"), 6, 38,
+            "hou2", "hǎo", "good", 1, "URO", bopomofo = "ㄏㄠˇ")
+        for (mask in 0..7) {
+            val jyutping = mask and 1 != 0
+            val pinyin = mask and 2 != 0
+            val bopomofo = mask and 4 != 0
+            prefs.showJyutpingHint = jyutping
+            prefs.showPinyinHint = pinyin
+            prefs.showBopomofoHint = bopomofo
+            prefs.dictionaryJyutping = !jyutping
+            prefs.dictionaryPinyin = !pinyin
+            prefs.dictionaryBopomofo = !bopomofo
+            val practice = ReadingDisplay(jyutping, pinyin, bopomofo)
+            val dictionary = ReadingDisplay(!jyutping, !pinyin, !bopomofo)
+            val snapshot = store.snapshot()
+            store.flushPending()
+            val reopened = Prefs(FileSettingsStore(File(dir, "settings.properties")))
+            assertEquals(practice, reopened.practiceReadings.forChar(info))
+            assertEquals(dictionary, reopened.dictionaryReadings.forChar(info))
+            assertEquals(mask.countOneBits(), reopened.practiceReadings.count)
+            assertEquals(practice.copy(pinyin = false), practice.forChar(info.copy(pinyin = "")))
+            assertEquals(dictionary.copy(bopomofo = false), dictionary.forChar(info.copy(bopomofo = "")))
+            prefs.resetToDefaults()
+            assertEquals(ReadingDisplay(true, true, false), prefs.practiceReadings)
+            assertEquals(ReadingDisplay(true, true, true), prefs.dictionaryReadings)
+            store.restore(Backup.sanitize(snapshot, prefs.schema))
+            prefs.reload()
+            assertEquals(practice, prefs.practiceReadings)
+            assertEquals(dictionary, prefs.dictionaryReadings)
+        }
+    }
+
+    @Test
     fun practiceOptionsSurviveRestartAndResetWithoutAffectingLanguage() {
         val prefs = Prefs(store)
         assertEquals(PracticeOptions(), prefs.practiceOptions)

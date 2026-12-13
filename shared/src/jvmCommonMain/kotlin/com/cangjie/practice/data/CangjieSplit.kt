@@ -6,11 +6,23 @@ package com.cangjie.practice.data
  * 資料由 `tools/build_split.py` 預先算好，放喺資料庫 `split` 表。每個拆解都要同碼表對得上
  * （各部件貢獻嘅碼砌返埋一定等於該字嘅倉頡碼）先會收錄，當中標記 L 嘅字形碼由其他例字推斷。
  */
+// 作偏旁時有指定字根。只在實際拆碼吻合時採用，保留字庫原有的推定標記供核查。
+private val componentRoots = mapOf(
+    "曰" to "a", "冂" to "b", "冖" to "b", "爫" to "b", "釒" to "c", "丷" to "c", "八" to "c",
+    "又" to "e", "氵" to "e", "灬" to "f", "⺌" to "f", "士" to "g", "⺮" to "h", "丿" to "h",
+    "丶" to "i", "广" to "i", "厶" to "i", "宀" to "j", "乂" to "k", "疒" to "k", "丨" to "l",
+    "衤" to "l", "厂" to "m", "工" to "m", "亅" to "n", "⺈" to "n", "亻" to "o", "忄" to "p",
+    "⺗" to "p", "勹" to "p", "扌" to "q", "匚" to "s", "艹" to "t", "凵" to "u", "屮" to "u",
+    "囗" to "w", "亠" to "y", "辶" to "y"
+)
+
 data class SplitPart(val comp: String, val code: String, val take: Char) {
+
+    val isAuxiliary: Boolean get() = componentRoots[comp] == code
 
     /** 呢個部件係點取碼。 */
     val takeLabel: String
-        get() = when (take) {
+        get() = if (isAuxiliary) "輔助字形" else when (take) {
             'F' -> "全取"
             'H' -> "取首尾"
             'T' -> "取首、次、尾"
@@ -22,7 +34,7 @@ data class SplitPart(val comp: String, val code: String, val take: Char) {
 
     /** [takeLabel] 嘅短版，擺喺拆字動畫嗰啲細格度。 */
     val takeShort: String
-        get() = when (take) {
+        get() = if (isAuxiliary) "輔形" else when (take) {
             'F' -> "全取"
             'H' -> "首尾"
             'T' -> "首次尾"
@@ -90,13 +102,13 @@ data class CharSplit(val op: Char, val code: String, val parts: List<SplitPart>)
     }
 }
 
-/** 連體字逐個碼嘅位置：首、次、三、尾。 */
+/** 五碼可能係缺少部件資料嘅分體字，只標碼序。 */
 fun positionLabels(n: Int): List<String> = when (n) {
-    1 -> listOf("首")
+    1 -> listOf("單碼")
     2 -> listOf("首", "尾")
     3 -> listOf("首", "次", "尾")
     4 -> listOf("首", "次", "三", "尾")
-    else -> List(n) { "" }
+    else -> List(n) { "第${it + 1}碼" }
 }
 
 data class SplitRule(

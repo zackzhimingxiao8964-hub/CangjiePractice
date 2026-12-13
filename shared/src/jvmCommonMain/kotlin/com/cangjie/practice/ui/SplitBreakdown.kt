@@ -3,8 +3,8 @@ package com.cangjie.practice.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -33,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -68,9 +70,10 @@ fun SplitBreakdown(
     if (code.isEmpty()) return
     var showAnim by rememberSaveable(info.cp, gen) { mutableStateOf(false) }
 
+    val guided = remember(info.cp, code, split) { split == null && rootMasks(info.text, code) != null }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (showChar) {
+        if (showChar) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 HanText(info.text, fontSize = 40.sp, modifier = Modifier.width(56.dp))
                 Column(Modifier.weight(1f)) {
                     // 逐段染色：邊個碼由邊個部件出，望色就知
@@ -85,36 +88,41 @@ fun SplitBreakdown(
                     )
                 }
             }
-            // 唔用 ⿰ 呢類部件描述符：好多系統字型都冇，會出豆腐格，所以個結構直接畫出嚟
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .noFocus()
-                    .clickable { showAnim = !showAnim }
-                    .padding(horizontal = 6.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                StructureThumb(split, info.text, size = if (showChar) 44.dp else 40.dp)
-                Spacer(Modifier.width(8.dp))
-                Column {
-                    Text(
-                        if (split == null) "字根順序" else "${split.structure}結構",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = cs.onSurface
+        }
+        // Keep the play control and its preview together on small course cards.
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(10.dp))
+                .noFocus()
+                .clickable { showAnim = !showAnim }
+                .padding(horizontal = 6.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            StructureThumb(info.text, split?.parts?.size ?: code.length)
+            Spacer(Modifier.width(8.dp))
+            Column {
+                Text(
+                    when {
+                        split != null -> "${split.structure}結構"
+                        code.length == 1 -> "單碼字"
+                        guided -> "逐碼圖解"
+                        else -> "字根順序"
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                    color = cs.onSurface
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        if (showAnim) Icons.Default.ExpandLess else Icons.Default.PlayArrow,
+                        contentDescription = null,
+                        modifier = Modifier.size(15.dp),
+                        tint = cs.primary
                     )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            if (showAnim) Icons.Default.ExpandLess else Icons.Default.PlayArrow,
-                            contentDescription = null,
-                            modifier = Modifier.size(15.dp),
-                            tint = cs.primary
-                        )
-                        Text(
-                            if (showAnim) tr("收埋動畫", "收合動畫") else tr("睇拆字動畫", "查看拆字動畫"),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = cs.primary
-                        )
-                    }
+                    Text(
+                        if (showAnim) tr("收埋動畫", "收合動畫") else tr("睇拆字動畫", "查看拆字動畫"),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = cs.primary
+                    )
                 }
             }
         }
@@ -124,8 +132,14 @@ fun SplitBreakdown(
         }
 
         if (split == null) {
-            Spacer(Modifier.height(8.dp))
-            SolidBody(code, colors, cs)
+            if (info.text == "鳥" && code == "hayf") {
+                Text(
+                    tr("竹、日、卜、尸、火 → 取首三碼同尾碼，略過「尸」。", "竹、日、卜、尸、火 → 取前三碼及末碼，省略「尸」。"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = cs.onSurfaceVariant
+                )
+            }
+            if (!showAnim) SolidBody(code, colors, cs)
         } else {
             Spacer(Modifier.height(6.dp))
             split.parts.forEachIndexed { i, p ->
@@ -148,49 +162,58 @@ fun SplitBreakdown(
 /** 一件部件：角色（字首／字身）、部件、佢本身嘅碼同點取、喺呢個字度出嘅碼。 */
 @Composable
 private fun PartRow(role: String, p: SplitPart, own: String, color: Color, cs: ColorScheme) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(
-            Modifier
-                .size(8.dp)
-                .clip(CircleShape)
-                .background(color)
-        )
-        Spacer(Modifier.width(6.dp))
-        Text(
-            role,
-            Modifier
-                .clip(RoundedCornerShape(6.dp))
-                .background(cs.secondaryContainer)
-                .padding(horizontal = 6.dp, vertical = 2.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = cs.onSecondaryContainer
-        )
-        Spacer(Modifier.width(10.dp))
-        HanText(p.comp, fontSize = 30.sp, modifier = Modifier.width(42.dp))
-        Column(Modifier.weight(1f)) {
-            if (own.isNotEmpty()) {
-                Text(
-                    "${Cangjie.toRadicals(own)}　${own.uppercase()}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = cs.onSurfaceVariant
-                )
-            }
-            Text(p.takeLabel, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            Text(
-                Cangjie.toRadicals(p.code),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = color
+    val compact = with(LocalDensity.current) { 280.sp.toDp() }
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        val stacked = maxWidth < compact
+        val glyph = with(LocalDensity.current) { minOf(30.sp.toDp(), 34.dp).toSp() }
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(color)
             )
-            Text(p.code.uppercase(), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+            Spacer(Modifier.width(6.dp))
+            Text(
+                role,
+                Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(cs.secondaryContainer)
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                style = MaterialTheme.typography.labelSmall,
+                color = cs.onSecondaryContainer
+            )
+            Spacer(Modifier.width(10.dp))
+            HanText(p.comp, fontSize = glyph, modifier = Modifier.width(42.dp))
+            Column(Modifier.weight(1f)) {
+                if (own.isNotEmpty() && !p.isAuxiliary && p.take != 'L') {
+                    Text(
+                        "${Cangjie.toRadicals(own)}　${own.uppercase()}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = cs.onSurfaceVariant
+                    )
+                }
+                Text(p.takeLabel, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                if (stacked) ResultCode(p, color, cs, Alignment.Start)
+            }
+            if (!stacked) ResultCode(p, color, cs, Alignment.End)
         }
+    }
+}
+
+@Composable
+private fun ResultCode(p: SplitPart, color: Color, cs: ColorScheme, alignment: Alignment.Horizontal) {
+    Column(horizontalAlignment = alignment) {
+        Text(
+            Cangjie.toRadicals(p.code),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = color
+        )
+        Text(p.code.uppercase(), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
     }
 }
 
@@ -198,26 +221,30 @@ private fun PartRow(role: String, p: SplitPart, own: String, color: Color, cs: C
 @Composable
 private fun SolidBody(code: String, colors: List<Color>, cs: ColorScheme) {
     val labels = positionLabels(code.length)
-    Text(
-        tr("未有部件拆解", "尚無部件拆解"),
-        style = MaterialTheme.typography.bodySmall,
-        color = cs.onSurfaceVariant
-    )
-    Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        code.forEachIndexed { i, c ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                // 字根都係漢字，行 HanText 標明繁體字形
-                HanText(
-                    Cangjie.radicalOf[c.lowercaseChar()]?.toString() ?: c.toString(),
-                    fontSize = 24.sp,
-                    color = colors.part(i),
-                    style = LocalTextStyle.current.copy(fontWeight = FontWeight.SemiBold)
-                )
-                Text(
-                    labels.getOrElse(i) { "" }.ifEmpty { c.uppercase() },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = cs.onSurfaceVariant
-                )
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        val cell = minOf(maxWidth / code.length, 58.dp)
+        val glyph = with(LocalDensity.current) { minOf(24.sp.toDp(), cell * .72f).toSp() }
+        val small = with(LocalDensity.current) { minOf(12.sp.toDp(), cell * .29f).toSp() }
+        Row {
+            code.forEachIndexed { i, c ->
+                Column(Modifier.width(cell), horizontalAlignment = Alignment.CenterHorizontally) {
+                    // 字根都係漢字，行 HanText 標明繁體字形
+                    HanText(
+                        Cangjie.radicalOf[c.lowercaseChar()]?.toString() ?: c.toString(),
+                        fontSize = glyph,
+                        color = colors.part(i),
+                        style = LocalTextStyle.current.copy(fontWeight = FontWeight.SemiBold)
+                    )
+                    Text(
+                        c.uppercase(), fontSize = small,
+                        style = MaterialTheme.typography.labelMedium, color = cs.onSurface
+                    )
+                    Text(
+                        labels[i], fontSize = small,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = cs.onSurfaceVariant
+                    )
+                }
             }
         }
     }

@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -29,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.cangjie.practice.AppViewModel
 import com.cangjie.practice.data.AUX_SHAPES
 import com.cangjie.practice.data.Cangjie
+import com.cangjie.practice.data.SPECIAL_KEY_EXAMPLES
 import com.cangjie.practice.data.SPLIT_RULES
 import com.cangjie.practice.data.SplitRule
 import kotlinx.coroutines.Dispatchers
@@ -57,9 +60,10 @@ fun rememberCodesOf(vm: AppViewModel, chars: List<String>): Map<String, String> 
     return codes
 }
 
-/** 輔助字形嘅字例加埋八條拆碼規則嘅字例 —— 字根表、字根測驗、課程用嘅就係呢批。 */
+/** 字根表、特殊鍵同八條拆碼規則嘅字例。 */
 val TEACHING_EXAMPLES: List<String> by lazy {
-    (AUX_SHAPES.values.flatten().flatMap { it.examples } + SPLIT_RULES.flatMap { it.examples }).distinct()
+    (AUX_SHAPES.values.flatten().flatMap { it.examples } + SPECIAL_KEY_EXAMPLES.values.flatten() +
+        SPLIT_RULES.flatMap { it.examples }).distinct()
 }
 
 /** [TEACHING_EXAMPLES] 嘅碼。 */
@@ -81,8 +85,10 @@ fun ExampleChars(
     fontSize: TextUnit = 24.sp,
     spacing: Dp = 10.dp,
     codeColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    highlightKey: Char? = null,
     onPick: ((String) -> Unit)? = null
 ) {
+    val highlight = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
     FlowRow(
         modifier,
         horizontalArrangement = Arrangement.spacedBy(spacing),
@@ -99,7 +105,13 @@ fun ExampleChars(
                 HanText(ex, fontSize = fontSize)
                 val code = codes[ex].orEmpty()
                 if (code.isNotEmpty()) {
-                    Text(Cangjie.toRadicals(code), style = MaterialTheme.typography.labelSmall, color = codeColor)
+                    val roots = buildAnnotatedString {
+                        append(Cangjie.toRadicals(code))
+                        if (highlightKey != null) code.forEachIndexed { index, ch ->
+                            if (ch.equals(highlightKey, ignoreCase = true)) addStyle(highlight, index, index + 1)
+                        }
+                    }
+                    Text(roots, style = MaterialTheme.typography.labelSmall, color = codeColor)
                 }
             }
         }

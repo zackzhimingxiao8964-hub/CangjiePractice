@@ -15,9 +15,11 @@ import com.cangjie.practice.ui.SearchKeyboardOptions
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
@@ -25,6 +27,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -36,11 +39,14 @@ import com.cangjie.practice.data.CharInfo
 import com.cangjie.practice.data.CharMeaning
 import com.cangjie.practice.data.CharSplit
 import com.cangjie.practice.data.LookupMatch
+import com.cangjie.practice.data.Prefs
+import com.cangjie.practice.data.ReadingDisplay
 import com.cangjie.practice.data.ReadingSource
 import com.cangjie.practice.ui.tr
 import com.cangjie.practice.data.RegionalForms
 import com.cangjie.practice.data.RegionalFrequency
 import com.cangjie.practice.data.Region
+import com.cangjie.practice.data.Sources
 import com.cangjie.practice.data.Word
 import com.cangjie.practice.data.chinesePreview
 import com.cangjie.practice.data.variantOf
@@ -91,7 +97,7 @@ fun LookupScreen(vm: AppViewModel, onOpen: (Int) -> Unit, modifier: Modifier = M
                 outputTransformation = hanInputTransformation(),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(12.dp),
+                    .padding(start = 12.dp, top = 12.dp, end = 12.dp),
                 label = { Text("漢字、倉頡碼、字根或 Unicode") },
                 placeholder = { Text("倉　OIAR　U+5009") },
                 leadingIcon = { Icon(Icons.Default.Search, null) },
@@ -105,13 +111,18 @@ fun LookupScreen(vm: AppViewModel, onOpen: (Int) -> Unit, modifier: Modifier = M
                 // 撳鍵盤個「搜尋」就收起鍵盤，睇晒結果
                 onKeyboardAction = { keyboard?.hide() }
             )
-            Text(
-                tr("* 配任意數量嘅碼，? 配一個碼", "* 比對任意數量的碼，? 比對單一碼"),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
-            Spacer(Modifier.height(6.dp))
+            Row(
+                Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    tr("* 配任意數量嘅碼，? 配一個碼", "* 比對任意數量的碼，? 比對單一碼"),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f)
+                )
+                DictionaryReadingMenu(vm.prefs)
+            }
             if (query.isBlank()) {
                 BrowseList(vm, gen, onOpen)
                 return@Column
@@ -120,7 +131,7 @@ fun LookupScreen(vm: AppViewModel, onOpen: (Int) -> Unit, modifier: Modifier = M
             // 嘅話，軟鍵盤會遮住結果清單下半截，而且碌唔到上嚟
             LazyColumn(Modifier.fillMaxSize().imePadding()) {
                 items(results, key = { it.info.cp }) { (info, code) ->
-                    CharRow(info, gen, vm.prefs.region, code = code) { onOpen(info.cp) }
+                    CharRow(info, gen, vm.prefs.region, vm.prefs.dictionaryReadings, code) { onOpen(info.cp) }
                 }
                 if (results.isEmpty() && query.isNotBlank() && resultsFor == query.trim()) {
                     item {
@@ -137,6 +148,44 @@ fun LookupScreen(vm: AppViewModel, onOpen: (Int) -> Unit, modifier: Modifier = M
         }
     }
 
+}
+
+/** 字典清單同單獨開嘅字卡都可以改。揀完一項保持選單開啟，方便一次改幾項。 */
+@Composable
+private fun DictionaryReadingMenu(prefs: Prefs) {
+    var expanded by remember { mutableStateOf(false) }
+    val shown = prefs.dictionaryReadings
+    Box {
+        TextButton(onClick = { expanded = true }) {
+            Text(if (shown.count == 3) "讀音" else "讀音 ${shown.count}/3")
+            Icon(Icons.Default.ArrowDropDown, null)
+        }
+        DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
+            Text(
+                "字典讀音",
+                Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary
+            )
+            ReadingOption("粵拼", shown.jyutping) { prefs.dictionaryJyutping = it }
+            ReadingOption(tr("普通話拼音", "漢語拼音"), shown.pinyin) { prefs.dictionaryPinyin = it }
+            ReadingOption("注音（ㄅㄆㄇㄈ）", shown.bopomofo) { prefs.dictionaryBopomofo = it }
+        }
+    }
+}
+
+@Composable
+private fun ReadingOption(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(checked, role = Role.Checkbox, onValueChange = onChange)
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Checkbox(checked, onCheckedChange = null)
+        Spacer(Modifier.width(12.dp))
+        Text(label, style = MaterialTheme.typography.bodyLarge)
+    }
 }
 
 /** 瀏覽清單一次攞幾多隻字嘅字料。 */
@@ -167,7 +216,7 @@ private fun BrowseList(vm: AppViewModel, gen: Int, onOpen: (Int) -> Unit) {
     val total = pool?.size
     LazyColumn(Modifier.fillMaxSize().imePadding()) {
         itemsIndexed(rows, key = { _, r -> r.cp }) { i, info ->
-            CharRow(info, gen, vm.prefs.region) { onOpen(info.cp) }
+            CharRow(info, gen, vm.prefs.region, vm.prefs.dictionaryReadings) { onOpen(info.cp) }
             if (i == rows.lastIndex && rows.size < (total ?: 0)) {
                 LaunchedEffect(i) { want = rows.size + BROWSE_PAGE }
             }
@@ -179,6 +228,7 @@ private fun BrowseList(vm: AppViewModel, gen: Int, onOpen: (Int) -> Unit) {
  * 一版字卡。窄機係獨立一頁，闊螢幕就係字典右邊嗰欄。
  * 字料同拆碼一律喺背景查 —— 開一版嘢唔應該喺主執行緒撞資料庫。
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CharDetailScreen(
     vm: AppViewModel,
@@ -217,20 +267,27 @@ fun CharDetailScreen(
             .readablePane()
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            HanText(info.text, fontSize = 56.sp)
-            Spacer(Modifier.width(16.dp))
-            Column {
-                Text(info.unicodeLabel, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    info.blockLabel,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            itemVerticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                HanText(info.text, fontSize = 56.sp)
+                Spacer(Modifier.width(16.dp))
+                Column {
+                    Text(info.unicodeLabel, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        info.blockLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
+            DictionaryReadingMenu(vm.prefs)
         }
         Spacer(Modifier.height(16.dp))
-        CharDetailBody(info, detail, gen, vm.prefs.region, onOpenSources)
+        CharDetailBody(info, detail, gen, vm.prefs.region, vm.prefs.dictionaryReadings, onOpenSources)
     }
 }
 
@@ -257,11 +314,13 @@ fun CharDetailPlaceholder() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CharRow(
+private fun CharRow(
     info: CharInfo,
     gen: Int,
-    region: Region = Region.HK,
+    region: Region,
+    display: ReadingDisplay,
     code: String = info.primary(gen),
     onClick: () -> Unit
 ) {
@@ -274,19 +333,36 @@ fun CharRow(
     ) {
         HanText(info.text, fontSize = 34.sp, modifier = Modifier.widthIn(min = 52.dp))
         Column(Modifier.weight(1f)) {
-            Text(
-                if (code.isEmpty()) tr("呢代冇碼", "此版本無收錄碼") else "${Cangjie.toRadicals(code)}　${code.uppercase()}",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
-            )
+            // 差異標籤跟倉頡碼排；窄畫面換行，唔好壓縮下面三組讀音。
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                itemVerticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    if (code.isEmpty()) tr("呢代冇碼", "此版本無收錄碼") else "${Cangjie.toRadicals(code)}　${code.uppercase()}",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                if (info.gensDiffer) {
+                    MetaPill(
+                        "三、五代碼不同",
+                        MaterialTheme.colorScheme.tertiaryContainer,
+                        MaterialTheme.colorScheme.onTertiaryContainer
+                    )
+                }
+            }
+            val shown = display.forChar(info)
+            val pinyinLabel = tr("普", "拼")
             val meta = buildList {
                 // 推返嚟嘅音（字典冇收）加個「?」，詳情喺字卡度講
-                if (info.jyutping.isNotEmpty())
+                if (shown.jyutping)
                     add("粵 ${info.jyutping}${if (info.jyutpingSource.isInferred) " ?" else ""}")
-                if (info.pinyin.isNotEmpty())
-                    add("普 ${info.pinyin}${if (info.pinyinSource.isInferred) " ?" else ""}")
-                if (info.bopomofo.isNotEmpty())
-                    add(info.bopomofo + if (info.taiwanDiffers) "（台）" else "")
+                if (shown.pinyin)
+                    add("$pinyinLabel ${info.pinyin}${if (info.pinyinSource.isInferred) " ?" else ""}")
+                if (shown.bopomofo)
+                    add("注 ${info.bopomofo}" + (if (info.bopomofoSource.isInferred) " ?" else "") +
+                        if (info.taiwanDiffers) "（台）" else "")
                 if (info.strokes > 0) add("${info.strokes} 畫")
                 add(info.unicodeLabel)
             }.joinToString("　")
@@ -303,13 +379,6 @@ fun CharRow(
                 )
             }
         }
-        if (info.gensDiffer) {
-            MetaPill(
-                "三、五代碼不同",
-                MaterialTheme.colorScheme.tertiaryContainer,
-                MaterialTheme.colorScheme.onTertiaryContainer
-            )
-        }
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
 }
@@ -324,6 +393,7 @@ private fun CharDetailBody(
     detail: Detail,
     gen: Int,
     region: Region,
+    display: ReadingDisplay,
     onOpenSources: () -> Unit
 ) {
     val split3 = detail.split3
@@ -378,34 +448,43 @@ private fun CharDetailBody(
                     )
                 }
                 HorizontalDivider(Modifier.padding(vertical = 10.dp))
-                // 三行讀音可能同一個來源，解釋講一次就夠；注音由拼音轉，跟拼音嗰個來源
-                val jpNote = info.jyutping.isNotEmpty() && info.jyutpingSource.isInferred
-                if (info.jyutping.isNotEmpty())
-                    InfoLine("粵拼", info.jyutping, info.jyutpingSource, jpNote)
-                if (info.pinyin.isNotEmpty())
-                    InfoLine(tr("普通話拼音", "漢語拼音"), info.pinyin, info.pinyinSource,
-                        !jpNote || info.pinyinSource != info.jyutpingSource)
-                if (info.bopomofo.isNotEmpty())
-                    InfoLine(
-                        "注音", info.bopomofo, info.pinyinSource, false,
-                        // 兩地讀音有分歧嗰陣，注音同拼音次序係唔同嘅，講一句免得人以為出錯
-                        if (info.taiwanDiffers)
-                            tr("注音跟台灣讀音，拼音跟內地讀音。", "注音採臺灣讀音，拼音採中國大陸讀音。")
-                        else null
-                    )
+        ReadingLines(info, display.forChar(info))
         if (info.strokes > 0) InfoLine("總筆畫", "${info.strokes}")
         if (info.radical in 1..214) InfoLine("部首", "${com.cangjie.practice.data.KANGXI_RADICALS[info.radical - 1]}（第 ${info.radical} 部）")
         StandardsBlock(info, region)
         if (region == Region.HK) {
-            CantoneseBlock(info)
-            MoeBlock(info)
+            CantoneseBlock(info, display.jyutping)
+            MoeBlock(info, display.bopomofo)
         } else {
-            MoeBlock(info)
-            CantoneseBlock(info)
+            MoeBlock(info, display.bopomofo)
+            CantoneseBlock(info, display.jyutping)
         }
-        EnglishBlock(info)
-        WordsBlock(words)
-        SourceChips(info, words, onOpenSources)
+        EnglishBlock(info, display.pinyin)
+        WordsBlock(words, display)
+        SourceChips(info, words, display, onOpenSources)
+    }
+}
+
+/** 推測來源嘅說明每種只出一次。只顯示注音都要有返推測提示。 */
+@Composable
+private fun ReadingLines(info: CharInfo, shown: ReadingDisplay) {
+    if (shown.jyutping) InfoLine("粵拼", info.jyutping, info.jyutpingSource)
+    if (shown.pinyin) {
+        InfoLine(
+            tr("普通話拼音", "漢語拼音"), info.pinyin, info.pinyinSource,
+            withNote = !shown.jyutping || info.pinyinSource != info.jyutpingSource
+        )
+    }
+    if (shown.bopomofo) {
+        val source = info.bopomofoSource
+        val explained = (shown.jyutping && info.jyutpingSource == source) ||
+            (shown.pinyin && info.pinyinSource == source)
+        val origin = if (info.bopomofoFromPinyin) "由拼音轉寫。"
+            else tr("台灣教育部辭典讀音。", "臺灣教育部辭典讀音。")
+        val note = if (shown.pinyin && info.taiwanDiffers)
+            origin + tr("讀音或次序可能同拼音唔同。", "讀音或順序可能與拼音不同。")
+            else origin
+        InfoLine("注音", info.bopomofo, source, withNote = !explained, extraNote = note)
     }
 }
 
@@ -460,7 +539,7 @@ private fun StandardsBlock(info: CharInfo, region: Region) {
 
 /** 粵典（香港粵語）釋義：每個讀音、詞性一段，逐個義項連英文同例句。 */
 @Composable
-private fun CantoneseBlock(info: CharInfo) {
+private fun CantoneseBlock(info: CharInfo, showJyutping: Boolean) {
     val own = info.cantonese
     val entries = own.ifEmpty { info.cantoneseStd }
     if (entries.isEmpty()) return
@@ -474,9 +553,9 @@ private fun CantoneseBlock(info: CharInfo) {
     entries.forEach { e ->
         Spacer(Modifier.height(6.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(e.jyutping, style = MaterialTheme.typography.labelLarge, color = cs.primary)
+            if (showJyutping) Text(e.jyutping, style = MaterialTheme.typography.labelLarge, color = cs.primary)
             if (e.pos.isNotEmpty()) {
-                Spacer(Modifier.width(8.dp))
+                if (showJyutping) Spacer(Modifier.width(8.dp))
                 MetaPill(e.pos)
             }
         }
@@ -514,12 +593,12 @@ private fun CantoneseBlock(info: CharInfo) {
  * 異體字（「綫」教育部淨係寫「「線」的異體字。」）照出原文，再喺下面出正字「線」嗰份原文。
  */
 @Composable
-private fun MoeBlock(info: CharInfo) {
+private fun MoeBlock(info: CharInfo, showBopomofo: Boolean) {
     val own = info.meanings
     val std = info.standardMeanings
     if (own.isEmpty() && std.isEmpty()) return
     DetailHeader("台灣國語釋義", "教育部《重編國語辭典修訂本》")
-    MeaningEntries(own)
+    MeaningEntries(own, showBopomofo)
     val target = own.variantOf() ?: if (own.isEmpty()) info.otherForm(Region.TW) else null
     if (std.isNotEmpty() && target != null) {
         Spacer(Modifier.height(8.dp))
@@ -528,7 +607,7 @@ private fun MoeBlock(info: CharInfo) {
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary
         )
-        MeaningEntries(std)
+        MeaningEntries(std, showBopomofo)
     }
     Spacer(Modifier.height(6.dp))
     Text(
@@ -539,10 +618,10 @@ private fun MoeBlock(info: CharInfo) {
 }
 
 @Composable
-private fun MeaningEntries(meanings: List<CharMeaning>) {
+private fun MeaningEntries(meanings: List<CharMeaning>, showBopomofo: Boolean) {
     meanings.forEach { m ->
         Spacer(Modifier.height(6.dp))
-        if (m.bopomofo.isNotEmpty()) {
+        if (showBopomofo && m.bopomofo.isNotEmpty()) {
             Text(
                 m.bopomofo,
                 style = MaterialTheme.typography.labelLarge,
@@ -555,30 +634,31 @@ private fun MeaningEntries(meanings: List<CharMeaning>) {
 
 /** 英文：Unihan 嗰句最精簡；CC-CEDICT 按讀音分，常用音行先。 */
 @Composable
-private fun EnglishBlock(info: CharInfo) {
+private fun EnglishBlock(info: CharInfo, showPinyin: Boolean) {
     val senses = info.englishSenses
     if (info.definition.isEmpty() && senses.isEmpty()) return
     DetailHeader("英文", "Unihan・CC-CEDICT")
     if (info.definition.isNotEmpty()) InfoLine("Unihan", info.definition)
-    senses.forEach { InfoLine(it.pinyin, it.defs) }
+    senses.forEach { InfoLine(if (showPinyin) it.pinyin else "CC-CEDICT", it.defs) }
 }
 
 /**
- * 常用詞語：按常用度排（SUBTLEX-CH 同粵典語料兩個詞頻一齊計），每個詞連粵拼、拼音同英文；
+ * 常用詞語：按常用度排（SUBTLEX-CH 同粵典語料兩個詞頻一齊計），每個詞連所選讀音同英文；
  * 粵典有收嘅詞仲有粵語解釋。
  */
 @Composable
-private fun WordsBlock(words: List<Word>) {
+private fun WordsBlock(words: List<Word>, display: ReadingDisplay) {
     if (words.isEmpty()) return
     val cs = MaterialTheme.colorScheme
-    DetailHeader("常用詞語")
+    val derived = display.bopomofo && words.any { it.bopomofo.isNotBlank() && it.bopomofoFromPinyin }
+    DetailHeader("常用詞語", if (derived) "＊注音由拼音轉寫" else "")
     words.forEach { w ->
         Column(Modifier.padding(vertical = 4.dp)) {
-            Row(verticalAlignment = Alignment.Bottom) {
-                HanText(w.text, fontSize = 18.sp)
-                Spacer(Modifier.width(8.dp))
+            HanText(w.text, fontSize = 18.sp)
+            val readings = display.wordText(w)
+            if (readings.isNotEmpty()) {
                 Text(
-                    listOf(w.jyutping, w.pinyin).filter { it.isNotEmpty() }.joinToString("・"),
+                    readings,
                     Modifier.padding(bottom = 2.dp),
                     style = MaterialTheme.typography.labelSmall,
                     color = cs.onSurfaceVariant
@@ -601,10 +681,18 @@ private fun WordsBlock(words: List<Word>) {
 /** 呢張字卡用咗邊啲資料。撳任何一個都開「資料來源與授權」，睇完整書目同授權。 */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SourceChips(info: CharInfo, words: List<Word>, onOpenSources: () -> Unit) {
+private fun SourceChips(info: CharInfo, words: List<Word>, display: ReadingDisplay, onOpenSources: () -> Unit) {
+    val hasMoeReading = display.bopomofo && (
+        (info.bopomofo.isNotBlank() && !info.bopomofoFromPinyin) ||
+            words.any { it.bopomofo.isNotBlank() && !it.bopomofoFromPinyin }
+        )
     val keys = buildList {
         if (info.cantonese.isNotEmpty() || info.cantoneseStd.isNotEmpty() || words.any { it.fromWordsHk }) add("粵典")
-        if (info.meanings.isNotEmpty() || info.standardMeanings.isNotEmpty()) add("教育部")
+        if (info.meanings.isNotEmpty() || info.standardMeanings.isNotEmpty() || hasMoeReading) add(Sources.MOE.key)
+        if (display.bopomofo && (info.bopomofoFromPinyin || words.any { it.bopomofoFromPinyin })) {
+            add(Sources.MOE_PINYIN.key)
+        }
+        if (display.jyutping && words.any { it.jyutping.isNotBlank() && it.fromCedict }) add(Sources.CANTO_READINGS.key)
         if (info.englishSenses.isNotEmpty() || words.any { it.fromCedict }) add("CC-CEDICT")
         add("Unihan")
         if (info.hkForm > 0) add("字形表")
@@ -642,13 +730,13 @@ private fun CodeBlock(label: String, codes: List<String>, split: CharSplit? = nu
             val sp = splitFor(codes.first())
             // 字根一行、字母一行。夾埋一行嘅話，五碼字喺窄機度一定會斷行斷到唔知邊個係邊個
             Text(
-                if (sp == null) AnnotatedString(Cangjie.toRadicals(codes.first()))
+                if (split != null && sp == null) AnnotatedString(Cangjie.toRadicals(codes.first()))
                 else splitCodeText(sp, codes.first(), colors),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                if (sp == null) AnnotatedString(codes.first().uppercase())
+                if (split != null && sp == null) AnnotatedString(codes.first().uppercase())
                 else splitCodeText(sp, codes.first(), colors, radicals = false),
                 style = MaterialTheme.typography.labelMedium,
                 // 有得染色嗰陣，逐段嘅 SpanStyle 會蓋過呢隻色（同下面拆碼嗰段一樣，
@@ -680,6 +768,7 @@ private fun CodeBlock(label: String, codes: List<String>, split: CharSplit? = nu
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun InfoLine(
     label: String,
@@ -693,11 +782,13 @@ private fun InfoLine(
         Text(label, Modifier.width(64.dp), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Column {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                  HanText(value, style = MaterialTheme.typography.bodyMedium)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                itemVerticalAlignment = Alignment.CenterVertically
+            ) {
+                HanText(value, style = MaterialTheme.typography.bodyMedium)
                 // 字典冇收音、要靠異體字或者聲旁推返嚟嗰啲，一定要標返出嚟
                 if (source.isInferred) {
-                    Spacer(Modifier.width(6.dp))
                     Text(
                         source.label,
                         Modifier

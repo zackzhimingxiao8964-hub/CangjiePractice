@@ -179,12 +179,18 @@ fun SettingsScreen(
 
         ThemeSection(prefs)
         SettingsGroup("顯示", Icons.Default.Visibility) {
-            SwitchRow(tr("顯示粵拼同拼音", "顯示粵拼與漢語拼音"), "", prefs.showReadingHint, Icons.Default.Language) {
-                prefs.showReadingHint = it
+            FieldLabel("練習讀音")
+            SwitchRow("顯示粵拼", "", prefs.showJyutpingHint, Icons.Default.Language) {
+                prefs.showJyutpingHint = it
+            }
+            SwitchRow(tr("顯示普通話拼音", "顯示漢語拼音"), "", prefs.showPinyinHint, Icons.Default.Translate) {
+                prefs.showPinyinHint = it
             }
             SwitchRow("顯示注音（ㄅㄆㄇㄈ）", "", prefs.showBopomofoHint, Icons.Default.TextFields) {
                 prefs.showBopomofoHint = it
             }
+            Note(tr("查字時可以喺字典嘅「讀音」另外揀。", "查字時可在字典的「讀音」另行選擇。"))
+            GroupDivider()
             SwitchRow(tr("提示三代同五代嘅取碼差異", "標示三代與五代的取碼差異"), "", prefs.showDiffBadge, Icons.Default.Info) {
                 prefs.showDiffBadge = it
             }
@@ -409,7 +415,8 @@ private fun DataSection(vm: AppViewModel, onOpenSources: () -> Unit) {
                 StatTile(m["cj5_chars"], "倉頡五代")
                 StatTile(m["cj3_chars"], "倉頡三代")
                 StatTile(m["jp_chars"], "粵拼")
-                StatTile(m["py_chars"], "拼音・注音")
+                StatTile(m["py_chars"], tr("普通話拼音", "漢語拼音"))
+                StatTile(m["bpmf_chars"], "注音")
                 m["yue_chars"]?.takeIf { it.toIntOrNull()?.let { count -> count > 0 } == true }?.let {
                     StatTile(it, "粵語釋義")
                 }

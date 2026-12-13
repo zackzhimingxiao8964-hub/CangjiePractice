@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build an auditable release-data variant without words.hk dictionary content.
 
-Python standard library only. The input database and source downloads are never
+Verification and code-only updates of v12 need only the standard library.
+Generating the v12 pronunciation data needs tools/requirements-dictionary.txt.
+The input database and source downloads are never
 changed; --apply first preserves the original bundle in .tools/original-data/.
 This removes a known non-commercial dependency, not a declaration that all
 other licenses or the application as a whole have been legally cleared.
@@ -23,12 +25,14 @@ import build_split
 import cangjie_aliases
 import code_tables
 import lexicon
+import meanings
+import taiwan_readings
 
 ROOT = Path(__file__).resolve().parent.parent
 BUNDLE = ROOT / "app/src/main/assets/cangjie.dbz"
 MAX_DATABASE_BYTES = 256 * 1024 * 1024
 PROFILE = "without-wordshk-dictionary-v1"
-DB_VERSION = "11"
+DB_VERSION = "12"
 
 
 def sha256(path: Path) -> str:
@@ -115,7 +119,7 @@ def regenerate(db: sqlite3.Connection) -> dict:
         count = lambda sql: str(db.execute(sql).fetchone()[0])
         aliases_added = cangjie_aliases.apply(db)
         metadata = {
-            "version": "10",  # synchronize() promotes the staging database to v11.
+            "version": "10",  # synchronize() promotes the staging database.
             "data_profile": PROFILE,
             "yue_chars": "0",
             "wordshk_words": "0",
@@ -141,8 +145,8 @@ def upgrade_codes(db: sqlite3.Connection) -> dict:
     """Apply the code-table update to an already sanitized release database."""
     before = inspect(db)
     metadata = dict(db.execute("SELECT k,v FROM meta"))
-    if metadata.get("data_profile") != PROFILE or metadata.get("version") not in ("9", "10", DB_VERSION):
-        raise ValueError("Code update requires a sanitized version 9, 10 or 11 database")
+    if metadata.get("data_profile") != PROFILE or metadata.get("version") not in ("9", "10", "11", DB_VERSION):
+        raise ValueError("Code update requires a sanitized version 9 through 12 database")
     check_release_data(db, before)
     with db:
         changes = code_tables.synchronize(db)
@@ -219,6 +223,12 @@ def build(source: Path, output: Path, report_path: Path, apply: bool = False, co
             results = upgrade_codes(db)
             results["split_changes"] = refresh_splits(
                 db, force=any(c["changed_characters"] for c in results["code_changes"].values()))
+            if not codes_only or dict(db.execute("SELECT k,v FROM meta")).get("bpmf_profile") != taiwan_readings.PROFILE:
+                for path in (Path(meanings._xlsx_path()), ROOT / "tools/data" / lexicon.CEDICT_FILE):
+                    hashes[path.name] = sha256(path)
+                results["taiwan_readings"] = taiwan_readings.install(db)
+            else:
+                results["taiwan_readings"] = taiwan_readings.verify(db)
             results["after"] = inspect(db)
             if words:
                 results["before"] = words["before"]
@@ -251,7 +261,7 @@ def build(source: Path, output: Path, report_path: Path, apply: bool = False, co
         "retained_license_review": [
             "CHISE/CJKVI IDS: GPLv2 / CHISE terms, corresponding source data and conversion scripts must accompany distribution; application combination review outstanding",
             "CC-CEDICT: adapted dictionary data CC BY-SA 4.0; CC-Canto readings CC BY-SA 3.0",
-            "MOE definitions: original text retained under CC BY-ND 3.0 TW",
+            "MOE definitions and readings: original text retained under CC BY-ND 3.0 TW",
         ],
     }
     if apply:
@@ -285,6 +295,7 @@ def verify(source: Path) -> dict:
                 raise ValueError("Database does not have the expected sanitized release profile")
             check_release_data(db, result)
             cangjie_aliases.verify(db)
+            result["taiwan_readings"] = taiwan_readings.verify(db)
     return {"profile": PROFILE, "sha256": sha256(source), "bytes": source.stat().st_size, **result}
 
 
@@ -295,7 +306,7 @@ def main() -> None:
     parser.add_argument("--report", type=Path, default=ROOT / ".tools/commercial-data/audit.json")
     parser.add_argument("--apply", action="store_true", help="Back up and atomically replace the bundled database")
     parser.add_argument("--check", action="store_true", help="Verify the input bundle only; no source downloads or writes")
-    parser.add_argument("--codes-only", action="store_true", help="Update codes and teaching splits without rebuilding words")
+    parser.add_argument("--codes-only", action="store_true", help="Keep existing word list. Older versions also need MOE and CC-CEDICT inputs for v12 readings.")
     args = parser.parse_args()
     if args.check:
         if args.apply or args.codes_only:

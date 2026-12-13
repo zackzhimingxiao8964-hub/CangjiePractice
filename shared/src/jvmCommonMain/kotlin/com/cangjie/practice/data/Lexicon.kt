@@ -76,7 +76,10 @@ data class Word(
     val english: String,
     val yue: String,
     val yueEnglish: String,
-    private val src: Int
+    private val src: Int,
+    /** 教育部原詞注音，或按 CC-CEDICT 原資料嘅音節邊界轉寫。 */
+    val bopomofo: String = "",
+    val bopomofoFromPinyin: Boolean = false
 ) {
     val fromWordsHk: Boolean get() = src and 1 != 0
     val fromCedict: Boolean get() = src and 2 != 0

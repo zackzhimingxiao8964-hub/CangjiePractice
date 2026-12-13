@@ -28,7 +28,8 @@ Community maintained, published by MDBG; includes CEDICT, Copyright (C) 1997,
 1998 Paul Andrew Denisowski. Input download header identifies CC BY-SA 4.0.
 The selected/reformatted CC-CEDICT dictionary data are available under
 CC BY-SA 4.0: CC-BY-SA-4.0.txt. Changes include traditional-character cross
-references, Pinyin tone marks, selection and compact field serialization.
+references, Pinyin tone marks, selected Pinyin-to-Zhuyin transcriptions,
+selection and compact field serialization.
 
 CC-CEDICT Cantonese Readings
 Source: https://cantonese.org/download.html
@@ -37,12 +38,15 @@ CC BY-SA 3.0: CC-BY-SA-3.0.txt. The release lexicon uses these readings,
 rather than words.hk dictionary readings. Fields are selected and reformatted.
 
 Ministry of Education, Taiwan — 重編國語辭典修訂本
+中華民國教育部（Ministry of Education, R.O.C.）。《重編國語辭典修訂本》（版本編號：2015_20260929）網址：http://dict.revised.moe.edu.tw/
 Source: https://dict.revised.moe.edu.tw/
 Download: https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_reviseddict_download.html
 Input version: dict_revised_2015_20260929.
 CC BY-ND 3.0 Taiwan: CC-BY-ND-3.0-TW.html.
-Original definition text is retained; only storage delimiters and displayed
-layout are adapted. No application-wide relicensing of this material is made.
+Full public usage notice: MOE-reviseddict_10312.pdf.
+Original definition text and individual character and word readings are
+retained. Display order, separators and storage format are application choices.
+CC-CEDICT transcriptions are identified separately.
 
 OpenCC
 Source: https://github.com/BYVoid/OpenCC

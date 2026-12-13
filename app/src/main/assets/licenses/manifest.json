@@ -54,6 +54,13 @@
     "reviewed": "2026-11-03"
   },
   {
+    "file": "MOE-reviseddict_10312.pdf",
+    "source": "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/reviseddict_10312.pdf",
+    "mirror": "https://kemdict.com/l/reviseddict_10312.pdf",
+    "sha256": "0854656a196d3f2583f1e931c3cb4f2d0d7821dacb2d6b80ee5fc9d0563b86b9",
+    "reviewed": "2026-12-13"
+  },
+  {
     "file": "CJKVI-IDS-README.txt",
     "source": "https://raw.githubusercontent.com/cjkvi/cjkvi-ids/master/README.md",
     "sha256": "810382e8b554a6adca612e915191cd031b9bb02121c12aa3387131af57ea46de",

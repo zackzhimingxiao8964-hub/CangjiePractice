@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -47,16 +46,10 @@ import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -69,7 +62,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
 import com.cangjie.practice.data.Cangjie
 import com.cangjie.practice.data.CharInfo
@@ -80,16 +72,6 @@ import com.cangjie.practice.ui.theme.LocalPartColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-/**
- * 拆解圖：喺字框入面畫返每個部件擺喺邊、標明佢出邊幾個碼，
- * 再由「成個字」拆做「部件＋碼」嘅動畫。
- *
- * 部件位置由 IDS 嘅結構運算子（⿰⿱⿴…）推返出嚟，用向量畫，唔靠字型
- * ——好多系統字型根本冇 ⿰ 呢啲描述符，直接寫出嚟會變豆腐格。
- * 拆解資料有時比運算子拆得深（例如標住 ⿰ 但拆到三件），咁就順住讀序排落去，
- * 位置只求睇得出結構，唔係要同真字形一模一樣。
- */
 
 // ---------------------------------------------------------------- 配色
 
@@ -131,37 +113,8 @@ fun splitCodeText(
     }
 }
 
-// ---------------------------------------------------------------- 結構位置
-
-/** 部件喺字框入面嘅位置，數值係字框嘅比例。 */
-private data class FRect(val x: Float, val y: Float, val w: Float, val h: Float)
-
-private val FULL = FRect(0f, 0f, 1f, 1f)
-
-private fun rowOf(n: Int, r: FRect) = List(n) { FRect(r.x + r.w * it / n, r.y, r.w / n, r.h) }
-
-private fun colOf(n: Int, r: FRect) = List(n) { FRect(r.x, r.y + r.h * it / n, r.w, r.h / n) }
-
-/** 包圍結構：第一件係外框（佔成個字框），其餘擺入面。 */
-private fun wrapOf(inner: FRect, n: Int, stack: Boolean) =
-    listOf(FULL) + if (stack) colOf(n - 1, inner) else rowOf(n - 1, inner)
-
-private fun structureBoxes(op: Char, n: Int): List<FRect> = when {
-    n <= 1 -> listOf(FULL)
-    op == '⿱' || op == '⿳' -> colOf(n, FULL)
-    op == '⿴' -> wrapOf(FRect(0.26f, 0.26f, 0.48f, 0.48f), n, false)
-    op == '⿵' -> wrapOf(FRect(0.20f, 0.32f, 0.60f, 0.62f), n, true)
-    op == '⿶' -> wrapOf(FRect(0.20f, 0.06f, 0.60f, 0.62f), n, true)
-    op == '⿷' -> wrapOf(FRect(0.30f, 0.14f, 0.66f, 0.72f), n, false)
-    op == '⿸' -> wrapOf(FRect(0.30f, 0.30f, 0.68f, 0.68f), n, false)
-    op == '⿹' -> wrapOf(FRect(0.04f, 0.32f, 0.66f, 0.66f), n, false)
-    op == '⿺' -> wrapOf(FRect(0.32f, 0.04f, 0.66f, 0.66f), n, false)
-    op == '⿻' -> List(n) { FRect(0.05f * it, 0.05f * it, 0.9f, 0.9f) }   // 疊合，畫成疊住
-    else -> rowOf(n, FULL)                                               // ⿰ ⿲ 同認唔到嘅運算子
-}
-
 /**
- * 拆解圖入面一件嘢：部件（或者字根）、佢喺呢個字度出嘅碼、點取、喺字框邊個位。
+ * 拆解圖入面一件嘢：部件（或者字根）、佢喺呢個字度出嘅碼、點取。
  *
  * [own] 係呢個部件**自己**嘅倉頡碼，[taken] 就係 [own] 入面邊幾個位被取用。
  * 兩樣齊備先演到「言本身係卜一一口，喺呢度只取頭尾兩個」——倉頡最核心嗰步。
@@ -172,7 +125,6 @@ private class Piece(
     val code: String,
     /** 格底細字：取碼方式（首尾、首次尾…）或者連體字嘅位置（首、次、三、尾）。 */
     val label: String,
-    val start: FRect,
     val own: String = "",
     val taken: List<Int>? = null,
     /** 字首／字身；連體字冇。 */
@@ -182,34 +134,20 @@ private class Piece(
 )
 
 private fun piecesOf(split: CharSplit, ownCodes: List<String>): List<Piece> {
-    val boxes = structureBoxes(split.op, split.parts.size)
     return split.parts.mapIndexed { i, p ->
-        val own = ownCodes.getOrElse(i) { "" }
+        val own = if (p.isAuxiliary) "" else ownCodes.getOrElse(i) { "" }
         Piece(
-            p.comp, p.code, p.takeShort, boxes.getOrElse(i) { FULL },
+            p.comp, p.code, p.takeShort,
             own, takenOf(own, p.code, p.take), split.roleOf(i), p.takeLabel
         )
     }
 }
 
-/**
- * 連體字冇部件可言：每個字根由字入面**順住書寫次序**嘅位置浮出嚟 ——
- * 首喺左上、尾喺右下，中間順住斜線排。位置唔係真筆畫（冇筆順資料），
- * 但係一眼睇得出「由頭到尾、一個跟一個」，唔會好似以前咁全部由正中間彈出嚟。
- */
+/** 部件資料不足時只按實際倉頡碼示範次序。 */
 private fun solidPieces(code: String): List<Piece> {
     val labels = positionLabels(code.length)
-    val m = code.length
     return code.mapIndexed { i, c ->
-        val f = if (m <= 1) 0.5f else i.toFloat() / (m - 1)
-        val cx = 0.30f + 0.40f * f
-        val cy = 0.24f + 0.52f * f
-        Piece(
-            Cangjie.radicalOf[c.lowercaseChar()]?.toString() ?: c.uppercase(),
-            c.toString(),
-            labels.getOrElse(i) { "" },
-            FRect(cx - 0.17f, cy - 0.17f, 0.34f, 0.34f)
-        )
+        Piece(Cangjie.toRadicals(c.toString()), c.toString(), labels[i])
     }
 }
 
@@ -236,13 +174,8 @@ internal fun settle(x: Float): Float {
  *
  * 一段一段咁行，每段有一句字幕，「上一步／下一步」就係喺段與段之間跳：
  *
- *  - 分體字：成個字 → 標出部件位置 → 逐件部件飛落去 → （有得演嘅話）本身成串碼浮出、
- *    唔要嗰啲劃走、剩返嘅定案 → 砌返埋。
- *  - 連體字：成個字 → 一條光帶順住書寫次序掃落去，掃到邊個字根就由嗰度浮出、
- *    彈落佢嘅格 → 砌返埋。
- *
- * 原字由頭到尾都留喺上面個框度（淡咗做參照）—— 以前會淡走曬，中間有一大段
- * 淨係見到幾嚿字飛嚟飛去，唔知佢哋由邊度嚟。
+ *  - 分體字先標部件，再分別示範選取邊幾個碼。
+ *  - 有連體字定位資料就逐個字根上色，否則只演示碼序。
  *
  * @param takes 每件部件有冇「本身成串碼 → 淘汰」嗰段好演。
  */
@@ -252,7 +185,7 @@ internal class SplitTimeline(val n: Int, val solid: Boolean, takes: List<Boolean
     val intro = 700f
 
     /** 部件框喺字入面標好嗰刻（連體字冇呢段）。 */
-    val boxesEnd = if (solid) intro else intro + 380f
+    val boxesEnd = if (solid) intro else intro + 560f
 
     private val durations: List<Float> = List(n) { i ->
         when {
@@ -276,10 +209,9 @@ internal class SplitTimeline(val n: Int, val solid: Boolean, takes: List<Boolean
      * 一定係遞增嘅（測試守住），唔係「上一步」會原地踏步。
      */
     val stops: List<Float> = buildList {
-        add(intro)
-        if (!solid) add(boxesEnd)
-        for (i in 1 until n) add(starts[i])
-        add(assembleStart)
+        // 停喺本段完成、下一段未開始嘅位置，字幕同畫面先會屬於同一件。
+        if (!solid) add(boxesEnd - 1f)
+        for (i in 0 until n) add(starts[i] + durations[i] - 1f)
         add(total)
     }
 
@@ -305,19 +237,11 @@ internal class SplitTimeline(val n: Int, val solid: Boolean, takes: List<Boolean
     fun box(t: Float, i: Int): Float =
         if (solid) 0f else fade(t, intro + 70f * i, intro + 70f * i + 260f)
 
-    /** 連體字嗰條光帶去到邊（0 = 字頂、1 = 字底）；冇掃緊就 null。 */
-    fun sweep(t: Float): Float? {
-        if (!solid || n == 0) return null
-        val from = intro - 120f
-        val to = starts.last() + 360f
-        if (t < from || t > to + 200f) return null
-        return -0.15f + 1.3f * fade(t, from, to)
-    }
-
-    fun sweepAlpha(t: Float): Float {
-        if (!solid || n == 0) return 0f
-        val to = starts.last() + 360f
-        return fade(t, intro - 120f, intro + 80f) * (1f - fade(t, to, to + 200f))
+    /** 字形上嘅顏色會留低。輪到下一個部件時稍為調低之前嗰個嘅亮度。 */
+    fun ink(t: Float, i: Int): Float {
+        val a = fade(t, starts[i], starts[i] + 220f)
+        val focus = (1f - fade(t, starts[i] + durations[i] - 140f, starts[i] + durations[i]))
+        return a * (.64f + .36f * maxOf(focus, assemble(t, i)))
     }
 
     private fun local(t: Float, i: Int) = t - starts[i]
@@ -339,7 +263,7 @@ internal class SplitTimeline(val n: Int, val solid: Boolean, takes: List<Boolean
     fun cull(t: Float, i: Int): Float = fade(local(t, i), 700f, 1000f)
 
     fun code(t: Float, i: Int, take: Boolean): Float = local(t, i).let {
-        if (take) fade(it, 1160f, 1320f) else fade(it, FLIGHT - 140f, FLIGHT + 60f)
+        if (take) fade(it, 1200f, 1340f) else fade(it, FLIGHT - 140f, FLIGHT + 60f)
     }
 
     fun assemble(t: Float, i: Int): Float =
@@ -350,131 +274,30 @@ internal class SplitTimeline(val n: Int, val solid: Boolean, takes: List<Boolean
         const val FLIGHT = 560f
         private const val PART_TAKE = 1400f
         private const val PART_PLAIN = 760f
-        private const val SOLID_STEP = 640f
+        private const val SOLID_STEP = 900f
     }
 }
 
-// ---------------------------------------------------------------- 縮圖
-
-private const val THUMB_INSET = 1.5f
-
-/**
- * 細細個嘅結構縮圖：淨係畫部件擺喺字框邊個位、用返部件色，撳落去先睇動畫。
- * [split] 係 null（連體字）就成個字框當一嚿。
- */
+/** 縮圖畫真字。包圍、疊合同多層 IDS 都唔會有幾隻獨立字蓋住對方。 */
 @Composable
-fun StructureThumb(
-    split: CharSplit?,
-    text: String,
-    modifier: Modifier = Modifier,
-    size: Dp = 44.dp
-) {
+internal fun StructureThumb(text: String, n: Int, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     val colors = partColors()
-    val outline = MaterialTheme.colorScheme.outlineVariant
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val pieces = remember(split, text) {
-        if (split != null) piecesOf(split, emptyList()) else listOf(Piece(text, "", "", FULL))
-    }
-    val glyphSp = with(LocalDensity.current) { (size * 0.60f).toSp() }
-    val sidePx = with(LocalDensity.current) { size.toPx() }
-
-    Box(modifier.size(size)) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawRoundRect(
-                color = outline.copy(alpha = 0.7f),
-                cornerRadius = CornerRadius(3.dp.toPx()),
-                style = Stroke(1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 5f)))
-            )
-            pieces.forEachIndexed { i, p ->
-                drawPieceBox(p.start.toPx(this.size), colors.part(i), 1f, THUMB_INSET, 3.dp.toPx())
-            }
-        }
-        pieces.forEach { p ->
-            Box(
-                Modifier
-                    .size(size)
-                    .graphicsLayer {
-                        val f = p.start
-                        scaleX = minOf(f.w, f.h) * 1.2f
-                        scaleY = scaleX
-                        translationX = sidePx * (f.x + f.w / 2 - 0.5f)
-                        translationY = sidePx * (f.y + f.h / 2 - 0.5f)
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                HanText(p.glyph, fontSize = glyphSp, color = onSurface, maxLines = 1)
+    val cs = MaterialTheme.colorScheme
+    val sp = with(LocalDensity.current) { (size * .60f).toSp() }
+    Box(
+        modifier.size(size).clip(RoundedCornerShape(8.dp)).background(cs.surfaceContainerHighest),
+        contentAlignment = Alignment.Center
+    ) {
+        HanText(text, fontSize = sp, lineHeight = sp, maxLines = 1)
+        Canvas(Modifier.align(Alignment.BottomCenter).fillMaxWidth(.75f).height(4.dp)) {
+            val step = this.size.width / n
+            for (i in 0 until n) {
+                drawLine(colors.part(i), Offset(step * i + 1.dp.toPx(), 0f),
+                    Offset(step * (i + 1) - 1.dp.toPx(), 0f), 2.dp.toPx())
             }
         }
     }
 }
-
-/** 比例位置換做像素（Canvas 入面用）。 */
-private fun FRect.toPx(s: Size) = Rect(
-    s.width * x, s.height * y, s.width * (x + w), s.height * (y + h)
-)
-
-private fun DrawScope.drawPieceBox(
-    r: Rect,
-    color: Color,
-    alpha: Float,
-    inset: Float,
-    corner: Float
-) {
-    val topLeft = Offset(r.left + inset, r.top + inset)
-    val size = Size((r.width - inset * 2).coerceAtLeast(0f), (r.height - inset * 2).coerceAtLeast(0f))
-    drawRoundRect(color.copy(alpha = 0.10f * alpha), topLeft, size, CornerRadius(corner))
-    drawRoundRect(
-        color.copy(alpha = 0.85f * alpha), topLeft, size, CornerRadius(corner),
-        style = Stroke(1.5.dp.toPx())
-    )
-}
-
-// ---------------------------------------------------------------- 幾何
-
-private data class DRect(val x: Dp, val y: Dp, val w: Dp, val h: Dp) {
-    val cx: Dp get() = x + w / 2
-    val cy: Dp get() = y + h / 2
-    val short: Dp get() = if (w < h) w else h
-}
-
-/** [p] 可以大過 1（落地衝過頭），照樣外插，唔好夾住。 */
-private fun lerpRect(a: DRect, b: DRect, p: Float) = DRect(
-    lerp(a.x, b.x, p), lerp(a.y, b.y, p), lerp(a.w, b.w, p), lerp(a.h, b.h, p)
-)
-
-/**
- * 版面：原字個框喺上面正中，拆出嚟嗰行格喺下面。以前兩樣疊喺同一個位，
- * 所以原字一定要淡走曬先騰到位俾部件 —— 而家分開上下，原字可以由頭留到尾做參照。
- */
-private class Board(
-    val pieces: List<Piece>,
-    val square: Dp,
-    val squareX: Dp,
-    val cell: Dp,
-    val rowX: Dp,
-    val rowY: Dp
-) {
-    private val starts = pieces.map { piece ->
-        val f = piece.start
-        DRect(squareX + square * f.x, square * f.y, square * f.w, square * f.h)
-    }
-
-    private val ends = List(pieces.size) { i -> DRect(rowX + cell * i, rowY, cell, cell) }
-
-    fun startRect(i: Int): DRect = starts[i]
-    fun endRect(i: Int): DRect = ends[i]
-
-    fun rect(i: Int, p: Float): DRect =
-        if (p <= 0f) startRect(i) else if (p == 1f) endRect(i) else lerpRect(startRect(i), endRect(i), p)
-}
-
-// ---------------------------------------------------------------- 動畫
-
-private val SQUARE = 100.dp      // 原字個框
-private val ROW_GAP = 16.dp      // 框同下面嗰行格之間
-private val CELL = 74.dp         // 拆出嚟之後每格
-private val GLYPH_BOX = 56.dp    // 部件字固定畫喺呢個大細嘅格入面，再用 scale 移位，唔使逐格重新排版
-private val LABEL_H = 72.dp      // 格底：碼／字母／取碼方式三行，再留少少位唔好黐住字幕
 
 /**
  * 拆字動畫係教材，唔係裝飾。
@@ -557,167 +380,55 @@ fun SplitAnimation(
     }
 
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val density = LocalDensity.current
-        val square = SQUARE.coerceAtMost((maxWidth * 0.42f).coerceAtLeast(64.dp))
-        val cell = CELL.coerceAtMost(((maxWidth - 8.dp) / n).coerceAtLeast(34.dp))
-        val rowY = square + ROW_GAP
-        val board = remember(pieces, square, cell, maxWidth) {
-            Board(pieces, square, (maxWidth - square) / 2, cell, (maxWidth - cell * n) / 2, rowY)
-        }
-        val boardH = rowY + cell + LABEL_H
-        val charSp = with(density) { (square * 0.72f).toSp() }
-        val glyphSp = with(density) { (GLYPH_BOX * 0.74f).toSp() }
-        val primary = cs.primary
-        val outline = remember(density) {
-            with(density) {
-                val dash = 5.dp.toPx()
-                Stroke(1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash)))
-            }
-        }
-        val sweep = remember(primary, square, density) {
-            Brush.verticalGradient(
-                listOf(primary.copy(alpha = 0f), primary.copy(alpha = 0.22f), primary.copy(alpha = 0f)),
-                startY = 0f, endY = with(density) { square.toPx() * 0.30f }
-            )
-        }
-        val starts = remember(board, density) {
-            with(density) {
-                List(n) { i ->
-                    val r = board.startRect(i)
-                    Rect(r.x.toPx(), r.y.toPx(), (r.x + r.w).toPx(), (r.y + r.h).toPx())
-                }
-            }
-        }
-
-        Column(Modifier.fillMaxWidth()) {
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(boardH)
-                    .noFocus()
-                    .clickable { togglePlay() }
+        val square = minOf(116.dp, maxWidth)
+        val cell = minOf(96.dp, maxWidth / n)
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                Modifier.fillMaxWidth().noFocus().clickable { togglePlay() },
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Canvas(Modifier.fillMaxSize()) {
-                    val now = t.value
-                    val sq = square.toPx()
-                    val sx = board.squareX.toPx()
-                    val fa = tl.frame(now)
-                    if (fa > 0.01f) {
-                        drawRoundRect(
-                            color = cs.outlineVariant.copy(alpha = fa * 0.8f),
-                            topLeft = Offset(sx, 0f),
-                            size = Size(sq, sq),
-                            cornerRadius = CornerRadius(6.dp.toPx()),
-                            style = outline
-                        )
-                    }
-                    // 連體字：一條光帶順住書寫次序由上掃落嚟
-                    val sw = tl.sweep(now)
-                    val swa = tl.sweepAlpha(now)
-                    if (sw != null && swa > 0.01f) {
-                        clipRect(sx, 0f, sx + sq, sq) {
-                            val cy = sq * sw
-                            val h = sq * 0.30f
-                            translate(sx, cy - h / 2) {
-                                drawRect(sweep, size = Size(sq, h), alpha = swa)
-                            }
-                        }
-                    }
-                    pieces.indices.forEach { i ->
-                        // 分體字：部件喺原字入面嘅位置，標住就唔郁，做張「地圖」
-                        val a = tl.box(now, i)
-                        if (a > 0.01f) {
-                            drawPieceBox(
-                                starts[i],
-                                colors.part(i), a, 2.dp.toPx(), 6.dp.toPx()
-                            )
-                        }
-                        // 飛到之後，下面嗰格
-                        val c = tl.cell(now, i)
-                        if (c > 0.01f) {
-                            val r = board.endRect(i)
-                            drawPieceBox(
-                                Rect(r.x.toPx(), r.y.toPx(), (r.x + r.w).toPx(), (r.y + r.h).toPx()),
-                                colors.part(i), c, 3.dp.toPx(), 10.dp.toPx()
-                            )
-                        }
-                    }
-                }
-
-                // 原字：由頭留到尾，拆緊嗰陣淡做參照
                 Box(
-                    Modifier
-                        .size(square)
-                        .graphicsLayer {
-                            alpha = tl.charAlpha(t.value)
-                            translationX = board.squareX.toPx()
-                        },
+                    Modifier.size(square).clip(RoundedCornerShape(16.dp))
+                        .background(cs.surfaceContainerHigh),
                     contentAlignment = Alignment.Center
                 ) {
-                    HanText(info.text, fontSize = charSp, color = cs.onSurface, maxLines = 1)
+                    SplitInk(info.text, code, split, colors, cs.onSurface,
+                        Modifier.size(square * .86f), { tl.charAlpha(t.value) }, { tl.ink(t.value, it) })
                 }
-
-                pieces.forEachIndexed { i, p ->
-                    Box(
-                        Modifier
-                            .size(GLYPH_BOX)
-                            .graphicsLayer {
-                                val now = t.value
-                                val r = board.rect(i, tl.flight(now, i))
-                                val k = (r.short - 6.dp).coerceAtLeast(8.dp) / GLYPH_BOX
-                                scaleX = k
-                                scaleY = k
-                                translationX = (r.cx - GLYPH_BOX / 2).toPx()
-                                translationY = (r.cy - GLYPH_BOX / 2).toPx()
-                                alpha = tl.piece(now, i)
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        HanText(p.glyph, fontSize = glyphSp, color = colors.part(i), maxLines = 1)
-                    }
-
-                    // 格底兩層標籤疊喺同一個位：先演「本身成串碼點樣淘汰」，淘汰完交叉淡走，
-                    // 換上定案嗰幾個碼。位置釘死喺格底（唔跟住飛），讀起上嚟唔會周圍走
-                    val labelW = cell + 14.dp
-                    val end = board.endRect(i)
-                    fun Modifier.underCell() = this
-                        .width(labelW)
-                        .graphicsLayer {
-                            translationX = (end.cx - labelW / 2).toPx()
-                            translationY = (end.y + end.h + 2.dp).toPx()
+                // Animated connectors stay in the gap. No glyph has to cross another one.
+                Canvas(Modifier.width(cell * n).height(26.dp)) {
+                    val now = t.value
+                    for (i in pieces.indices) {
+                        val fraction = tl.flight(now, i).coerceIn(0f, 1f)
+                        val a = if (solid) tl.piece(now, i) else tl.box(now, i)
+                        if (a <= 0f) continue
+                        val x = size.width * (i + .5f) / n
+                        val start = center.x + (x - center.x) * .18f
+                        val path = Path().apply {
+                            moveTo(start, 0f)
+                            cubicTo(start, center.y, x, center.y, x, size.height)
                         }
-
-                    if (p.taken != null) {
-                        OwnCode(
-                            p, colors.part(i), cell,
-                            { tl.own(t.value, i) }, { tl.cull(t.value, i) },
-                            cs.onSurfaceVariant, Modifier.underCell()
-                        )
-                    }
-                    Column(
-                        Modifier
-                            .underCell()
-                            .graphicsLayer { alpha = tl.code(t.value, i, p.taken != null) },
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        HanText(
-                            Cangjie.toRadicals(p.code),
-                            fontSize = 15.sp,
-                            color = colors.part(i),
-                            maxLines = 1,
-                            style = LocalTextStyle.current.copy(fontWeight = FontWeight.SemiBold)
-                        )
-                        Text(p.code.uppercase(), fontSize = 10.sp, color = cs.onSurfaceVariant, maxLines = 1)
-                        if (p.label.isNotEmpty()) {
-                            Text(p.label, fontSize = 10.sp, color = cs.onSurfaceVariant, maxLines = 1)
+                        drawPath(path, colors.part(i), .34f * a, style = Stroke(1.6.dp.toPx()))
+                        if (fraction > 0f && fraction < 1f) {
+                            val f = fraction * fraction * (3 - 2 * fraction)
+                            val u = 1f - fraction
+                            val y = size.height * (fraction * fraction * fraction + 1.5f * u * fraction)
+                            drawCircle(colors.part(i), 2.6.dp.toPx(), Offset(start + (x - start) * f, y))
                         }
+                    }
+                }
+                Row(Modifier.width(cell * n)) {
+                    pieces.forEachIndexed { i, p ->
+                        PieceCell(p, i, cell, solid, colors.part(i), tl, { t.value }, Modifier.weight(1f))
                     }
                 }
             }
 
-            Caption(segment, info.text, pieces, solid, split, code, colors)
-            Spacer(Modifier.height(4.dp))
-            AssembledCode(info.text, pieces, colors, tl, { t.value }, cs.onSurfaceVariant)
+            // The final equation replaces the narration in the same slot.
+            Box(Modifier.fillMaxWidth().padding(top = 6.dp), contentAlignment = Alignment.Center) {
+                if (segment < n) Caption(segment, info.text, pieces, solid, split, code, colors)
+                AssembledCode(info.text, pieces, colors, tl, { t.value }, cs.onSurfaceVariant, this@BoxWithConstraints.maxWidth)
+            }
             Spacer(Modifier.height(6.dp))
             Controls(
                 playing = playing,
@@ -733,6 +444,64 @@ fun SplitAnimation(
                 },
                 onSlow = { slow = !slow }
             )
+        }
+    }
+}
+
+/**
+ * Each column measures its own text. In particular, a 5-code entry can have
+ * five small cells or two wide cells. No translated labels or fixed height footer.
+ */
+@Composable
+private fun PieceCell(
+    p: Piece, i: Int, cell: Dp, solid: Boolean, color: Color, tl: SplitTimeline,
+    time: () -> Float, modifier: Modifier
+) {
+    val cs = MaterialTheme.colorScheme
+    val side = minOf(68.dp, cell * .84f)
+    val density = LocalDensity.current
+    val glyph = with(density) { (side * .68f).toSp() }
+    val label = if (solid) p.label else p.role
+    val labelSize = with(density) { minOf(12.sp.toDp(), cell * .27f).toSp() }
+    val rootSize = with(density) { minOf(17.sp.toDp(), cell * .90f / p.code.length).toSp() }
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(side), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.size(side)) {
+                val a = maxOf(.16f * tl.frame(time()), tl.cell(time(), i))
+                val corners = CornerRadius(10.dp.toPx())
+                drawRoundRect(color, alpha = .11f * a, cornerRadius = corners)
+                drawRoundRect(color, alpha = .68f * a, cornerRadius = corners, style = Stroke(1.2.dp.toPx()))
+            }
+            HanText(p.glyph, fontSize = glyph, lineHeight = glyph, color = color, maxLines = 1,
+                modifier = Modifier.graphicsLayer {
+                    val f = tl.flight(time(), i)
+                    alpha = tl.piece(time(), i)
+                    scaleX = .60f + .40f * f
+                    scaleY = scaleX
+                    translationY = (f - 1f) * side.toPx() * .18f
+                })
+        }
+        Text(label, Modifier.padding(top = 3.dp).graphicsLayer {
+            alpha = if (solid) tl.piece(time(), i) else tl.box(time(), i)
+        }, fontSize = labelSize, lineHeight = labelSize * 1.35f, color = cs.onSurfaceVariant)
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            if (p.taken != null) {
+                OwnCode(p, color, cell, { tl.own(time(), i) }, { tl.cull(time(), i) }, cs.onSurfaceVariant)
+            }
+            Column(
+                Modifier.graphicsLayer { alpha = tl.code(time(), i, p.taken != null) },
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                if (!solid) HanText(
+                    Cangjie.toRadicals(p.code), fontSize = rootSize, lineHeight = rootSize * 1.35f,
+                    color = color, maxLines = 1,
+                    style = LocalTextStyle.current.copy(fontWeight = FontWeight.SemiBold)
+                )
+                Text(p.code.uppercase(), fontSize = labelSize, lineHeight = labelSize * 1.3f,
+                    color = cs.onSurface, fontWeight = FontWeight.SemiBold)
+                if (!solid) Text(p.label, fontSize = labelSize, lineHeight = labelSize * 1.3f,
+                    color = cs.onSurfaceVariant)
+            }
         }
     }
 }
@@ -760,7 +529,8 @@ private fun Caption(
                 segment == -2 -> append(
                     when {
                         !solid -> language.text("「$text」係${split?.structure.orEmpty()}結構，拆做 ${pieces.size} 個部件", "「$text」是${split?.structure.orEmpty()}結構，可拆為 ${pieces.size} 個部件")
-                        else -> language.text("「$text」未有部件拆解，逐個字根睇", "「$text」尚無部件拆解，以下逐一顯示字根")
+                        code.length == 1 -> "「$text」只取一碼"
+                        else -> language.text("「$text」依次取 ${code.length} 碼", "「$text」依序取 ${code.length} 碼")
                     }
                 )
                 segment == -1 -> pieces.forEachIndexed { i, p ->
@@ -772,8 +542,14 @@ private fun Caption(
                     val i = segment
                     val p = pieces[i]
                     if (solid) {
-                        append("第 ${i + 1} 個字根")
-                        if (p.label.isNotEmpty()) append("（${p.label}）")
+                        if (text == "鳥" && code == "hayf" && i == 3) {
+                            append(language.text("略過「尸」，取尾碼", "省略「尸」，取末碼"))
+                        } else if (pieces.size == 1) {
+                            append("直接取碼")
+                        } else {
+                            append("第 ${i + 1} 個字根")
+                            if (pieces.size <= 4) append("（${p.label}）")
+                        }
                         append("：")
                         colored(i, "${p.glyph} ${p.code.uppercase()}")
                     } else {
@@ -787,14 +563,6 @@ private fun Caption(
                         }
                         colored(i, Cangjie.toRadicals(p.code))
                     }
-                }
-                else -> {
-                    append("「$text」＝ ")
-                    pieces.forEachIndexed { i, p ->
-                        if (i > 0) append(THIN)
-                        colored(i, Cangjie.toRadicals(p.code))
-                    }
-                    append("（${code.uppercase()}）")
                 }
             }
         }
@@ -830,7 +598,7 @@ private fun OwnCode(
 ) {
     val taken = p.taken ?: return
     val sp: TextUnit = with(LocalDensity.current) {
-        ((cell - 4.dp) / p.own.length).coerceIn(7.dp, 14.dp).toSp()
+        ((cell - 6.dp) / p.own.length / 1.15f).coerceIn(2.dp, 16.dp).toSp()
     }
     Row(
         modifier.graphicsLayer { this.alpha = alpha() },
@@ -876,8 +644,11 @@ private fun AssembledCode(
     colors: List<Color>,
     tl: SplitTimeline,
     time: () -> Float,
-    dim: Color
+    dim: Color,
+    width: Dp
 ) {
+    val count = pieces.sumOf { it.code.length } + 2
+    val sp = with(LocalDensity.current) { minOf(20.sp.toDp(), (width - 24.dp) / count).coerceAtLeast(1.dp).toSp() }
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
@@ -888,8 +659,8 @@ private fun AssembledCode(
             Modifier.graphicsLayer { alpha = tl.assemble(time(), 0) },
             verticalAlignment = Alignment.CenterVertically
         ) {
-            HanText(text, fontSize = 22.sp, maxLines = 1)
-            Text("＝", fontSize = 15.sp, color = dim, maxLines = 1)
+            HanText(text, fontSize = sp, maxLines = 1)
+            Text("＝", fontSize = sp * .8f, color = dim, maxLines = 1)
         }
         pieces.forEachIndexed { i, p ->
             Column(
@@ -903,12 +674,12 @@ private fun AssembledCode(
             ) {
                 HanText(
                     Cangjie.toRadicals(p.code),
-                    fontSize = 20.sp,
+                    fontSize = sp,
                     color = colors.part(i),
                     maxLines = 1,
                     style = LocalTextStyle.current.copy(fontWeight = FontWeight.Bold)
                 )
-                Text(p.code.uppercase(), fontSize = 11.sp, color = dim, maxLines = 1)
+                Text(p.code.uppercase(), fontSize = sp * .62f, color = dim, maxLines = 1)
             }
         }
     }

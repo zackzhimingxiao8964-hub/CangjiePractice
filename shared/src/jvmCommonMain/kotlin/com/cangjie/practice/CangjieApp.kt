@@ -383,7 +383,9 @@ private fun AppScaffold(vm: AppViewModel, commands: AppCommands? = null) {
                     }
                     entry<SourcesKey> { SourcesScreen() }
                     entry<StatsKey> { StatsScreen(vm, onReview = { nav.push(ReviewKey) }) }
-                    entry<RadicalKey> { RadicalScreen(vm, onQuiz = { nav.push(QuizKey) }) }
+                    entry<RadicalKey> {
+                        RadicalScreen(vm, onQuiz = { nav.push(QuizKey) }, onOpenChar = { nav.push(CharDetailKey(it)) })
+                    }
                     entry<QuizKey> { QuizScreen(vm) }
                     // 拆碼法撳字例：喺而家嗰條 stack 開字卡，撳返回就返規則嗰版
                     entry<SplitKey> { SplitScreen(vm, onOpenChar = { cp -> nav.push(CharDetailKey(cp)) }) }

@@ -59,7 +59,9 @@ object Sources {
             "教育部國語辭典公眾授權網。",
         url = "https://dict.revised.moe.edu.tw/",
         license = "創用 CC 姓名標示－禁止改作 3.0 臺灣（CC BY-ND 3.0 TW）",
-        usage = "台灣國語釋義（11,217 字）。收錄原文。練習畫面僅顯示摘要。"
+        usage = "台灣國語釋義（11,217 字）、單字與 22,431 個例詞的注音。保留原文和各條音讀。",
+        notice = "中華民國教育部（Ministry of Education, R.O.C.）。《重編國語辭典修訂本》（版本編號：2015_20260929）網址：http://dict.revised.moe.edu.tw/\n" +
+            "公眾授權使用說明隨程式附於 licenses/MOE-reviseddict_10312.pdf。"
     )
 
     val WORDSHK = Source(
@@ -84,7 +86,7 @@ object Sources {
             "https://www.mdbg.net/chinese/dictionary?page=cc-cedict（據 Denisowski, P. A. (1997). CEDICT.）",
         url = "https://cc-cedict.org/wiki/",
         license = "CC BY-SA 4.0（衍生詞語與英文資料同樣以 CC BY-SA 4.0 授權）",
-        usage = "英文釋義（11,695 字，按讀音分）、詞語英文與拼音。交叉參照採繁體字及聲調符號。"
+        usage = "英文釋義（11,695 字，按讀音分）、詞語英文與拼音。部分字詞的注音由拼音轉寫，另行標示。"
     )
 
     val UNIHAN = Source(

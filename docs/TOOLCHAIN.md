@@ -1,4 +1,4 @@
-# 建置及發行　1.18.0
+# 建置及發行　1.19.0
 
 2026 年 12 月 13 日於 Windows x64 驗證。程式碼共用 Kotlin Multiplatform JVM 來源集。Android 應用使用 AGP 內建 Kotlin，資料層、引擎及 Compose 介面由 `:shared` 提供。應用版本源自 `gradle.properties` 的 `CJ_VERSION`。產生 `AppInfo` 時同時讀取 `gradle/assets.properties`，讓兩個平台共用同一套字庫版本與完整性資料。
 
@@ -18,7 +18,9 @@
 | [Temurin](https://github.com/adoptium/temurin27-binaries/releases/tag/jdk-27.0.1.1%2B4)、JVM 目標 | 27.0.1.1+4、21 |
 | 其他工具 | Windows 封裝使用 Python 3.13.12 和 WiX 3.14.1。完整建庫及發行核查使用 Python 3.12.14 |
 
-## 版本及 API 覆核
+## 版本及 API 覆核（沿用 1.18.0 紀錄）
+
+1.19.0 使用相同工具版本和相依套件離線建置。以下版本覆核及快取統計來自 1.18.0 的核查。
 
 2026 年 12 月 13 日逐一比對 Maven Central、Google Maven 與 Gradle 實際選用的 30 個模組，涵蓋版本目錄中的所有程式庫、主要建置插件、Skiko 及 Android 介面元件。這批模組均已使用各自最新的正式版，沿用 1.17.0 的建置版本。[逐項記錄](toolchain-metadata.json)列出查詢網址、Gradle 組態、選用版本及穩定版。上游的最新項目可能是預覽版，穩定版以純數字段比較。Android CLI 列出的 API 38.0-beta1 和 Build Tools 38.0.0-rc1 仍屬預覽。現有程式沒有使用 37.2 的額外 SDK 擴充功能。
 
@@ -56,7 +58,7 @@ Python 測試中兩個 Windows 封裝案例須分別設定 `WINDOWS_LAUNCHER_FIX
 
 ```powershell
 .\gradlew.bat :app:packageApk
-& "$env:ANDROID_HOME\build-tools\37.0.0\apksigner.bat" verify --verbose --print-certs 'apk\倉頡練習-1.18.0.apk'
+& "$env:ANDROID_HOME\build-tools\37.0.0\apksigner.bat" verify --verbose --print-certs 'apk\倉頡練習-1.19.0.apk'
 & "$env:ANDROID_HOME\build-tools\37.0.0\zipalign.exe" -c -P 16 4 app\build\outputs\apk\release\app-release.apk
 ```
 
@@ -83,4 +85,4 @@ python tools/package_linux.py
 python tools/verify_release.py
 ```
 
-先完成本版實測並更新 `docs/release-validation-1.18.0.json`，再打包原始碼。核查工具會檢查 Android、Windows、Linux、原始碼和對應的 JDK 原始碼，以及 JVM 測試紀錄，最後在 `dist/` 產生帶版本號的 SHA-256 清單及發行報告。對 Windows 安裝檔的自動核查限於容器格式及雜湊。實際執行的測試和範圍見[發行紀錄](RELEASE-1.18.0.md)。
+先完成本版實測並更新 `docs/release-validation-1.19.0.json`，再打包原始碼。核查工具會檢查 Android、Windows、Linux、原始碼和對應的 JDK 原始碼，以及 JVM 測試紀錄，最後在 `dist/` 產生帶版本號的 SHA-256 清單及發行報告。對 Windows 安裝檔的自動核查限於容器格式及雜湊。實際執行的測試和範圍見[發行紀錄](RELEASE-1.19.0.md)。

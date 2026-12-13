@@ -143,7 +143,7 @@ class SplitQuiz(val questions: List<Question>) {
                 // 要部件本身嘅碼長過佢出嘅碼，先至有「取咗邊幾個」可言；
                 // 而且要對得返取碼規則（見 takenOf），字形碼嗰類（take = L）唔出。
                 // 部件本身嘅碼都要淨係用學過嘅字母 —— 唔係選項會出現未教過嘅字根
-                own.length in 2..6 && own.all { it in learned } && takenOf(own, p.code, p.take) != null
+                !p.isAuxiliary && own.length in 2..6 && own.all { it in learned } && takenOf(own, p.code, p.take) != null
             }
             if (candidates.isEmpty()) return null
             val i = candidates[random.nextInt(candidates.size)]

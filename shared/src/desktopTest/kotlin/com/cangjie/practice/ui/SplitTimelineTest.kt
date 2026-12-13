@@ -72,11 +72,23 @@ class SplitTimelineTest {
     }
 
     @Test
-    fun `連體字先有光帶，分體字先有部件框`() {
+    fun `逐步停低時字幕同已顯示嘅字根要對應`() {
+        cases.forEach { tl ->
+            val stops = tl.stops.dropLast(1).takeLast(tl.n)
+            stops.forEachIndexed { i, t ->
+                assertEquals(i, tl.segment(t))
+                assertEquals(1f, tl.flight(t, i))
+                assertTrue(tl.ink(t, i) > 0f)
+                if (i + 1 < tl.n) assertEquals(0f, tl.ink(t, i + 1))
+            }
+            repeat(tl.n) { assertEquals(1f, tl.ink(tl.total, it)) }
+        }
+    }
+
+    @Test
+    fun `分體字先有部件標籤`() {
         val solid = cases[3]
         val split = cases[0]
-        assertTrue(solid.sweep(solid.intro + 100f) != null)
-        assertEquals(null, split.sweep(split.intro + 100f))
         assertEquals(0f, solid.box(solid.total, 0))
         assertEquals(1f, split.box(split.boxesEnd, 0))
     }

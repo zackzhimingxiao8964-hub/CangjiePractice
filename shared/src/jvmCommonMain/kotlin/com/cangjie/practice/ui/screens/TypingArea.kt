@@ -456,18 +456,19 @@ private fun QuestionCard(
             modifier = Modifier.fillMaxWidth()
         ) {
             // 讀音提示。推返嚟嘅音（字典冇收）加個「?」，唔好當係字典音咁信
-            if (prefs.showReadingHint && info.jyutping.isNotEmpty()) {
-                MetaPill("粵 " + info.jyutping.split(' ').first() +
+            val readings = prefs.practiceReadings.forChar(info)
+            if (readings.jyutping) {
+                MetaPill("粵 " + info.jyutping.substringBefore(' ') +
                     if (info.jyutpingSource.isInferred) "?" else "", cs.primaryContainer, cs.onPrimaryContainer)
             }
-            if (prefs.showReadingHint && info.pinyin.isNotEmpty()) {
-                MetaPill("普 " + info.pinyin.split(' ').first() +
+            if (readings.pinyin) {
+                MetaPill(tr("普 ", "拼 ") + info.pinyin.substringBefore(' ') +
                     if (info.pinyinSource.isInferred) "?" else "", cs.tertiaryContainer, cs.onTertiaryContainer)
             }
-            if (prefs.showBopomofoHint && info.bopomofo.isNotEmpty()) {
+            if (readings.bopomofo) {
                 // 台灣審定音同大陸普通話唔同嗰啲，注音跟台灣音，同上面個「普」唔一樣，標返「台」
-                MetaPill("注 " + info.bopomofo.split(' ').first() +
-                    (if (info.pinyinSource.isInferred) "?" else "") +
+                MetaPill("注 " + info.bopomofo.substringBefore(' ') +
+                    (if (info.bopomofoSource.isInferred) "?" else "") +
                     if (info.taiwanDiffers) "（台）" else "", cs.secondaryContainer, cs.onSecondaryContainer)
             }
             if (info.strokes > 0) MetaPill("${info.strokes} 畫")

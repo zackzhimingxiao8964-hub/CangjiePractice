@@ -1,6 +1,6 @@
 # 倉頡練習　Cangjie Practice
 
-**1.18.0**　Android 及桌面離線練習。支援倉頡三代、五代，香港粵語和台灣繁體中文介面。
+**1.19.0**　Android 及桌面離線練習。支援倉頡三代、五代，香港粵語和台灣繁體中文介面。
 
 ## 開始練習
 
@@ -15,6 +15,13 @@
 
 字根表、課程和測驗會按版本選用輔助字形。三代有 215 幅，五代另加「水」和「尸」兩幅。
 
+## 查字、看拆碼和選讀音
+
+- 在「字根表」搜尋「氵」、「三點水」或全形「Ｅ」。點選例字「江」可直接查看水 E 和一 M 的取碼，返回時保留搜尋結果。
+- 在「字典」開啟字卡，點「睇拆字動畫」或「查看拆字動畫」。試用「車、馬、鳥、江、謝、國」，可逐步看字根、部件和取碼。沒有可靠部件位置時仍會按所選代別播放碼序。
+- 在「設定 → 顯示 → 練習讀音」逐項開關粵拼、普通話拼音和注音。字典列表和字卡另有「讀音」選單，控制查字及例詞。兩邊各自記住選擇，可以只留一項、混合顯示或全部關閉。台灣介面稱普通話拼音為漢語拼音。
+- 字典會分辨教育部收錄的注音、異體字參照和拼音轉寫。粵拼、普通話拼音與注音各有來源，讀音數目和聲調可能不同。開關控制讀音欄，原辭典釋義保留原文。
+
 ## 選擇練習用字
 
 在「設定 → 地區同練習字形」選香港或台灣。先試「日常常用字」練首 1,000 字，再按需要練「次常用字」或「較少用字」。字典會顯示兩地的練習排名。「小學常用字」取全校參考字和當地首千字的交集。按年級練習亦可關閉字頻篩選，練完整的該組參考字。兩地的來源與選字方法見[字頻說明](docs/REGIONAL-FREQUENCY.md)。
@@ -23,11 +30,11 @@
 
 ## 安裝與備份
 
-| 平台 | 1.18.0 本機成品 |
+| 平台 | 1.19.0 本機成品 |
 |---|---|
-| Android 7.0 或以上 | `apk/倉頡練習-1.18.0.apk`，可用同一簽署證書覆蓋安裝 |
-| Windows x64 | `dist/CangjiePractice-1.18.0-windows-x64.zip`，解壓整個資料夾再開啟 `CangjiePractice.exe`。亦有同版 EXE 和 MSI 安裝包 |
-| Linux x64 | `dist/cangjie-practice-1.18.0-linux-x64.tar.gz`，解壓後執行 `bin/cangjie-practice`。Debian 系另有 `dist/cangjie-practice_1.18.0_amd64.deb` |
+| Android 7.0 或以上 | `apk/倉頡練習-1.19.0.apk`，可用同一簽署證書覆蓋安裝 |
+| Windows x64 | `dist/CangjiePractice-1.19.0-windows-x64.zip`，解壓整個資料夾再開啟 `CangjiePractice.exe`。亦有同版 EXE 和 MSI 安裝包 |
+| Linux x64 | `dist/cangjie-practice-1.19.0-linux-x64.tar.gz`，解壓後執行 `bin/cangjie-practice`。Debian 系另有 `dist/cangjie-practice_1.19.0_amd64.deb` |
 
 桌面包已附 Java 執行環境。Windows 成品沒有發行人 Authenticode 簽署。Linux 版本在 Windows 打包，已驗證封裝及內容，本版未在 Linux 實機或虛擬機啟動。建議升級前先從設定匯出 `.cjbak` 備份，另存到安全位置。使用加密備份時請保管好密碼。詳見[私隱政策](PRIVACY.md)和[資料安全](docs/DATA-SAFETY.md)。
 
@@ -39,6 +46,6 @@
 - `app` 負責 Android 入口和共用字庫、字型、授權資源。`desktop` 負責桌面啟動器、選單和發行包。
 - `gradle/libs.versions.toml` 管理工具和相依套件，`gradle/assets.properties` 管理字庫及字型的版本與雜湊。`tools` 提供資料查核、建庫及發行驗證工具。
 
-[版本比對](docs/BASELINE.md) · [1.18.0 更新與實測](docs/RELEASE-1.18.0.md) · [1.17.0 更新與實測](docs/RELEASE-1.17.0.md) · [舊版說明](docs/HISTORY-1.16.2.md) · [授權](LICENSES.md) · [發佈前覆核](docs/COMMERCIAL-READINESS.md)
+[版本比對](docs/BASELINE.md) · [1.19.0 更新與實測](docs/RELEASE-1.19.0.md) · [1.18.0 更新與實測](docs/RELEASE-1.18.0.md) · [1.17.0 更新與實測](docs/RELEASE-1.17.0.md) · [舊版說明](docs/HISTORY-1.16.2.md) · [授權](LICENSES.md) · [發佈前覆核](docs/COMMERCIAL-READINESS.md)
 
 只分發 `packageSource` 產生並通過驗證的原始碼包，另備對應的 Java 原始碼及第三方授權。不要直接壓縮工作目錄，當中的本機簽署設定和歷史檔案應留在本機。

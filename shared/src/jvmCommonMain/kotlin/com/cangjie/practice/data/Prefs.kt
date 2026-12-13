@@ -117,9 +117,19 @@ class Prefs(internal val sp: SettingsStore = settingsStore()) {
      * 矮螢幕照樣會自動縮 —— 鍵盤揀大咗都唔會迫走出題區。
      */
     var keyboardScale: Int by Pref("keyboardScale", 100)
-    var showReadingHint: Boolean by Pref("readingHint", true)
-    /** 注音另計 —— 香港人多數唔用注音，預設閂。 */
+    var showJyutpingHint: Boolean by Pref("jyutpingHint", true)
+    var showPinyinHint: Boolean by Pref("pinyinHint", true)
     var showBopomofoHint: Boolean by Pref("bopomofoHint", false)
+
+    /** 練習可以收埋提示，查字時仍然睇得返。字典清單同字卡共用同一組開關。 */
+    var dictionaryJyutping: Boolean by Pref("dictionaryJyutping", true)
+    var dictionaryPinyin: Boolean by Pref("dictionaryPinyin", true)
+    var dictionaryBopomofo: Boolean by Pref("dictionaryBopomofo", true)
+
+    val practiceReadings: ReadingDisplay
+        get() = ReadingDisplay(showJyutpingHint, showPinyinHint, showBopomofoHint)
+    val dictionaryReadings: ReadingDisplay
+        get() = ReadingDisplay(dictionaryJyutping, dictionaryPinyin, dictionaryBopomofo)
 
     /** 出題時顯示邊隻字義，值見 [MeaningMode]。 */
     var meaningModeOrdinal: Int by Pref("meaningMode", MeaningMode.OFF.ordinal)
@@ -255,6 +265,13 @@ class Prefs(internal val sp: SettingsStore = settingsStore()) {
 
     /** 舊版設定轉做而家嘅格式。開 App 同還原備份之後都要行。 */
     private fun migrate() {
+        // 舊版共用一個練習提示開關。還原混合版本備份時，已經獨立揀過嘅值優先。
+        if (sp.contains("readingHint")) {
+            val old = sp.getBoolean("readingHint", true)
+            if (!sp.contains("jyutpingHint")) showJyutpingHint = old
+            if (!sp.contains("pinyinHint")) showPinyinHint = old
+            sp.remove("readingHint")
+        }
         // 舊版嘅「純黑」係第四個主題模式；而家拆咗做「深色 + 純黑底 + 最高對比」，
         // 揀過嗰啲人升級上嚟要轉返，唔係個 when 會跌落「跟隨系統」度。
         if (themeMode == 3) {
@@ -306,7 +323,7 @@ class Prefs(internal val sp: SettingsStore = settingsStore()) {
         val KEYBOARD_SCALES = 80..130
 
         /** 舊版嘅設定 key，[migrate] 會轉走佢哋；還原舊備份嗰陣要收得入。 */
-        private val LEGACY_KEYS = mapOf("strict" to 'b', "meaningHint" to 'b')
+        private val LEGACY_KEYS = mapOf("strict" to 'b', "meaningHint" to 'b', "readingHint" to 'b')
     }
 }
 

@@ -167,9 +167,8 @@ data class CharInfo(
     val tier: Int,
     val block: String,
     /**
-     * 台灣注音。Unihan 冇呢欄，係起碼表嗰陣由普通話拼音轉返嚟（`tools/bopomofo.py`）。
-     * 兩地讀音有分歧就跟台灣審定音，所以次序可能同 [pinyin] 唔同（見 [taiwanDiffers]）：
-     * 「地」拼音 `de dì`（大陸音行先），注音 `ㄉㄧˋ ˙ㄉㄜ`（台灣音行先）。
+     * 優先採用教育部收錄嘅注音，否則由拼音轉寫，見 [bopomofoFromPinyin]。
+     * 兩欄嘅讀音數目同次序可以唔同，例如「危」拼音 wēi，台灣注音 ㄨㄟˊ。
      */
     val bopomofo: String = "",
     /**
@@ -196,7 +195,9 @@ data class CharInfo(
      */
     val meaningZhStd: String = "",
     /** 粵典冇收呢個字、但係收咗佢香港寫法嗰陣，香港寫法嘅粵典釋義。 */
-    val yueStdPacked: String = ""
+    val yueStdPacked: String = "",
+    /** tools/taiwan_readings.py。低兩位記錄補充注音來源，bit 2 代表首讀有異。 */
+    private val zhuyinFlags: Int = 0
 ) {
     /** 中文釋義，多音字一個音一條。原文照搬，冇改過（授權禁止改作）。 */
     val meanings: List<CharMeaning> get() = CharMeaning.unpack(meaningZh)
@@ -233,15 +234,21 @@ data class CharInfo(
 
     val jyutpingSource: ReadingSource get() = ReadingSource.of(readingSrc and 15)
 
-    /** 注音同拼音同一個來源 —— 注音本身就係由拼音轉。 */
     val pinyinSource: ReadingSource get() = ReadingSource.of((readingSrc shr 4) and 15)
 
-    /**
-     * 台灣審定音同大陸普通話音唔同（Unihan `kMandarin` 收咗兩個值，
-     * 第一個係 zh-Hans、第二個係 zh-Hant）。[bopomofo] 跟台灣嗰個、[pinyin] 跟大陸嗰個，
-     * 所以呢啲字兩行讀音望落唔對頭，UI 要標一標，唔好等人以為係錯。
-     */
-    val taiwanDiffers: Boolean get() = (readingSrc shr 8) and 1 == 1
+    val bopomofoSource: ReadingSource
+        get() = when (zhuyinFlags and 3) {
+            1, 3 -> ReadingSource.DICT  // 教育部原音或 CC-CEDICT 轉寫
+            2 -> ReadingSource.VARIANT  // 教育部明確指向正字
+            else -> pinyinSource
+        }
+
+    val bopomofoFromPinyin: Boolean
+        get() = bopomofo.isNotEmpty() && (zhuyinFlags and 3 == 0 || zhuyinFlags and 3 == 3)
+
+    /** 首讀同拼音首讀唔同，包括 Unihan kMandarin 兩地排序同教育部實收讀音。 */
+    val taiwanDiffers: Boolean
+        get() = if (zhuyinFlags == 0) readingSrc and 256 != 0 else zhuyinFlags and 4 != 0
 
     val text: String get() = String(Character.toChars(cp))
 

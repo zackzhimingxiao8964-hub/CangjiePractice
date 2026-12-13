@@ -16,8 +16,8 @@ import java.util.zip.GZIPInputStream
  *
  * 資料來源：倉頡五代碼表 Jackchows/Cangjie5、倉頡三代碼表 Arthurmcarthur/Cangjie3-Plus、
  * 字音字義 Unicode Unihan Database。Unihan 冇收音嘅罕用字，粵拼同拼音會用異體字
- * 同聲旁推返（`tools/readings.py`，來源見 [ReadingSource]）；注音就由拼音轉，
- * 兩地讀音有分歧嗰陣跟台灣審定音（見 [CharInfo.bopomofo]）。
+ * 同聲旁推返（`tools/readings.py`，來源見 [ReadingSource]）。注音優先用教育部
+ * 《重編國語辭典修訂本》，再用拼音轉寫（見 [CharInfo.bopomofo]）。
  */
 class CangjieDb private constructor(private val db: Db) {
 
@@ -44,21 +44,22 @@ class CangjieDb private constructor(private val db: Db) {
         hkForm = r.int(15),
         twForm = r.int(16),
         meaningZhStd = r.str(17),
-        yueStdPacked = r.str(18)
+        yueStdPacked = r.str(18),
+        zhuyinFlags = r.int(19)
     )
 
     /**
      * 字料嘅欄位。表一律叫 `c`（`FROM chars c`）。
      *
-     * 最後兩欄係順手攞埋標準字形嗰個字嘅釋義：呢個字唔係台灣正字（「綫」教育部淨係寫
+     * 17、18 兩欄係順手攞埋標準字形嗰個字嘅釋義：呢個字唔係台灣正字（「綫」教育部淨係寫
      * 「「線」的異體字。」），就攞「線」嘅教育部釋義；粵典冇收、但係佢香港寫法有收，
      * 就攞香港寫法嘅粵典釋義。一次過查埋，唔使開字卡再撞多次資料庫。
      */
-    private val cols = "c.cp,c.cj3,c.cj5,c.sk,c.rad,c.jp,c.py,c.df,c.tier,c.blk,c.bpmf,c.rsrc,c.zh," +
+    private val cols = "c.cp,c.cj3,c.cj5,c.sk,c.rad,c.jp,c.py,c.df,c.tier,c.blk,COALESCE(c.tw_bpmf,c.bpmf),c.rsrc,c.zh," +
         "c.en,c.yue,c.hkf,c.twf," +
         "CASE WHEN c.twf>0 AND c.twf<>c.cp THEN (SELECT s.zh FROM chars s WHERE s.cp=c.twf) END," +
         "CASE WHEN c.hkf>0 AND c.hkf<>c.cp AND IFNULL(c.yue,'')='' " +
-        "THEN (SELECT h.yue FROM chars h WHERE h.cp=c.hkf) END"
+        "THEN (SELECT h.yue FROM chars h WHERE h.cp=c.hkf) END,IFNULL(c.tw_flags,0)"
 
     fun info(cp: Int): CharInfo? =
         db.first("SELECT $cols FROM chars c WHERE c.cp=?", cp) { rowToInfo(it) }
@@ -79,10 +80,10 @@ class CangjieDb private constructor(private val db: Db) {
      * SUBTLEX-CH（普通話）同粵典語料（香港粵語）兩個詞頻一齊計，唔會偏向任何一邊。
      */
     fun words(cp: Int, limit: Int = 12): List<Word> = db.rows(
-        "SELECT w.w,w.jp,w.py,w.en,w.yue,w.hen,w.src FROM cw JOIN words w ON w.w=cw.w " +
+        "SELECT w.w,w.jp,w.py,w.en,w.yue,w.hen,w.src,w.bpmf,w.bpmf_converted FROM cw JOIN words w ON w.w=cw.w " +
             "WHERE cw.cp=? ORDER BY cw.r LIMIT ?",
         cp, limit
-    ) { Word(it.str(0), it.str(1), it.str(2), it.str(3), it.str(4), it.str(5), it.int(6)) }
+    ) { Word(it.str(0), it.str(1), it.str(2), it.str(3), it.str(4), it.str(5), it.int(6), it.str(7), it.int(8) == 1) }
 
     /**
      * 練習範圍嘅 WHERE 條件。tier 一定由 1 起計，所以 tier 0 嗰啲（部首、筆畫、
@@ -138,7 +139,7 @@ class CangjieDb private constructor(private val db: Db) {
             "SELECT $cols,k.code FROM codes k JOIN chars c ON c.cp=k.cp " +
                 "WHERE k.gen=? AND k.code GLOB ? ORDER BY LENGTH(k.code), k.pri DESC, c.rank, k.code, c.cp LIMIT ?",
             gen, pattern, limit
-        ) { LookupMatch(rowToInfo(it), it.str(19)) }.distinctBy { it.info.cp }
+        ) { LookupMatch(rowToInfo(it), it.str(20)) }.distinctBy { it.info.cp }
     }
 
     /**
@@ -247,6 +248,7 @@ class CangjieDb private constructor(private val db: Db) {
         // v9: commercial distribution omits the words.hk data licensed for noncommercial use.
         // v10: add Cangjie 3 compatibility codes for 捏 and 撐 from cj3-special.
         // v11: full CJ3 supplement, corrected CJ5 alternatives, same progress schema.
+        // v12: Taiwan readings and separate provenance for characters and words.
         private const val FILE = "cangjie-v${AppInfo.DICTIONARY_VERSION}.db"
         private const val ASSET_BYTES = AppInfo.DICTIONARY_BYTES
         private const val ASSET_SHA256 = AppInfo.DICTIONARY_SHA256

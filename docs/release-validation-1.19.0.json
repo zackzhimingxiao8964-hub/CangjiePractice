@@ -1,0 +1,83 @@
+{
+  "version": "1.19.0",
+  "version_code": 11900,
+  "date": "2026-12-13",
+  "build_host": "Windows x64",
+  "tests": {
+    "available": true,
+    "passed": true,
+    "tests": 183,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "parse_errors": [],
+    "scope": "Shared JVM desktop tests; not Android device or Linux graphical acceptance tests",
+    "suite_count": 26
+  },
+  "tools_tests": {
+    "tests": 37,
+    "failures": 0,
+    "skipped": 0
+  },
+  "data": {
+    "dictionary": 12,
+    "verified_glyphs": 102999,
+    "verified_root_drawings": 217,
+    "directed_multi_code_guides": 45,
+    "dictionary_logical_rows_compared": 507201,
+    "different_rows": 0,
+    "report": "docs/dictionary-v12.json",
+    "zhuyin_chars": 61272,
+    "zhuyin_han": 61046,
+    "zhuyin_words": 29603,
+    "unconverted_mixed_words": [
+      "勿cue",
+      "卡拉OK",
+      "唱K"
+    ]
+  },
+  "windows": {
+    "zip_self_test": true,
+    "extracted_msi_self_test": true,
+    "smoke_coverage": [
+      "dictionary",
+      "AES-GCM",
+      "glyphs",
+      "themes",
+      "menu"
+    ],
+    "ui": "Offscreen desktop Compose. Dark and light. HK and TW. 248 dp at font scale 1.55. 60 sample animation slots plus glyph atlas. Visual samples do not certify every automatically detected boundary.",
+    "installer_install_uninstall_tested": false,
+    "authenticode_signed": false
+  },
+  "android": {
+    "lintRelease": "No issues found",
+    "zipalign": true,
+    "apksigner_v2": true,
+    "same_certificate_as_1_18_0": true,
+    "signed_release_installed_sha256_match": true,
+    "device": "API 36 x86_64 emulator",
+    "debug_scenarios": [
+      "Upgrade 1.16.2 to 1.19.0 keeping zhuyin only",
+      "HK and TW individual reading selection, restart persistence, 危, 㤙, 銀行 and 收銀 provenance",
+      "車 and 鳥 animations, 氵 search, 江 navigation and back"
+    ],
+    "signed_release_scenarios": [
+      "Upgrade 1.18.0 to 1.19.0, installed APK hash checked",
+      "TW CJ3, 氵 search to 江, both auxiliary labels, E and M, completed animation"
+    ],
+    "physical_device_tested": false
+  },
+  "linux": {
+    "native_execution_tested": false,
+    "scope": "Cross-packaged tar and DEB. Structural checks in linux-package-verification-1.19.0.json."
+  },
+  "application_sha256": {
+    "dist/cangjie-practice-1.19.0-linux-x64.tar.gz": "ee1c5c5fdba02d9210e1fb38215d32f911306631d32f9d77fd831aac94239092",
+    "dist/cangjie-practice_1.19.0_amd64.deb": "2f36c30582789d41be45453ab12b337a202d0c1f62d411970c6c6ddced0acd59",
+    "dist/CangjiePractice-1.19.0-windows-x64.zip": "e525469b102805424f491ff848bac74bb63706776e2f6dfdf56a777a9114d8b3",
+    "dist/CangjiePractice-1.19.0.exe": "ec6a589b3028f9ba0517654778c896591703b446e4e79b0bf8cf97b53e942d88",
+    "dist/CangjiePractice-1.19.0.msi": "269c6ded7a6fb872c1c57ad0bc771c345247a2fc42740ede607d082d48164613",
+    "apk/倉頡練習-1.19.0.apk": "3e870bf0b5cf46ec2a1715f99a9bead33850f7a22b3c401895b8747dfbafd990"
+  }
+}

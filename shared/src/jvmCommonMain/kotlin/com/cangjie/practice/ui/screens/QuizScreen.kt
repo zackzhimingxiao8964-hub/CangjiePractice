@@ -409,7 +409,7 @@ private fun Answer(
         Spacer(Modifier.height(8.dp))
         AuxDesc(entry.shape.desc, style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
         Spacer(Modifier.height(8.dp))
-        ExampleChars(entry.shape.examplesFor(entry.key, codes), codes, spacing = 12.dp)
+        ExampleChars(entry.shape.examplesFor(entry.key, codes), codes, spacing = 12.dp, highlightKey = entry.key)
         Spacer(Modifier.height(10.dp))
         FilledTonalButton(onClick = onNext, modifier = Modifier.noFocus()) { EnterLabel(label) }
     }

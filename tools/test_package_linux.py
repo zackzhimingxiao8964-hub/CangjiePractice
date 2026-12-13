@@ -54,7 +54,11 @@ class LinuxPackagingTest(unittest.TestCase):
                  "third_party/data/radicals/manifest.json",
                  "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/AuxGlyphs.kt",
                  "shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/CangjieRadicals.kt"]
+        files += ["docs/REGIONAL-FORMS.md", "docs/REGIONAL-FREQUENCY.md"]
+        files += [f"shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/{name}.kt"
+                  for name in ("RegionalForms", "RegionalFormIndex", "RegionalFrequency", "PracticeOptions")]
         files += [f"tools/{name}" for name in (
+            "regional_forms.py", "regional_frequency.py",
             "blocks.py", "bopomofo.py", "build_db.py", "build_split.py", "commercial_data.py",
             "fetch_sources.sh", "lexicon.py", "meanings.py", "readings.py",
                  "code_tables.py", "cangjie_aliases.py", "audit_dictionary.py",
@@ -118,6 +122,8 @@ class LinuxPackagingTest(unittest.TestCase):
             self.assertEqual(link.linkname, "../legal")
             archive.getmember("cangjie-practice/share/sources/third_party/data/cjkvi-ids/ids.txt")
             archive.getmember("cangjie-practice/share/sources/third_party/data/cangjie/manifest.json")
+            archive.getmember("cangjie-practice/share/docs/REGIONAL-FREQUENCY.md")
+            archive.getmember("cangjie-practice/share/sources/tools/regional_forms.py")
             launcher = archive.extractfile("cangjie-practice/bin/cangjie-practice").read()
             self.assertIn(b'readlink -f -- "$0"', launcher)
         deb = (output / first["artifacts"][1]["name"]).read_bytes()

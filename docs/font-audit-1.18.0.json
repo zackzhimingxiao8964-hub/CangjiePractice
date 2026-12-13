@@ -1,0 +1,280 @@
+{
+  "unicode_version": "18.0.0",
+  "uharfbuzz": "0.57.0",
+  "nonempty_han": 102999,
+  "by_font": {
+    "NotoSansCJKhk-Regular.otf": 27924,
+    "plangothic_p1.ttf": 61646,
+    "plangothic_p2.ttf": 13429
+  },
+  "other_symbols": 944,
+  "system_fallback_symbols": [
+    "U+2252"
+  ],
+  "sample_shapes": {
+    "U+5009": {
+      "character": "倉",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          10258
+        ],
+        "zh-Hant-TW": [
+          10258
+        ]
+      }
+    },
+    "U+9821": {
+      "character": "頡",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          44012
+        ],
+        "zh-Hant-TW": [
+          44012
+        ]
+      }
+    },
+    "U+7DF4": {
+      "character": "練",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          31315
+        ],
+        "zh-Hant-TW": [
+          31315
+        ]
+      }
+    },
+    "U+7FD2": {
+      "character": "習",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          32151
+        ],
+        "zh-Hant-TW": [
+          32151
+        ]
+      }
+    },
+    "U+9AA8": {
+      "character": "骨",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          45132
+        ],
+        "zh-Hant-TW": [
+          45134
+        ]
+      }
+    },
+    "U+76F4": {
+      "character": "直",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          27875
+        ],
+        "zh-Hant-TW": [
+          27874
+        ]
+      }
+    },
+    "U+82B1": {
+      "character": "花",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          33741
+        ],
+        "zh-Hant-TW": [
+          33740
+        ]
+      }
+    },
+    "U+9F8D": {
+      "character": "龍",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          47444
+        ],
+        "zh-Hant-TW": [
+          47445
+        ]
+      }
+    },
+    "U+35CE": {
+      "character": "㗎",
+      "font": "NotoSansCJKhk-Regular.otf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          2933
+        ],
+        "zh-Hant-TW": [
+          2933
+        ]
+      }
+    },
+    "U+20BB7": {
+      "character": "𠮷",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          6265
+        ],
+        "zh-Hant-TW": [
+          6265
+        ]
+      }
+    },
+    "U+282E2": {
+      "character": "𨋢",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          36744
+        ],
+        "zh-Hant-TW": [
+          36744
+        ]
+      }
+    },
+    "U+4DBF": {
+      "character": "䶿",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          706
+        ],
+        "zh-Hant-TW": [
+          706
+        ]
+      }
+    },
+    "U+9FFF": {
+      "character": "鿿",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          1580
+        ],
+        "zh-Hant-TW": [
+          1580
+        ]
+      }
+    },
+    "U+FAD9": {
+      "character": "龎",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          3212
+        ],
+        "zh-Hant-TW": [
+          3212
+        ]
+      }
+    },
+    "U+20000": {
+      "character": "𠀀",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          3276
+        ],
+        "zh-Hant-TW": [
+          3276
+        ]
+      }
+    },
+    "U+2B81E": {
+      "character": "𫠞",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          50331
+        ],
+        "zh-Hant-TW": [
+          50331
+        ]
+      }
+    },
+    "U+2EE5D": {
+      "character": "𮹝",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          64195
+        ],
+        "zh-Hant-TW": [
+          64195
+        ]
+      }
+    },
+    "U+2FA1D": {
+      "character": "𪘀",
+      "font": "plangothic_p1.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          64573
+        ],
+        "zh-Hant-TW": [
+          64573
+        ]
+      }
+    },
+    "U+30000": {
+      "character": "𰀀",
+      "font": "plangothic_p2.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          27790
+        ],
+        "zh-Hant-TW": [
+          27790
+        ]
+      }
+    },
+    "U+31350": {
+      "character": "𱍐",
+      "font": "plangothic_p2.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          32726
+        ],
+        "zh-Hant-TW": [
+          32726
+        ]
+      }
+    },
+    "U+323B0": {
+      "character": "𲎰",
+      "font": "plangothic_p2.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          36912
+        ],
+        "zh-Hant-TW": [
+          36912
+        ]
+      }
+    },
+    "U+33479": {
+      "character": "𳑹",
+      "font": "plangothic_p2.ttf",
+      "glyph_ids": {
+        "zh-Hant-HK": [
+          41205
+        ],
+        "zh-Hant-TW": [
+          41205
+        ]
+      }
+    }
+  }
+}

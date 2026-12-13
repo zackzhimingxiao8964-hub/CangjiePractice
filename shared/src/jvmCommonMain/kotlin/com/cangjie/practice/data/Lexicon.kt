@@ -15,11 +15,11 @@ private const val GS = '\u001D'   // 義項入面嘅粵語／英文／例句
 enum class Region(val label: String, val note: String) {
     HK(
         "香港",
-        "粵典嘅粵語釋義行先；異體字以香港《常用字字形表》為準（綫、衞、温當正字）。"
+        "香港粵語語料、朗文小學分級及香港字形參考。"
     ),
     TW(
         "台灣",
-        "教育部《重編國語辭典修訂本》行先；異體字以台灣教育部為準（線、衛、溫當正字）。"
+        "台灣書面與口語語料、國小字頻及教育部字形參考。"
     );
 
     companion object {
@@ -109,7 +109,7 @@ fun CharInfo.moePreview(): String {
     return when {
         target != null && std.isNotEmpty() -> "〔同「$target」〕" + std.preview
         own.isEmpty() && std.isNotEmpty() ->
-            (otherForm(Region.TW)?.let { "〔台灣寫「$it」〕" } ?: "") + std.preview
+            (otherForm(Region.TW)?.let { "〔參閱「$it」〕" } ?: "") + std.preview
         else -> own.preview
     }
 }

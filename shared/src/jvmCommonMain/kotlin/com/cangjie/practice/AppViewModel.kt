@@ -323,11 +323,12 @@ class AppViewModel : ViewModel() {
     private val counting = HashSet<String>()
 
     fun scopeCount(scope: Scope, gen: Int): Int? {
-        val key = "${scope.name}/$gen"
+        val options = prefs.practiceOptions
+        val key = "${scope.name}/$gen/" + if (scope.regional) options else ""
         scopeCounts[key]?.let { return it }
         if (ready && counting.add(key)) {
             viewModelScope.launch {
-                val n = withContext(Dispatchers.IO) { db.countIn(scope, gen) }
+                val n = withContext(Dispatchers.IO) { db.countIn(scope, gen, options) }
                 scopeCounts[key] = n
             }
         }

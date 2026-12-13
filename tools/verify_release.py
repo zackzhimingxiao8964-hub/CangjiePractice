@@ -317,6 +317,7 @@ def verify_linux_tar(archive: tarfile.TarFile, expected_db: str, version: str) -
                 "third_party/data/cangjie/Cangjie5.txt", "tools/build_split.py", "tools/rebuild_dictionary.py",
                 "tools/commercial_data.py", "tools/verify_readings.py", "tools/compare_dictionaries.py"}
     required.update(radical_sources(ROOT))
+    required.update({"tools/regional_frequency.py", "tools/regional_forms.py"})
     if len(metadata) != 1 or len(launchers) != 1 or len(runtime_files) != 1 or not required <= sources:
         raise ValueError("Linux package is missing build-info, launcher, runtime or dictionary sources")
     if metadata[0].get("jre", {}).get("sha256") != RUNTIME["linux_jre"]["sha256"]:
@@ -400,6 +401,10 @@ def verify_source(path: Path, root: Path, version: str) -> dict:
                      f"docs/RELEASE-{version}.md", f"docs/release-validation-{version}.json",
                      "docs/runtime-source.json", "tools/compare_dictionaries.py", "gradle/wrapper/gradle-wrapper.jar"})
     required.update(radical_sources(root))
+    required.update({"docs/REGIONAL-FORMS.md", "docs/REGIONAL-FREQUENCY.md",
+                     "tools/regional_forms.py", "tools/regional_frequency.py"})
+    required.update(f"shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/{name}.kt"
+                    for name in ("RegionalForms", "RegionalFormIndex", "RegionalFrequency", "PracticeOptions"))
     relative_names = set()
     database_hash = None
     with tarfile.open(path, "r:gz") as archive:

@@ -1,0 +1,73 @@
+{
+  "version": "1.18.0",
+  "version_code": 11800,
+  "date": "2026-12-13",
+  "build_host": "Windows x64",
+  "tests": {
+    "available": true,
+    "passed": true,
+    "tests": 170,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "parse_errors": [],
+    "scope": "Shared JVM desktop tests; not Android device or Linux graphical acceptance tests",
+    "suite_count": 23
+  },
+  "tools_tests": {
+    "tests": 32,
+    "failures": 0,
+    "skipped": 0
+  },
+  "data": {
+    "dictionary": 11,
+    "verified_glyphs": 102999,
+    "verified_root_drawings": 217,
+    "regional_frequency_generator_match": true,
+    "regional_forms_generator_match": true,
+    "different_headword_pairs_checked": 33,
+    "shared_top_1000": 830
+  },
+  "windows": {
+    "zip_self_test": true,
+    "extracted_msi_self_test": true,
+    "smoke_coverage": [
+      "dictionary",
+      "AES-GCM",
+      "glyphs",
+      "themes",
+      "menu"
+    ],
+    "ui": "Isolated JVM test harness using Windows ZIP libraries. HK CJ5 J R for 古, Enter, reveal and retry 林, settings. TW light theme hint, reveal, retry 模, advance and scope dialog.",
+    "installer_install_uninstall_tested": false,
+    "authenticode_signed": false
+  },
+  "android": {
+    "lintRelease": "No issues found",
+    "zipalign": true,
+    "apksigner_v2": true,
+    "same_certificate_as_1_17_0": true,
+    "signed_release_installed_sha256_match": true,
+    "device": "API 36 x86_64 emulator",
+    "scenarios": [
+      "1.17.0 to 1.18.0 upgrade, CJ3 setting retained",
+      "320x568 dp to 568x320 dp rotation, retry and scroll reset",
+      "800x360 dp two pane",
+      "HK and TW, CJ5, three form switches and relaunch",
+      "U+4E91 and U+96F2 lookup"
+    ],
+    "physical_device_tested": false
+  },
+  "linux": {
+    "native_execution_tested": false,
+    "scope": "Cross-packaged tar and DEB. See linux-package-verification-1.18.0.json for structural checks."
+  },
+  "application_sha256": {
+    "dist/CangjiePractice-1.18.0.exe": "3781e3de36806efde51e8eb908e5ec39facf37b9401af9c0ce1be8485793b84b",
+    "dist/CangjiePractice-1.18.0.msi": "7799b7de9a9c08f5011a463e6a6bcef747e865a26b43906c02092b9b0275d4a4",
+    "dist/CangjiePractice-1.18.0-windows-x64.zip": "2010b04d508bd30f29c73c3b578434e0630bac79d8729dcd74d7592a767a40db",
+    "dist/cangjie-practice-1.18.0-linux-x64.tar.gz": "2834684d7a39a69059c4fa4280637513d651d7c79f5b51473985c0e101c3f351",
+    "dist/cangjie-practice_1.18.0_amd64.deb": "91e4600f2ee1673206085ba88c1e022141fd92bfef8acd760e4b4223e02cded5",
+    "apk/倉頡練習-1.18.0.apk": "bc6ff38aa322212979d5b1733949fd16b3eea2b6bc3c27107988c932b64d9dcd"
+  }
+}

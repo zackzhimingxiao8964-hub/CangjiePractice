@@ -37,6 +37,28 @@ class PrefsTest {
     }
 
     @Test
+    fun practiceOptionsSurviveRestartAndResetWithoutAffectingLanguage() {
+        val prefs = Prefs(store)
+        assertEquals(PracticeOptions(), prefs.practiceOptions)
+        prefs.uiLanguageTag = UiLanguage.HONG_KONG.tag
+        prefs.region = Region.TW
+        prefs.includeVariants = true
+        prefs.includeSimplified = true
+        prefs.includeHistorical = true
+        prefs.frequentSchoolOnly = false
+        prefs.scope = Scope.LESS
+        store.flushPending()
+        val restored = Prefs(FileSettingsStore(File(dir, "settings.properties")))
+        assertEquals(PracticeOptions(Region.TW, true, true, true, false), restored.practiceOptions)
+        assertEquals(UiLanguage.HONG_KONG.tag, restored.uiLanguageTag)
+        assertEquals(Scope.LESS, restored.scope)
+        restored.resetToDefaults()
+        restored.store.flushPending()
+        assertEquals(PracticeOptions(), restored.practiceOptions)
+        assertEquals(Scope.COMMON, restored.scope)
+    }
+
+    @Test
     fun newInstallFollowsSystemAndDoesNotPersistTransientChanges() {
         val prefs = Prefs(store)
         assertEquals(ThemeMode.SYSTEM, prefs.themeMode)

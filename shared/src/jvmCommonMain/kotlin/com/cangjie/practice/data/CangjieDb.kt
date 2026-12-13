@@ -94,10 +94,35 @@ class CangjieDb private constructor(private val db: Db) {
             "AND cp BETWEEN ${scope.cpFrom} AND ${scope.cpTo} " +
             "AND ${if (gen == 3) "p3" else "p5"}<>''"
 
-    /** 指定範圍內、該代有編碼的所有字（依常用度排序）。 */
-    fun pool(scope: Scope, gen: Int): IntArray =
+    private fun rawPool(scope: Scope, gen: Int): IntArray =
         db.rows("SELECT cp FROM chars WHERE ${scopeWhere(scope, gen)} ORDER BY rank") { it.int(0) }
             .toIntArray()
+
+    // Check additions too, including characters outside a legacy Big5 or school tier.
+    private fun encoded(cps: IntArray, gen: Int): IntArray {
+        val eligible = HashSet<Int>()
+        val col = if (gen == 3) "p3" else "p5"
+        cps.asList().chunked(400).forEach { part ->
+            val ids = part.joinToString(",")
+            eligible.addAll(db.rows("SELECT cp FROM chars WHERE cp IN ($ids) AND tier>0 AND $col<>''") { it.int(0) })
+        }
+        return cps.filter { eligible.remove(it) }.toIntArray()
+    }
+
+    fun pool(scope: Scope, gen: Int, options: PracticeOptions = PracticeOptions()): IntArray = when {
+        scope.regional -> encoded(options.regionalPool(scope) { rawPool(scope, gen) }, gen)
+        scope == Scope.HISTORICAL -> encoded(RegionalForms.historical.toIntArray(), gen)
+        else -> rawPool(scope, gen)
+    }
+
+    /** Dictionary browsing only reorders entries, independent of practice filters. */
+    fun browsePool(gen: Int, region: Region): IntArray {
+        val all = rawPool(Scope.ALL, gen)
+        val first = RegionalFrequency.ranked(region)
+        val ranks = first.toHashSet()
+        // Ranked characters are checked against both generations during generation and tests.
+        return first.toIntArray() + all.filterNot { it in ranks }.toIntArray()
+    }
 
     /**
      * 依倉頡碼反查。支援 * （零或多個字母）同 ? （一個字母）萬用字元。
@@ -145,10 +170,12 @@ class CangjieDb private constructor(private val db: Db) {
     }
 
     /** 範圍內隨機抽字。 */
-    fun randomFrom(scope: Scope, gen: Int, n: Int): List<Int> =
-        db.rows(
-            "SELECT cp FROM chars WHERE ${scopeWhere(scope, gen)} ORDER BY RANDOM() LIMIT ?", n
-        ) { it.int(0) }
+    fun randomFrom(scope: Scope, gen: Int, n: Int, options: PracticeOptions = PracticeOptions()): List<Int> {
+        if (scope.regional || scope == Scope.HISTORICAL) {
+            return pool(scope, gen, options).apply { shuffle() }.take(n)
+        }
+        return db.rows("SELECT cp FROM chars WHERE ${scopeWhere(scope, gen)} ORDER BY RANDOM() LIMIT ?", n) { it.int(0) }
+    }
 
     /**
      * 按常用度層（tier）隨機抽字。生存挑戰用嚟逐關加難度：
@@ -164,8 +191,9 @@ class CangjieDb private constructor(private val db: Db) {
         return pick(minTier, maxTier).ifEmpty { pick(1, 9) }
     }
 
-    fun countIn(scope: Scope, gen: Int): Int =
-        db.int("SELECT COUNT(*) FROM chars WHERE ${scopeWhere(scope, gen)}")
+    fun countIn(scope: Scope, gen: Int, options: PracticeOptions = PracticeOptions()): Int =
+        if (scope.regional || scope == Scope.HISTORICAL) pool(scope, gen, options).size
+        else db.int("SELECT COUNT(*) FROM chars WHERE ${scopeWhere(scope, gen)}")
 
     /** 三代與五代取碼不同的字。 */
     fun differingChars(limit: Int, offset: Int): List<CharInfo> = db.rows(

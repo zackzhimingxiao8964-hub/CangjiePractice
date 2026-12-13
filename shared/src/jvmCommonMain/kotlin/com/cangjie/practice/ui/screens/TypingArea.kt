@@ -40,6 +40,7 @@ import com.cangjie.practice.data.CharInfo
 import com.cangjie.practice.data.MeaningMode
 import com.cangjie.practice.data.Prefs
 import com.cangjie.practice.data.Region
+import com.cangjie.practice.data.RegionalForms
 import com.cangjie.practice.data.Word
 import com.cangjie.practice.data.chinesePreview
 import com.cangjie.practice.engine.JudgeMode
@@ -164,12 +165,13 @@ fun TypingArea(
     LaunchedEffect(session, session.serial, session.state, prefs.autoAdvance) {
         if (!prefs.autoAdvance || session.state != CodeState.Correct || session.finished) return@LaunchedEffect
         val due = session.serial
-        delay(420)
+        delay(600)
         if (session.serial == due && !session.finished && session.state == CodeState.Correct) advance()
     }
 
     ResponsiveKeyboardPane(
         scale = prefs.keyboardFactor,
+        questionKey = session.serial,
         scrollQuestion = false,
         modifier = modifier
             // 支援實體鍵盤（桌面、平板、Chromebook、接咗鍵盤嘅手機），同真實打字習慣一致
@@ -207,6 +209,7 @@ fun TypingArea(
                 haptics = prefs.haptics,
                 enabled = info != null,
                 highlight = session.nextKeys(gen),
+                lastKey = session.code.lastOrNull(),
                 keyHeight = keyHeight,
                 scale = prefs.keyboardFactor,
                 submitPending = session.awaitingSubmit(gen, mode),
@@ -251,7 +254,8 @@ private fun QuestionPane(
             else -> 0.29f
         }
     ).coerceAtLeast(32.dp)
-    val gap = (paneHeight * 0.018f).coerceIn(3.dp, 12.dp)
+    val spacious = twoPane && paneHeight >= 400.dp && maxWidth >= 320.dp && fontScale <= 1.25f
+    val gap = (paneHeight * 0.024f).coerceIn(3.dp, 16.dp)
     val pinActions = constraints.hasBoundedHeight &&
         (paneHeight >= 202.dp || (inlineFeedback && paneHeight >= 138.dp))
     val scroll = key(session.serial) { Modifier.verticalScroll(rememberScrollState()) }
@@ -262,14 +266,17 @@ private fun QuestionPane(
         return@BoxWithConstraints
     }
 
+    // The stacked keyboard owns scrolling in a very short window. Its child has no height bound.
+    val paneScroll = if (pinActions || !constraints.hasBoundedHeight) Modifier else scroll
     Column(
-        Modifier.fillMaxSize().then(if (pinActions) Modifier else scroll)
+        Modifier.fillMaxSize().then(paneScroll)
             .padding(horizontal = if (maxWidth < 360.dp) 8.dp else 16.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Column(
-            Modifier.fillMaxWidth().then(if (pinActions) Modifier.weight(1f).then(scroll) else Modifier),
+            // Reserve space for answers first. Only use the height the card actually needs.
+            Modifier.fillMaxWidth().then(if (pinActions) Modifier.weight(1f, fill = false).then(scroll) else Modifier),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -295,12 +302,18 @@ private fun QuestionPane(
                 }
             }
         } else {
-            CodeStrip(session.code, slots, session.state)
-            FeedbackRow(session, info, gen, mode, keyHints)
+            val answer = session.suggestedCode(gen)
+            val revealed = session.state == CodeState.Wrong && session.code.isEmpty()
+            CodeStrip(
+                if (revealed) answer else session.code, slots, session.state,
+                spacious = spacious, showLetters = prefs.showKeyLetters,
+                answer = if (session.state == CodeState.Wrong) answer else null
+            )
+            FeedbackRow(session, info, gen, mode, keyHints, spacious = spacious)
         }
         Row(
-            Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(top = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            Modifier.widthIn(max = 492.dp).fillMaxWidth().padding(top = if (spacious) 6.dp else 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (spacious) 10.dp else 6.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
             val typing = session.state == CodeState.Typing
@@ -310,7 +323,7 @@ private fun QuestionPane(
                 PracticeAction(
                     if (session.hintLevel == 0 || shortLabels) "提示" else "再提示",
                     Icons.Default.Lightbulb, CommandKey.SLASH.label, showIcons, keyHints, width,
-                    enabled = session.hintLevel < 4
+                    enabled = session.hintLevel < 4, primary = true
                 ) { session.hint() }
                 PracticeAction(
                     if (shortLabels) "答案" else tr("睇答案", "查看答案"),
@@ -345,7 +358,14 @@ private fun PracticeAction(
 ) {
     Button(
         onClick = onClick, modifier = modifier.noFocus().heightIn(min = 44.dp), enabled = enabled,
-        colors = if (primary) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
+        colors = when {
+            primary -> ButtonDefaults.buttonColors()
+            icon == Icons.Default.Visibility -> ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+            )
+            else -> ButtonDefaults.filledTonalButtonColors()
+        },
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
     ) {
         if (showIcon) {
@@ -390,13 +410,13 @@ private fun QuestionCard(
     val accent = when (session.state) {
         CodeState.Correct -> cs.primary
         CodeState.Wrong -> cs.error
-        else -> cs.outlineVariant
+        else -> lerp(cs.outlineVariant, cs.primary, 0.52f)
     }
     val cardColor by animateColorAsState(
         when (session.state) {
             CodeState.Correct -> lerp(cs.surfaceContainerHighest, cs.primaryContainer, 0.45f)
             CodeState.Wrong -> lerp(cs.surfaceContainerHighest, cs.errorContainer, 0.45f)
-            else -> cs.surfaceContainerLow
+            else -> lerp(cs.surfaceContainerLow, cs.primaryContainer, 0.36f)
         },
         motion.defaultEffectsSpec(),
         label = "cardColor"
@@ -412,7 +432,7 @@ private fun QuestionCard(
                 .border(if (session.state == CodeState.Typing) 1.dp else 2.dp, borderColor, shape)
                 .drawWithCache {
                     val dashes = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))
-                    val guide = cs.primary.copy(alpha = 0.18f)
+                    val guide = cs.primary.copy(alpha = 0.29f)
                     onDrawBehind {
                         drawLine(guide, Offset(center.x, 0f), Offset(center.x, size.height), pathEffect = dashes)
                         drawLine(guide, Offset(0f, center.y), Offset(size.width, center.y), pathEffect = dashes)
@@ -438,24 +458,23 @@ private fun QuestionCard(
             // 讀音提示。推返嚟嘅音（字典冇收）加個「?」，唔好當係字典音咁信
             if (prefs.showReadingHint && info.jyutping.isNotEmpty()) {
                 MetaPill("粵 " + info.jyutping.split(' ').first() +
-                    if (info.jyutpingSource.isInferred) "?" else "")
+                    if (info.jyutpingSource.isInferred) "?" else "", cs.primaryContainer, cs.onPrimaryContainer)
             }
             if (prefs.showReadingHint && info.pinyin.isNotEmpty()) {
                 MetaPill("普 " + info.pinyin.split(' ').first() +
-                    if (info.pinyinSource.isInferred) "?" else "")
+                    if (info.pinyinSource.isInferred) "?" else "", cs.tertiaryContainer, cs.onTertiaryContainer)
             }
             if (prefs.showBopomofoHint && info.bopomofo.isNotEmpty()) {
                 // 台灣審定音同大陸普通話唔同嗰啲，注音跟台灣音，同上面個「普」唔一樣，標返「台」
                 MetaPill("注 " + info.bopomofo.split(' ').first() +
                     (if (info.pinyinSource.isInferred) "?" else "") +
-                    if (info.taiwanDiffers) "（台）" else "")
+                    if (info.taiwanDiffers) "（台）" else "", cs.secondaryContainer, cs.onSecondaryContainer)
             }
             if (info.strokes > 0) MetaPill("${info.strokes} 畫")
             MetaPill(info.unicodeLabel)
-            // 呢個字喺揀咗嗰個地區唔係標準寫法（香港寫「衞」、台灣寫「衛」）
-            info.otherForm(prefs.region)?.let { std ->
+            RegionalForms.hint(info.cp, prefs.region)?.let { hint ->
                 MetaPill(
-                    tr("${prefs.region.label}寫「$std」", "${prefs.region.label}標準字形「$std」"),
+                    hint,
                     MaterialTheme.colorScheme.tertiaryContainer,
                     MaterialTheme.colorScheme.onTertiaryContainer
                 )
@@ -500,13 +519,15 @@ private fun FeedbackRow(
     gen: Int,
     mode: JudgeMode,
     keyHints: Boolean,
-    compactFeedback: Boolean = false
+    compactFeedback: Boolean = false,
+    spacious: Boolean = false
 ) {
     val cs = MaterialTheme.colorScheme
     val ans = session.suggestedCode(gen)
     val main = when {
         session.state == CodeState.Correct -> "✓ 正確"
-        session.state == CodeState.Wrong -> "✗  ${Cangjie.toRadicals(ans)}  ${ans.uppercase()}"
+        session.state == CodeState.Wrong && session.code.isEmpty() && spacious -> "答案"
+        session.state == CodeState.Wrong -> "答案  ${Cangjie.toRadicals(ans)}  ${ans.uppercase()}"
         session.awaitingSubmit(gen, mode) -> when {
             mode != JudgeMode.LENIENT && compactFeedback -> tr("✓ 交短碼\n或繼續打", "✓ 送出短碼\n或繼續輸入")
             mode != JudgeMode.LENIENT -> tr("✓ 確認短碼，或繼續打長碼", "✓ 確認短碼，或繼續輸入長碼")
@@ -528,12 +549,13 @@ private fun FeedbackRow(
     }
     val scroll = key(session.serial, session.state, session.hintLevel) { rememberScrollState() }
     Column(
-        Modifier.fillMaxWidth().heightIn(min = if (compactFeedback) 42.dp else 24.dp, max = 64.dp)
+        Modifier.fillMaxWidth().heightIn(min = if (spacious) 52.dp else if (compactFeedback) 42.dp else 24.dp, max = 64.dp)
             .verticalScroll(scroll).semantics { liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
     ) {
         if (main.isNotEmpty()) Text(
-            main, style = MaterialTheme.typography.labelLarge, color = color, textAlign = TextAlign.Center
+            main, style = if (spacious) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelLarge,
+            color = color, textAlign = TextAlign.Center
         )
         if (session.state == CodeState.Wrong) {
             val alt = info.codes(gen).filterNot { it == ans }

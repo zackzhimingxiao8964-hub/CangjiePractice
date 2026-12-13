@@ -247,7 +247,8 @@ def add_support_files(archive: tarfile.TarFile, prefix: str, root: Path, version
         for path in sorted(source.rglob("*")):
             if path.is_file():
                 add_file(archive, f"{prefix}/share/{base}/{path.relative_to(source).as_posix()}", path)
-    for name in ("AuxGlyphs.kt", "CangjieRadicals.kt"):
+    for name in ("AuxGlyphs.kt", "CangjieRadicals.kt", "RegionalFrequency.kt", "RegionalForms.kt",
+                 "RegionalFormIndex.kt", "PracticeOptions.kt"):
         relative = f"shared/src/jvmCommonMain/kotlin/com/cangjie/practice/data/{name}"
         add_file(archive, f"{prefix}/share/sources/{relative}", root / relative)
     for name in ("blocks.py", "bopomofo.py", "build_db.py", "build_split.py", "commercial_data.py",
@@ -255,10 +256,11 @@ def add_support_files(archive: tarfile.TarFile, prefix: str, root: Path, version
                  "code_tables.py", "cangjie_aliases.py", "audit_dictionary.py",
                  "rebuild_dictionary.py", "patch_meanings.py", "patch_lexicon.py",
                  "requirements-dictionary.txt", "verify_readings.py", "compare_dictionaries.py",
-                 "audit_radicals.py", "audit_fonts.py", "requirements-font-audit.txt"):
+                 "audit_radicals.py", "audit_fonts.py", "requirements-font-audit.txt",
+                 "regional_forms.py", "regional_frequency.py"):
         add_file(archive, f"{prefix}/share/sources/tools/{name}", root / "tools" / name)
     for name in ("COMMERCIAL-READINESS.md", "commercial-data-audit.json", "DICTIONARY.md", "dictionary-rebuild.json",
-                 f"radicals-{version}.json", f"font-audit-{version}.json"):
+                 f"radicals-{version}.json", f"font-audit-{version}.json", "REGIONAL-FORMS.md", "REGIONAL-FREQUENCY.md"):
         add_file(archive, f"{prefix}/share/docs/{name}", root / "docs" / name)
 
 

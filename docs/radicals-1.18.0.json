@@ -1,0 +1,27 @@
+{
+  "third": {
+    "groups": 99,
+    "vectors": 215
+  },
+  "fifth": {
+    "groups": 101,
+    "vectors": 217,
+    "added": {
+      "e9": "Cjr5m-e1",
+      "s11": "Cjr5m-s1"
+    }
+  },
+  "distinct_nonempty_in_bounds": 217,
+  "description_references_resolved": 61,
+  "data_sha256": "fd76eb952aa71975a51ee182bdcf36ea89cf11478c767da49b30fe2f30c8536a",
+  "grouping_sha256": "95163f7838ae9510091286d4e0e495fea863e0b8af2cc1d083004475961e708d",
+  "wikibooks": "https://zh.wikibooks.org/zh-hant/倉頡輸入法/輔助字形",
+  "wikibooks_group_order_checked": true,
+  "wikibooks_reference": null,
+  "commons_revision_hashes_checked": 0,
+  "source_methods": null,
+  "commons": "https://commons.wikimedia.org/wiki/File:",
+  "commons_matches": 217,
+  "unchecked": [],
+  "note": "Checks shape grouping and vector geometry, not an expert review of every written example."
+}

@@ -43,14 +43,14 @@ fun palettesOf(seed: Color, style: PaletteStyle): Palettes {
         // 紙感：中性色唔跟主色，係固定嗰隻暖紙色（HCT 色相 117、彩度 4，
         // 即係原本 #F7F4EC 嗰種米白）；第三色轉去主色對面，玉青就配返朱紅。
         PaletteStyle.PAPER -> Palettes(
-            tp(h, 36.0), tp(h, 14.0), tp(h + 200, 44.0),
+            tp(h, 51.0), tp(h + 25, 25.0), tp(h + 205, 62.0),
             TonalPalette(117.0, 4.0), TonalPalette(130.0, 7.0)
         )
         PaletteStyle.TONAL_SPOT -> Palettes(
             tp(h, 36.0), tp(h, 16.0), tp(h + 60, 24.0), tp(h, 6.0), tp(h, 8.0)
         )
         PaletteStyle.VIBRANT -> Palettes(
-            tp(h, 130.0), tp(h + 15, 24.0), tp(h + 45, 32.0), tp(h, 10.0), tp(h, 12.0)
+            tp(h, 90.0), tp(h + 32, 42.0), tp(h + 150, 56.0), tp(h, 10.0), tp(h, 16.0)
         )
         PaletteStyle.EXPRESSIVE -> Palettes(
             tp(h + 240, 40.0), tp(h + 70, 24.0), tp(h + 140, 32.0), tp(h + 15, 8.0), tp(h + 15, 12.0)
@@ -59,7 +59,7 @@ fun palettesOf(seed: Color, style: PaletteStyle): Palettes {
             tp(h, 12.0), tp(h, 8.0), tp(h, 16.0), tp(h, 2.0), tp(h, 2.0)
         )
         PaletteStyle.FIDELITY -> Palettes(
-            tp(h, c), tp(h, max(c - 32.0, c * 0.5)), tp(h + 60, c * 0.6 + 8.0),
+            tp(h, c), tp(h + 26, max(c - 32.0, c * 0.6)), tp(h + 138, c * 0.65 + 12.0),
             tp(h, c / 8.0), tp(h, c / 8.0 + 4.0)
         )
         PaletteStyle.MONOCHROME -> Palettes(

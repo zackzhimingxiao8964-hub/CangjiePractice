@@ -112,7 +112,8 @@ fun TimeAttackScreen(vm: AppViewModel, onBack: () -> Unit, modifier: Modifier = 
     val session = vm.challenge
     val gen = prefs.generation
     val scope = prefs.scope
-    val configKey = "$gen/${scope.name}"
+    val options = prefs.practiceOptions
+    val configKey = "$gen/${scope.name}/$options"
     val cscope = rememberCoroutineScope()
 
     var duration by rememberSaveable { mutableIntStateOf(60) }
@@ -173,10 +174,10 @@ fun TimeAttackScreen(vm: AppViewModel, onBack: () -> Unit, modifier: Modifier = 
         cscope.launch {
             try {
                 val loaded = withContext(Dispatchers.IO) {
-                    val cps = vm.db.randomFrom(scope, gen, 120)
+                    val cps = vm.db.randomFrom(scope, gen, 120, options)
                     cps to vm.db.infos(cps.distinct())
                 }
-                if (prefs.generation != gen || prefs.scope != scope) return@launch
+                if (prefs.generation != gen || prefs.scope != scope || prefs.practiceOptions != options) return@launch
                 if (loaded.first.isEmpty()) {
                     empty = true
                     return@launch
@@ -195,7 +196,7 @@ fun TimeAttackScreen(vm: AppViewModel, onBack: () -> Unit, modifier: Modifier = 
     Column(modifier.fillMaxSize()) {
         if (running) {
             SessionBar(
-                left = prefs.scope.label,
+                left = scope.title(options.region),
                 middle = "$remaining 秒",
                 right = "${session.charsPerMinute()} 字／分",
                 progress = 1f - remaining.toFloat() / duration
@@ -235,12 +236,12 @@ fun TimeAttackScreen(vm: AppViewModel, onBack: () -> Unit, modifier: Modifier = 
                         cscope.launch {
                             try {
                                 val more = withContext(Dispatchers.IO) {
-                                    val cps = vm.db.randomFrom(scope, gen, 120)
+                                    val cps = vm.db.randomFrom(scope, gen, 120, options)
                                     cps to vm.db.infos(cps.distinct())
                                 }
                                 // 補題可能喺夠鐘或者下一局開咗之後先返嚟。
                                 if (done || endsAt != roundEnd || System.currentTimeMillis() >= roundEnd ||
-                                    prefs.generation != gen || prefs.scope != scope
+                                    prefs.generation != gen || prefs.scope != scope || prefs.practiceOptions != options
                                 ) return@launch
                                 session.append(more.first, more.second)
                                 session.next()

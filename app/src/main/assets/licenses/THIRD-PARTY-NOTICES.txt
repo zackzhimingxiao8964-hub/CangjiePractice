@@ -95,6 +95,17 @@ This separately published public-domain corpus frequency table is used only
 for ranking. The words.hk non-commercial dictionary export is not included
 in the sanitized release database.
 
+Regional exercise lists, version 1.18.0
+Hong Kong rankings use the public-domain words.hk frequency table above.
+Taiwan rankings use 國家教育研究院《臺灣華語文語料庫》通用詞頻表 (2025),
+published under CC BY at https://coct.naer.edu.tw/page.jsp?ID=41 .
+We aggregated written and spoken per-million word rates at character level,
+then selected exercise ranges and compared them with the Ministry of Education
+primary survey at https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/PRIMARY/shrest2-1.htm .
+These practice lists were compiled for this application. The source kit
+documents the method, limitations and credit in docs/REGIONAL-FREQUENCY.md.
+Regional notes and historical examples are described in docs/REGIONAL-FORMS.md.
+
 Cangjie6, 217 auxiliary shapes (Cjrm and Cjr5m), Wikimedia Commons, CC0 1.0.
 https://creativecommons.org/publicdomain/zero/1.0/
 Original SVG path data are embedded in AuxGlyphs.kt. See the source archive

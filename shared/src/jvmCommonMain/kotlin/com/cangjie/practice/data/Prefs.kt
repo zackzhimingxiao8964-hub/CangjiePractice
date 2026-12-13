@@ -126,6 +126,13 @@ class Prefs(internal val sp: SettingsStore = settingsStore()) {
 
     /** 字義同異體字跟邊度嘅標準，見 [Region]。預設香港。 */
     var regionOrdinal: Int by Pref("region", Region.HK.ordinal)
+    var includeVariants: Boolean by Pref("includeVariants", false)
+    var includeSimplified: Boolean by Pref("includeSimplified", false)
+    var includeHistorical: Boolean by Pref("includeHistorical", false)
+    var frequentSchoolOnly: Boolean by Pref("frequentSchoolOnly", true)
+
+    val practiceOptions: PracticeOptions
+        get() = PracticeOptions(region, includeVariants, includeSimplified, includeHistorical, frequentSchoolOnly)
 
     /** 出題卡下面順手出兩個常用詞語（連英文）。 */
     var showWordHint: Boolean by Pref("wordHint", false)
@@ -141,7 +148,7 @@ class Prefs(internal val sp: SettingsStore = settingsStore()) {
     var autoAdvance: Boolean by Pref("autoAdvance", true)
     var haptics: Boolean by Pref("haptics", true)
     var sessionSize: Int by Pref("sessionSize", 20)
-    var charSize: Int by Pref("charSize", 120)
+    var charSize: Int by Pref("charSize", 152)
     var dailyGoal: Int by Pref("dailyGoal", 50)
     var showDiffBadge: Boolean by Pref("diffBadge", true)
     /** 每組練習頭嗰幾題，安排返之前答錯、到期要重溫嘅字。 */

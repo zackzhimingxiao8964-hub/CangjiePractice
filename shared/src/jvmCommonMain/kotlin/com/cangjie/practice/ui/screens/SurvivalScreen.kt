@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cangjie.practice.AppViewModel
+import com.cangjie.practice.data.Scope
 import com.cangjie.practice.engine.SurvivalGame
 import com.cangjie.practice.ui.CenteredPane
 import com.cangjie.practice.engine.CodeState
@@ -55,7 +56,8 @@ fun SurvivalScreen(vm: AppViewModel, onBack: () -> Unit, modifier: Modifier = Mo
 
     val game = vm.survivalGame
     // 轉方向係同一個 navigation entry；退出返回玩法選單再入就由頭開局。
-    var startedInEntry by rememberSaveable(gen) { mutableStateOf(false) }
+    val options = prefs.practiceOptions
+    var startedInEntry by rememberSaveable(gen, options) { mutableStateOf(false) }
     val phase = when {
         !startedInEntry || game.generation != gen -> Phase.Intro
         game.over -> Phase.Over
@@ -70,12 +72,21 @@ fun SurvivalScreen(vm: AppViewModel, onBack: () -> Unit, modifier: Modifier = Mo
 
     LaunchedEffect(phase, game.loadingQuestions) {
         if (phase != Phase.Playing || !game.loadingQuestions) return@LaunchedEffect
-        val band = SurvivalGame.tierBand(game.level)
+        val level = game.level
+        val band = SurvivalGame.tierBand(level)
+        val pool = when (level) {
+            1 -> Scope.SCHOOL_DAILY
+            2 -> Scope.COMMON
+            3 -> Scope.COMMON2
+            4 -> Scope.LESS
+            else -> null
+        }
         val loaded = withContext(Dispatchers.IO) {
-            val cps = vm.db.randomTier(gen, band.first, band.last, BATCH)
+            val cps = if (pool == null) vm.db.randomTier(gen, band.first, band.last, BATCH)
+                else vm.db.randomFrom(pool, gen, BATCH, options)
             cps to vm.db.infos(cps.distinct())
         }
-        if (prefs.generation != gen) return@LaunchedEffect
+        if (prefs.generation != gen || prefs.practiceOptions != options) return@LaunchedEffect
         session.load(loaded.first, loaded.second)
         game.questionsLoaded()
     }
@@ -262,10 +273,12 @@ private fun SurvivalHud(game: SurvivalGame) {
 
 @Composable
 private fun survivalLevelName(level: Int): String = when (level) {
-    1, 2 -> tr("小學字", "小學常用字")
-    3, 4 -> tr("高小字", "小學高年級用字")
-    5, 6 -> "常用字"
-    7, 8 -> "次常用字"
+    1 -> tr("小學常用字", "國小常用字")
+    2 -> "日常常用字"
+    3 -> "次常用字"
+    4 -> "較少用字"
+    5, 6 -> "Big5 字集"
+    7, 8 -> "進階字集"
     9, 10 -> "基本區"
     11 -> tr("擴展 A 區", "擴充 A 區")
     else -> "罕用字"

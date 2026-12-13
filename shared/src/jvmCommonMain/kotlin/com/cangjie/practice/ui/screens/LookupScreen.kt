@@ -38,7 +38,8 @@ import com.cangjie.practice.data.CharSplit
 import com.cangjie.practice.data.LookupMatch
 import com.cangjie.practice.data.ReadingSource
 import com.cangjie.practice.ui.tr
-import com.cangjie.practice.data.Scope
+import com.cangjie.practice.data.RegionalForms
+import com.cangjie.practice.data.RegionalFrequency
 import com.cangjie.practice.data.Region
 import com.cangjie.practice.data.Word
 import com.cangjie.practice.data.chinesePreview
@@ -142,14 +143,15 @@ fun LookupScreen(vm: AppViewModel, onOpen: (Int) -> Unit, modifier: Modifier = M
 private const val BROWSE_PAGE = 40
 
 /**
- * 未打嘢嗰陣：按常用度列出全部有碼嘅字（由小學用字開始），碌到底再攞多一版。
+ * 未輸入時按地區首三千字排序，接着列出字庫其餘字。
  * 以前「拆碼表 → 逐字拆解」先有呢個清單；拆解併咗入字卡之後，搬咗嚟字典度。
  */
 @Composable
 private fun BrowseList(vm: AppViewModel, gen: Int, onOpen: (Int) -> Unit) {
     // null = 查緊。唔好用空陣列做初始值，唔係會閃一下「冇字」
-    val pool by produceState<IntArray?>(null, gen) {
-        value = withContext(Dispatchers.IO) { vm.db.pool(Scope.ALL, gen) }
+    val region = vm.prefs.region
+    val pool by produceState<IntArray?>(null, gen, region) {
+        value = withContext(Dispatchers.IO) { vm.db.browsePool(gen, region) }
     }
     var rows by remember(pool) { mutableStateOf<List<CharInfo>>(emptyList()) }
     var want by remember(pool) { mutableIntStateOf(BROWSE_PAGE) }
@@ -432,17 +434,28 @@ private fun DetailHeader(title: String, source: String = "") {
  */
 @Composable
 private fun StandardsBlock(info: CharInfo, region: Region) {
-    if (info.hkForm == 0 && info.twForm == 0) return
-    DetailHeader("字形標準", "香港《常用字字形表》・台灣教育部")
-    val rows = listOf(Region.HK to info.hkForm, Region.TW to info.twForm).sortedBy { it.first != region }
-    rows.forEach { (r, f) ->
-        val text = when {
-            f == 0 -> if (r == Region.HK) tr("字形表冇收錄", "字形表未收錄") else tr("教育部辭典冇收錄", "教育部辭典未收錄")
-            f == info.cp -> if (r == Region.HK) "標準寫法" else "正字"
-            else -> tr("標準寫法係「${String(Character.toChars(f))}」", "標準字形為「${String(Character.toChars(f))}」")
+    val regions = Region.entries.sortedBy { it != region }
+    val ranks = regions.map { r -> r to RegionalFrequency.rank(r, info.cp) }
+    if (ranks.any { it.second != null }) {
+        DetailHeader("日常字頻", "練習選字排名 · 各地語料分開計算")
+        ranks.forEach { (r, rank) ->
+            val label = when {
+                rank == null -> "未列入首 3,000 字"
+                rank <= 1000 -> "常用 · 第 $rank 位"
+                rank <= 2000 -> "次常用 · 第 $rank 位"
+                else -> "較少用 · 第 $rank 位"
+            }
+            InfoLine(r.label, label)
         }
-        InfoLine(r.label, text)
     }
+    val notes = regions.mapNotNull { r -> RegionalForms.regionNote(info, r)?.let { r.label to it } }
+    val script = RegionalForms.scriptNote(info.cp)
+    val history = RegionalForms.historyNote(info.cp)
+    if (notes.isEmpty() && script == null && history == null) return
+    DetailHeader("字形與用法", "字表、辭典及 Unihan 對照")
+    notes.forEach { (label, note) -> InfoLine(label, note) }
+    script?.let { InfoLine("繁簡", it) }
+    history?.let { InfoLine("古今", it) }
 }
 
 /** 粵典（香港粵語）釋義：每個讀音、詞性一段，逐個義項連英文同例句。 */
@@ -511,8 +524,7 @@ private fun MoeBlock(info: CharInfo) {
     if (std.isNotEmpty() && target != null) {
         Spacer(Modifier.height(8.dp))
         Text(
-            if (own.isEmpty()) tr("教育部冇收呢個字。以下係「$target」嘅釋義。", "教育部未收錄此字。以下為「$target」的釋義。")
-            else tr("以下係「$target」嘅釋義。", "以下為「$target」的釋義。"),
+            tr("以下係「$target」嘅釋義。", "以下為「$target」的釋義。"),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary
         )
@@ -682,7 +694,7 @@ private fun InfoLine(
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(value, style = MaterialTheme.typography.bodyMedium)
+                  HanText(value, style = MaterialTheme.typography.bodyMedium)
                 // 字典冇收音、要靠異體字或者聲旁推返嚟嗰啲，一定要標返出嚟
                 if (source.isInferred) {
                     Spacer(Modifier.width(6.dp))

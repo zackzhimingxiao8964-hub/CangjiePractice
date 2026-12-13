@@ -3,6 +3,9 @@ package com.cangjie.practice.desktop
 import com.cangjie.practice.AppInfo
 import com.cangjie.practice.data.Backup
 import com.cangjie.practice.data.Scope
+import com.cangjie.practice.data.PracticeOptions
+import com.cangjie.practice.data.Region
+import com.cangjie.practice.data.RegionalForms
 import com.cangjie.practice.data.Prefs
 import com.cangjie.practice.platform.openBundledAsset
 import com.cangjie.practice.ui.theme.ThemePreset
@@ -62,6 +65,11 @@ internal object ReleaseSmokeCheck {
         check(meta["version"] == AppInfo.DICTIONARY_VERSION) { "Unexpected dictionary version" }
         for (gen in listOf(3, 5)) {
             check(db.countIn(Scope.ALL, gen) == 102999)
+            check('喺'.code in db.pool(Scope.COMMON, gen, PracticeOptions(Region.HK)))
+            check('妳'.code in db.pool(Scope.COMMON, gen, PracticeOptions(Region.TW)))
+            check('抹'.code !in db.pool(Scope.P12, gen))
+            check('学'.code in db.pool(Scope.COMMON, gen, PracticeOptions(includeSimplified = true)))
+            check(RegionalForms.historyNote('雲'.code)?.contains("人云亦云") == true)
             check(db.info(0x2B81E)?.primary(gen) == "ano")
             check(db.info(0x33479)?.codes(gen)?.isNotEmpty() == true)
         }

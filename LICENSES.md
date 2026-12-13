@@ -10,6 +10,8 @@ Third-party material retains its own license; it is not relicensed by this notic
 | --- | --- |
 | Cangjie 3 Plus / Cangjie 5 tables | MIT |
 | Unicode/Unihan | Unicode License v3 |
+| [words.hk corpus frequencies](https://words.hk/faiman/analysis/existingwordcount/) | Public domain. Used for the HK practice ranking. |
+| [國家教育研究院《臺灣華語文語料庫》通用詞頻表](https://coct.naer.edu.tw/page.jsp?ID=41) | CC BY as identified by the publisher. Written and spoken frequencies transformed into character rankings. Selection and modification details in [the methodology](docs/REGIONAL-FREQUENCY.md). |
 | CC-CEDICT words/definitions | CC BY-SA 4.0 |
 | CC-Canto readings | CC BY-SA 3.0 |
 | Ministry of Education definitions | CC BY-ND 3.0 TW; original text preserved |

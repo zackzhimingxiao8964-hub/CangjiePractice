@@ -43,9 +43,12 @@ object Cangjie {
     const val MAX_CODE_LEN = 6
 }
 
-/** 練習範圍點分組：按常用程度，定係按 Unicode 區塊逐個區練。 */
+/** Keep corpus frequency, school references and encodings separate. */
 enum class ScopeGroup(val title: String) {
-    LEVEL("按常用程度"),
+    DAILY("日常用字"),
+    SCHOOL("小學參考"),
+    FORMS("字形專練"),
+    LEVEL("按字集"),
     BLOCK("按 Unicode 區塊")
 }
 
@@ -64,20 +67,25 @@ enum class Scope(
     val maxTier: Int,
     val blockId: String = ""
 ) {
-    P12("香港小一至小二", "", 1, 1),
-    P34("香港小三至小四", "", 2, 2),
-    P56("香港小五至小六", "", 3, 3),
-    PRIMARY("香港小學用字", "", 1, 3),
-    COMMON("常用字", "小學用字 + Big5 常用字區", 1, 4),
-    COMMON2("常用 + 次常用", "Big5 全部一萬三千餘字", 1, 5),
+    COMMON("日常常用字", "當地語料排名 1–1,000", 1, 9),
+    COMMON2("次常用字", "當地語料排名 1,001–2,000", 1, 9),
+    LESS("較少用字", "當地語料排名 2,001–3,000", 1, 9),
+    SCHOOL_DAILY("小學常用字", "小學參考字與日常首千字的交集", 1, 3),
+    P12("小一至小二", "", 1, 1),
+    P34("小三至小四", "", 2, 2),
+    P56("小五至小六", "", 3, 3),
+    PRIMARY("小學參考全表", "所有參考級別", 1, 3),
+    HISTORICAL("古已有之的字形", "如「云、后、网」等，字典附用法說明", 1, 9),
+    BIG5_FIRST("香港小學參考字與 Big5 第一字區", "舊版「常用字」範圍", 1, 4),
+    BIG5("香港小學參考字與 Big5 全集", "舊版「常用 + 次常用」範圍", 1, 5),
     HKSCS("加香港增補字", "再加 HKSCS 及國際核心字集", 1, 6),
     URO("基本區全部", "CJK 統一漢字 U+4E00–U+9FFF", 1, 7),
     BMP("基本平面全部", "再加擴展 A 區與相容漢字", 1, 8),
     ALL("全部 Unicode 漢字", "連擴展 B 至 J 區，逾十萬字", 1, 9),
-    RARE("只練罕用字", "擴展 B 區以上", 9, 9),
+    RARE("高階擴展字", "舊版罕用字範圍", 9, 9),
 
     // 逐個 Unicode 區塊。順序照碼位排。
-    B_URO("基本區", "最常用嘅兩萬個字", 1, 9, "URO"),
+    B_URO("基本區", "CJK 統一漢字", 1, 9, "URO"),
     B_EXT_A("擴展 A 區", "1999 年加入，多數係古籍用字", 1, 9, "ExtA"),
     B_EXT_B("擴展 B 區", "2001 年加入，全部區入面最大", 1, 9, "ExtB"),
     B_EXT_C("擴展 C 區", "2009 年加入", 1, 9, "ExtC"),
@@ -93,7 +101,45 @@ enum class Scope(
 
     val block: UnicodeBlocks.Block? get() = if (blockId.isEmpty()) null else UnicodeBlocks.byId(blockId)
 
-    val group: ScopeGroup get() = if (blockId.isEmpty()) ScopeGroup.LEVEL else ScopeGroup.BLOCK
+    val group: ScopeGroup get() = when (this) {
+        COMMON, COMMON2, LESS -> ScopeGroup.DAILY
+        P12, P34, P56, PRIMARY, SCHOOL_DAILY -> ScopeGroup.SCHOOL
+        HISTORICAL -> ScopeGroup.FORMS
+        else -> if (blockId.isEmpty()) ScopeGroup.LEVEL else ScopeGroup.BLOCK
+    }
+
+    val regional get() = group == ScopeGroup.DAILY || group == ScopeGroup.SCHOOL
+
+    fun title(region: Region): String {
+        if (!regional) return label
+        if (region == Region.HK) return "香港$label"
+        return "台灣" + when (this) {
+            P12 -> "國小低年級"
+            P34 -> "國小中年級"
+            P56 -> "國小高年級"
+            SCHOOL_DAILY -> "國小常用字"
+            PRIMARY -> "國小參考全表"
+            else -> label
+        }
+    }
+
+    fun schoolRankLimit(filter: Boolean): Int? = when {
+        this == SCHOOL_DAILY -> 1000
+        !filter -> null
+        this == P12 -> 1000
+        this == P34 -> 2000
+        this == P56 -> 3000
+        else -> null
+    }
+
+    fun description(options: PracticeOptions): String = when (group) {
+        ScopeGroup.SCHOOL -> when (this) {
+            SCHOOL_DAILY -> "全部年級與日常首千字的交集"
+            PRIMARY -> "全部年級，不限字頻"
+            else -> schoolRankLimit(options.frequentSchoolOnly)?.let { "限日常前 $it 字" } ?: "不限字頻"
+        }
+        else -> detail
+    }
 
     /** 取字嘅碼位範圍；非區塊範圍就係成個 Unicode。 */
     val cpFrom: Int get() = block?.first ?: 0
@@ -101,17 +147,6 @@ enum class Scope(
 
     /** 選單第二行嘅字。區塊範圍順手講埋佢個碼位範圍。 */
     val detail: String get() = block?.range ?: desc
-
-    /**
-     * 呢個字啱唔啱呢個範圍。條件同 [CangjieDb] 取字嗰個 WHERE 一模一樣：
-     * tier 由 1 起（tier 0 唔係漢字），區塊範圍再加碼位限制。
-     *
-     * 錯字簿唔記得隻字當初喺邊個範圍答錯，所以攞返出嚟重溫之前要用呢個篩一次，
-     * 唔係揀咗「只練罕用字」都會撞返啲常用字出嚟。
-     */
-    fun contains(info: CharInfo): Boolean =
-        info.tier >= minTier.coerceAtLeast(1) && info.tier <= maxTier &&
-            info.cp >= cpFrom && info.cp <= cpTo
 
     companion object {
         val DEFAULT = COMMON

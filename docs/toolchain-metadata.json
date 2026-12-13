@@ -1,9 +1,37 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
+  "gradle": {
+    "source": "https://services.gradle.org/versions/current",
+    "version": "9.9.4",
+    "checksum": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "wrapperChecksum": "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+    "buildTime": "20261210133158+0000"
+  },
+  "temurin": {
+    "source": "https://api.github.com/repos/adoptium/temurin27-binaries/releases/latest",
+    "release": "jdk-27.0.1.1+4",
+    "published": "2026-11-18T10:08:11Z"
+  },
+  "android": {
+    "source": "android sdk list --all",
+    "cli": "1.1.17205650",
+    "platform": "37.2",
+    "revision": 2,
+    "platform_tools": "37.0.3",
+    "build_tools": "37.0.0",
+    "emulator": "37.3.10",
+    "cmdline_tools": "24.0.0",
+    "preview_platform": "38.0-beta1",
+    "preview_build_tools": "38.0.0-rc1"
+  },
   "repositories": [
     {
       "name": "Kotlin",
+      "module": "org.jetbrains.kotlin:kotlin-gradle-plugin",
       "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml",
+      "configuration": "buildEnvironment",
+      "versionRef": "kotlin",
+      "selected": "2.5.0",
       "latest": "2.5.0",
       "stable": "2.5.0",
       "updated": "20261202085914",
@@ -16,8 +44,30 @@
       ]
     },
     {
+      "name": "compose-compiler-gradle-plugin",
+      "module": "org.jetbrains.kotlin:compose-compiler-gradle-plugin",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/maven-metadata.xml",
+      "configuration": "buildEnvironment",
+      "versionRef": "kotlin",
+      "selected": "2.5.0",
+      "latest": "2.5.0",
+      "stable": "2.5.0",
+      "updated": "20261202085906",
+      "versions": [
+        "2.5.0-Beta1",
+        "2.5.0-Beta2",
+        "2.5.0-RC",
+        "2.5.0-RC2",
+        "2.5.0"
+      ]
+    },
+    {
       "name": "Compose",
+      "module": "org.jetbrains.compose:compose-gradle-plugin",
       "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/compose-gradle-plugin/maven-metadata.xml",
+      "configuration": "buildEnvironment",
+      "versionRef": "composeMultiplatform",
+      "selected": "1.13.0",
       "latest": "1.13.0",
       "stable": "1.13.0",
       "updated": "20261201125619",
@@ -30,8 +80,245 @@
       ]
     },
     {
+      "name": "AGP",
+      "module": "com.android.tools.build:gradle",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml",
+      "configuration": "buildEnvironment",
+      "versionRef": "agp",
+      "selected": "9.5.3",
+      "latest": "9.6.0-alpha09",
+      "stable": "9.5.3",
+      "updated": "20261211052526",
+      "versions": [
+        "9.6.0-alpha05",
+        "9.6.0-alpha06",
+        "9.6.0-alpha07",
+        "9.6.0-alpha08",
+        "9.6.0-alpha09"
+      ]
+    },
+    {
+      "name": "Skiko",
+      "module": "org.jetbrains.skiko:skiko-awt",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-awt/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "skiko",
+      "selected": "0.156.1",
+      "latest": "0.156.1",
+      "stable": "0.156.1",
+      "updated": "20261104123333",
+      "versions": [
+        "0.150.2",
+        "0.152.0-alpha02",
+        "0.153.0",
+        "0.156.0",
+        "0.156.1"
+      ]
+    },
+    {
+      "name": "skiko-awt-runtime-linux-x64",
+      "module": "org.jetbrains.skiko:skiko-awt-runtime-linux-x64",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-x64/maven-metadata.xml",
+      "configuration": "desktop:linuxNativeRuntime",
+      "versionRef": "skiko",
+      "selected": "0.156.1",
+      "latest": "0.156.1",
+      "stable": "0.156.1",
+      "updated": "20261104123332",
+      "versions": [
+        "0.150.2",
+        "0.152.0-alpha02",
+        "0.153.0",
+        "0.156.0",
+        "0.156.1"
+      ]
+    },
+    {
+      "name": "skiko-awt-runtime-all",
+      "module": "org.jetbrains.skiko:skiko-awt-runtime-all",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-all/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "skiko",
+      "selected": "0.156.1",
+      "latest": "0.156.1",
+      "stable": "0.156.1",
+      "updated": "20261104123332",
+      "versions": [
+        "0.152.0-alpha02",
+        "0.153.0",
+        "0.156.0",
+        "0.156.1"
+      ]
+    },
+    {
+      "name": "BOM",
+      "module": "androidx.compose:compose-bom",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": "composeBom",
+      "selected": "2026.12.00",
+      "latest": "2026.12.00",
+      "stable": "2026.12.00",
+      "updated": "20261202170754",
+      "versions": [
+        "2026.06.01",
+        "2026.08.00",
+        "2026.09.00",
+        "2026.11.01",
+        "2026.12.00"
+      ]
+    },
+    {
+      "name": "ui-tooling",
+      "module": "androidx.compose.ui:ui-tooling",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling/maven-metadata.xml",
+      "configuration": "app:debugRuntimeClasspath",
+      "versionRef": null,
+      "selected": "1.13.1",
+      "latest": "1.14.0-alpha02",
+      "stable": "1.13.1",
+      "updated": "20261202170754",
+      "versions": [
+        "1.13.0-rc01",
+        "1.13.0",
+        "1.13.1",
+        "1.14.0-alpha01",
+        "1.14.0-alpha02"
+      ]
+    },
+    {
+      "name": "Navigation",
+      "module": "androidx.navigation3:navigation3-runtime",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": "navigation3",
+      "selected": "1.2.2",
+      "latest": "1.3.0-alpha06",
+      "stable": "1.2.2",
+      "updated": "20261202170754",
+      "versions": [
+        "1.3.0-alpha02",
+        "1.3.0-alpha03",
+        "1.3.0-alpha04",
+        "1.3.0-alpha05",
+        "1.3.0-alpha06"
+      ]
+    },
+    {
+      "name": "Activity",
+      "module": "androidx.activity:activity-compose",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": "activity",
+      "selected": "1.13.0",
+      "latest": "1.14.0-alpha03",
+      "stable": "1.13.0",
+      "updated": "20260923170445",
+      "versions": [
+        "1.13.0-rc01",
+        "1.13.0",
+        "1.14.0-alpha01",
+        "1.14.0-alpha02",
+        "1.14.0-alpha03"
+      ]
+    },
+    {
+      "name": "AndroidX Lifecycle Runtime Compose",
+      "module": "androidx.lifecycle:lifecycle-runtime-compose",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": "androidLifecycle",
+      "selected": "2.11.1",
+      "latest": "2.12.0-alpha07",
+      "stable": "2.11.1",
+      "updated": "20261202170754",
+      "versions": [
+        "2.12.0-alpha03",
+        "2.12.0-alpha04",
+        "2.12.0-alpha05",
+        "2.12.0-alpha06",
+        "2.12.0-alpha07"
+      ]
+    },
+    {
+      "name": "Core",
+      "module": "androidx.core:core-ktx",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": "coreKtx",
+      "selected": "1.19.1",
+      "latest": "1.20.0-rc01",
+      "stable": "1.19.1",
+      "updated": "20261202170051",
+      "versions": [
+        "1.19.0-rc01",
+        "1.19.0",
+        "1.19.1",
+        "1.20.0-alpha01",
+        "1.20.0-rc01"
+      ]
+    },
+    {
+      "name": "runtime",
+      "module": "org.jetbrains.compose.runtime:runtime",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/runtime/runtime/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "composeMultiplatform",
+      "selected": "1.13.0",
+      "latest": "1.13.0",
+      "stable": "1.13.0",
+      "updated": "20261201125625",
+      "versions": [
+        "1.13.0-alpha02",
+        "1.13.0-beta01",
+        "1.13.0-beta02",
+        "1.13.0-rc01",
+        "1.13.0"
+      ]
+    },
+    {
+      "name": "foundation",
+      "module": "org.jetbrains.compose.foundation:foundation",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/foundation/foundation/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "composeMultiplatform",
+      "selected": "1.13.0",
+      "latest": "1.13.0",
+      "stable": "1.13.0",
+      "updated": "20261201125622",
+      "versions": [
+        "1.13.0-alpha02",
+        "1.13.0-beta01",
+        "1.13.0-beta02",
+        "1.13.0-rc01",
+        "1.13.0"
+      ]
+    },
+    {
+      "name": "ui",
+      "module": "org.jetbrains.compose.ui:ui",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "composeMultiplatform",
+      "selected": "1.13.0",
+      "latest": "1.13.0",
+      "stable": "1.13.0",
+      "updated": "20261201125636",
+      "versions": [
+        "1.13.0-alpha02",
+        "1.13.0-beta01",
+        "1.13.0-beta02",
+        "1.13.0-rc01",
+        "1.13.0"
+      ]
+    },
+    {
       "name": "Material3",
+      "module": "org.jetbrains.compose.material3:material3",
       "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material3/material3/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "jbMaterial3",
+      "selected": "1.13.0",
       "latest": "1.13.0",
       "stable": "1.13.0",
       "updated": "20261201125624",
@@ -44,8 +331,66 @@
       ]
     },
     {
+      "name": "Material3NavigationSuite",
+      "module": "org.jetbrains.compose.material3:material3-adaptive-navigation-suite",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material3/material3-adaptive-navigation-suite/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "jbMaterial3",
+      "selected": "1.13.0",
+      "latest": "1.13.0",
+      "stable": "1.13.0",
+      "updated": "20261201125621",
+      "versions": [
+        "1.13.0-alpha02",
+        "1.13.0-beta01",
+        "1.13.0-beta02",
+        "1.13.0-rc01",
+        "1.13.0"
+      ]
+    },
+    {
       "name": "Adaptive",
+      "module": "org.jetbrains.compose.material3.adaptive:adaptive",
       "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material3/adaptive/adaptive/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "jbAdaptive",
+      "selected": "1.3.0",
+      "latest": "1.4.0-alpha01",
+      "stable": "1.3.0",
+      "updated": "20261023093925",
+      "versions": [
+        "1.3.0-beta01",
+        "1.3.0-beta02",
+        "1.3.0-rc01",
+        "1.3.0",
+        "1.4.0-alpha01"
+      ]
+    },
+    {
+      "name": "adaptive-layout",
+      "module": "org.jetbrains.compose.material3.adaptive:adaptive-layout",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material3/adaptive/adaptive-layout/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "jbAdaptive",
+      "selected": "1.3.0",
+      "latest": "1.4.0-alpha01",
+      "stable": "1.3.0",
+      "updated": "20261023093926",
+      "versions": [
+        "1.3.0-beta01",
+        "1.3.0-beta02",
+        "1.3.0-rc01",
+        "1.3.0",
+        "1.4.0-alpha01"
+      ]
+    },
+    {
+      "name": "AdaptiveNavigation3",
+      "module": "org.jetbrains.compose.material3.adaptive:adaptive-navigation3",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material3/adaptive/adaptive-navigation3/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "jbAdaptive",
+      "selected": "1.3.0",
       "latest": "1.4.0-alpha01",
       "stable": "1.3.0",
       "updated": "20261023093925",
@@ -59,7 +404,11 @@
     },
     {
       "name": "NavigationUI",
+      "module": "org.jetbrains.androidx.navigation3:navigation3-ui",
       "source": "https://repo.maven.apache.org/maven2/org/jetbrains/androidx/navigation3/navigation3-ui/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "jbNavigation3Ui",
+      "selected": "1.2.0",
       "latest": "1.2.0",
       "stable": "1.2.0",
       "updated": "20261023093920",
@@ -73,7 +422,11 @@
     },
     {
       "name": "Lifecycle",
+      "module": "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose",
       "source": "https://repo.maven.apache.org/maven2/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "jbLifecycle",
+      "selected": "2.11.0",
       "latest": "2.11.0",
       "stable": "2.11.0",
       "updated": "20260714105711",
@@ -86,120 +439,12 @@
       ]
     },
     {
-      "name": "Coroutines",
-      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-swing/maven-metadata.xml",
-      "latest": "1.11.0",
-      "stable": "1.11.0",
-      "updated": "20260508123052",
-      "versions": [
-        "1.10.1",
-        "1.10.2",
-        "1.11.0-rc01",
-        "1.11.0-rc02",
-        "1.11.0"
-      ]
-    },
-    {
-      "name": "AGP",
-      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml",
-      "latest": "9.6.0-alpha09",
-      "stable": "9.5.3",
-      "updated": "20261211052526",
-      "versions": [
-        "9.6.0-alpha05",
-        "9.6.0-alpha06",
-        "9.6.0-alpha07",
-        "9.6.0-alpha08",
-        "9.6.0-alpha09"
-      ]
-    },
-    {
-      "name": "SQLite",
-      "source": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite/maven-metadata.xml",
-      "latest": "2.8.0-alpha04",
-      "stable": "2.7.1",
-      "updated": "20261118180143",
-      "versions": [
-        "2.7.0",
-        "2.7.1",
-        "2.8.0-alpha01",
-        "2.8.0-alpha03",
-        "2.8.0-alpha04"
-      ]
-    },
-    {
-      "name": "Activity",
-      "source": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/maven-metadata.xml",
-      "latest": "1.14.0-alpha03",
-      "stable": "1.13.0",
-      "updated": "20260923170445",
-      "versions": [
-        "1.13.0-rc01",
-        "1.13.0",
-        "1.14.0-alpha01",
-        "1.14.0-alpha02",
-        "1.14.0-alpha03"
-      ]
-    },
-    {
-      "name": "Core",
-      "source": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/maven-metadata.xml",
-      "latest": "1.20.0-rc01",
-      "stable": "1.19.1",
-      "updated": "20261202170051",
-      "versions": [
-        "1.19.0-rc01",
-        "1.19.0",
-        "1.19.1",
-        "1.20.0-alpha01",
-        "1.20.0-rc01"
-      ]
-    },
-    {
-      "name": "Navigation",
-      "source": "https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime/maven-metadata.xml",
-      "latest": "1.3.0-alpha06",
-      "stable": "1.2.2",
-      "updated": "20261202170754",
-      "versions": [
-        "1.3.0-alpha02",
-        "1.3.0-alpha03",
-        "1.3.0-alpha04",
-        "1.3.0-alpha05",
-        "1.3.0-alpha06"
-      ]
-    },
-    {
-      "name": "BOM",
-      "source": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/maven-metadata.xml",
-      "latest": "2026.12.00",
-      "stable": "2026.12.00",
-      "updated": "20261202170754",
-      "versions": [
-        "2026.06.01",
-        "2026.08.00",
-        "2026.09.00",
-        "2026.11.01",
-        "2026.12.00"
-      ]
-    },
-    {
-      "name": "Skiko",
-      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-awt/maven-metadata.xml",
-      "latest": "0.156.1",
-      "stable": "0.156.1",
-      "updated": "20261104123333",
-      "versions": [
-        "0.150.2",
-        "0.152.0-alpha02",
-        "0.153.0",
-        "0.156.0",
-        "0.156.1"
-      ]
-    },
-    {
       "name": "Icons",
+      "module": "org.jetbrains.compose.material:material-icons-extended",
       "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material/material-icons-extended/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "jbIcons",
+      "selected": "1.7.3",
       "latest": "1.7.3",
       "stable": "1.7.3",
       "updated": "20241219232549",
@@ -212,47 +457,112 @@
       ]
     },
     {
-      "name": "Material3NavigationSuite",
-      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material3/material3-adaptive-navigation-suite/maven-metadata.xml",
-      "latest": "1.13.0",
-      "stable": "1.13.0",
-      "updated": "20261201125621",
+      "name": "SQLite",
+      "module": "androidx.sqlite:sqlite",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": "sqlite",
+      "selected": "2.7.1",
+      "latest": "2.8.0-alpha04",
+      "stable": "2.7.1",
+      "updated": "20261118180143",
       "versions": [
-        "1.13.0-alpha02",
-        "1.13.0-beta01",
-        "1.13.0-beta02",
-        "1.13.0-rc01",
-        "1.13.0"
+        "2.7.0",
+        "2.7.1",
+        "2.8.0-alpha01",
+        "2.8.0-alpha03",
+        "2.8.0-alpha04"
       ]
     },
     {
-      "name": "AdaptiveNavigation3",
-      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material3/adaptive/adaptive-navigation3/maven-metadata.xml",
-      "latest": "1.4.0-alpha01",
-      "stable": "1.3.0",
-      "updated": "20261023093925",
+      "name": "sqlite-bundled",
+      "module": "androidx.sqlite:sqlite-bundled",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite-bundled/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "sqlite",
+      "selected": "2.7.1",
+      "latest": "2.8.0-alpha04",
+      "stable": "2.7.1",
+      "updated": "20261118180143",
       "versions": [
-        "1.3.0-beta01",
-        "1.3.0-beta02",
-        "1.3.0-rc01",
-        "1.3.0",
-        "1.4.0-alpha01"
+        "2.7.0",
+        "2.7.1",
+        "2.8.0-alpha01",
+        "2.8.0-alpha03",
+        "2.8.0-alpha04"
       ]
     },
     {
-      "name": "AndroidX Lifecycle Runtime Compose",
-      "source": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/maven-metadata.xml",
-      "latest": "2.12.0-alpha07",
-      "stable": "2.11.1",
+      "name": "sqlite-framework",
+      "module": "androidx.sqlite:sqlite-framework",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite-framework/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": "sqlite",
+      "selected": "2.7.1",
+      "latest": "2.8.0-alpha04",
+      "stable": "2.7.1",
+      "updated": "20261118180143",
+      "versions": [
+        "2.7.0",
+        "2.7.1",
+        "2.8.0-alpha01",
+        "2.8.0-alpha03",
+        "2.8.0-alpha04"
+      ]
+    },
+    {
+      "name": "Coroutines",
+      "module": "org.jetbrains.kotlinx:kotlinx-coroutines-swing",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-swing/maven-metadata.xml",
+      "configuration": "desktop:runtimeClasspath",
+      "versionRef": "coroutines",
+      "selected": "1.11.0",
+      "latest": "1.11.0",
+      "stable": "1.11.0",
+      "updated": "20260508123052",
+      "versions": [
+        "1.10.1",
+        "1.10.2",
+        "1.11.0-rc01",
+        "1.11.0-rc02",
+        "1.11.0"
+      ]
+    },
+    {
+      "name": "ui",
+      "module": "androidx.compose.ui:ui",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": null,
+      "selected": "1.13.1",
+      "latest": "1.14.0-alpha02",
+      "stable": "1.13.1",
       "updated": "20261202170754",
       "versions": [
-        "2.12.0-alpha03",
-        "2.12.0-alpha04",
-        "2.12.0-alpha05",
-        "2.12.0-alpha06",
-        "2.12.0-alpha07"
-      ],
-      "checked": "2026-12-13"
+        "1.13.0-rc01",
+        "1.13.0",
+        "1.13.1",
+        "1.14.0-alpha01",
+        "1.14.0-alpha02"
+      ]
+    },
+    {
+      "name": "material3",
+      "module": "androidx.compose.material3:material3",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/maven-metadata.xml",
+      "configuration": "app:releaseRuntimeClasspath",
+      "versionRef": null,
+      "selected": "1.5.0",
+      "latest": "1.6.0-alpha02",
+      "stable": "1.5.0",
+      "updated": "20261202170754",
+      "versions": [
+        "1.5.0-beta02",
+        "1.5.0-rc01",
+        "1.5.0",
+        "1.6.0-alpha01",
+        "1.6.0-alpha02"
+      ]
     }
   ]
 }

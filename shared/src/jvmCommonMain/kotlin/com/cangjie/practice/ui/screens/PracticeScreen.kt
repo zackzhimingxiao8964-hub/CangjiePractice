@@ -19,6 +19,9 @@ import com.cangjie.practice.ui.tr
 import androidx.compose.foundation.clickable
 import com.cangjie.practice.data.Scope
 import com.cangjie.practice.data.ScopeGroup
+import com.cangjie.practice.data.PracticeOptions
+import com.cangjie.practice.data.Prefs
+import com.cangjie.practice.data.Region
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.cangjie.practice.platform.hasHardwareKeyboard
@@ -45,7 +48,8 @@ fun PracticeScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
     val loadJob = remember { mutableStateOf<Job?>(null) }
 
     // 版本、範圍同重溫設定；任何一樣轉咗就要重新出題
-    val configKey = "$gen/${scope.name}/${prefs.sessionSize}/${prefs.reviewFirst}/${prefs.reviewInScope}/${prefs.reviewShare}"
+    val options = prefs.practiceOptions
+    val configKey = "$gen/${scope.name}/$options/${prefs.sessionSize}/${prefs.reviewFirst}/${prefs.reviewInScope}/${prefs.reviewShare}"
 
     /**
      * 出一組新題。之前嗰次未查完就取消佢 —— 唔係兩次一齊跑，邊個遲到邊個贏，
@@ -64,6 +68,7 @@ fun PracticeScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                 val loaded = withContext(Dispatchers.IO) {
                     val round = buildRound(
                         vm, scope, gen, size,
+                        options = options,
                         reviewFirst = prefs.reviewFirst,
                         reviewInScope = prefs.reviewInScope,
                         reviewShare = prefs.reviewShare
@@ -87,7 +92,7 @@ fun PracticeScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize()) {
         SessionBar(
             left = buildString {
-                append(scope.label)
+                append(scope.title(options.region))
                 append("・倉頡")
                 append(if (gen == 3) "三" else "五")
                 append("代")
@@ -139,6 +144,7 @@ fun PracticeScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 
     if (showScopePicker) {
         ScopeDialog(
+            prefs = prefs,
             current = scope,
             countOf = { s -> vm.scopeCount(s, gen) },
             // 唔使自己 newRound()：範圍一變 configKey 就變，上面個 LaunchedEffect 會出題。
@@ -252,8 +258,10 @@ suspend fun buildRound(
     size: Int,
     reviewFirst: Boolean,
     reviewInScope: Boolean = true,
-    reviewShare: Int = 3
+    reviewShare: Int = 3,
+    options: PracticeOptions = vm.prefs.practiceOptions
 ): Round = withContext(Dispatchers.IO) {
+    val selected = if (scope.regional || scope == Scope.HISTORICAL) vm.db.pool(scope, gen, options) else null
     val review = LinkedHashSet<Int>()
     if (reviewFirst && size > 0) {
         val quota = (size / reviewShare.coerceAtLeast(1)).coerceAtLeast(1)
@@ -265,12 +273,16 @@ suspend fun buildRound(
             if (review.size >= quota) break
             val info = infos[cp] ?: continue
             if (!info.hasGen(gen)) continue
-            if (reviewInScope && !scope.contains(info)) continue
+            if (reviewInScope) {
+                val included = if (selected != null) cp in selected
+                    else info.tier in scope.minTier..scope.maxTier && cp in scope.cpFrom..scope.cpTo
+                if (!included) continue
+            } else if (scope.regional && !options.allows(cp)) continue
             review.add(cp)
         }
     }
     val out = LinkedHashSet<Int>(review)
-    val fresh = vm.db.randomFrom(scope, gen, size * 2)
+    val fresh = selected?.apply { shuffle() }?.take(size * 2) ?: vm.db.randomFrom(scope, gen, size * 2, options)
     for (cp in fresh) {
         if (out.size >= size) break
         out.add(cp)
@@ -360,11 +372,12 @@ fun BigStat(value: String, label: String) {
 }
 
 /**
- * 練習範圍選單。分兩組：按常用程度（由淺入深）、按 Unicode 區塊（基本區同擴展 A 至 J 區）。
+ * 練習範圍選單。日常、小學和編碼字集分開選擇。
  * 每項嘅字數由 view model 喺背景計，計好自動填返上去。
  */
 @Composable
 fun ScopeDialog(
+    prefs: Prefs,
     current: Scope,
     countOf: (Scope) -> Int?,
     onPick: (Scope) -> Unit,
@@ -378,15 +391,30 @@ fun ScopeDialog(
         title = { Text(if (showsExtra) "練習設定" else "練習範圍") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                extra()
-                if (showsExtra) HorizontalDivider(Modifier.padding(top = 8.dp))
+                RegionChoice(prefs)
+                Text(
+                    if (prefs.region == Region.HK)
+                        "香港粵語語料 · 參考粵典詞頻" else "台灣書面與口語語料 · 參考國教院詞頻",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 ScopeGroup.entries.forEach { group ->
+                    if (group != ScopeGroup.DAILY) HorizontalDivider(Modifier.padding(top = 10.dp))
                     Text(
-                        group.title,
+                        if (group == ScopeGroup.SCHOOL && prefs.region == Region.TW) "國小參考" else group.title,
                         Modifier.padding(top = 10.dp, bottom = 2.dp),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary
                     )
+                    if (group == ScopeGroup.SCHOOL) {
+                        Text(
+                            if (prefs.region == Region.HK) "朗文 2001 分級參考 · 經 Unihan 收錄"
+                            else "依國小字頻調查編選，非指定年級字表",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        SchoolFilter(prefs)
+                    }
                     Scope.entries.filter { it.group == group }.forEach { s ->
                         // 呢一代一隻字都冇嘅範圍唔畀揀（揀咗都係出一版空白）；未數好就照畀揀
                         val n = counts[s]
@@ -401,7 +429,7 @@ fun ScopeDialog(
                             RadioButton(selected = s == current, onClick = { onPick(s) }, enabled = usable)
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    s.label,
+                                    s.title(prefs.region),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = if (usable) Color.Unspecified
                                     else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
@@ -411,7 +439,7 @@ fun ScopeDialog(
                                     0 -> tr("呢代冇字", "此版本無可用字")
                                     else -> "${"%,d".format(n)} 字"
                                 }
-                                val detail = listOf(s.detail, countLabel).filter(String::isNotEmpty).joinToString("・")
+                                val detail = listOf(s.description(prefs.practiceOptions), countLabel).filter(String::isNotEmpty).joinToString("・")
                                 if (detail.isNotEmpty()) {
                                     Text(detail, style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -419,9 +447,22 @@ fun ScopeDialog(
                             }
                         }
                     }
+                    if (group == ScopeGroup.FORMS && showsExtra) {
+                        HorizontalDivider(Modifier.padding(vertical = 10.dp))
+                        extra()
+                    }
                 }
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("關閉") } }
     )
+}
+
+@Composable
+internal fun SchoolFilter(prefs: Prefs) {
+    SwitchRow(
+        "按年級練習時篩選常見字",
+        "低、中、高年級分別取當地前 1,000、2,000、3,000 字的交集。",
+        prefs.frequentSchoolOnly
+    ) { prefs.frequentSchoolOnly = it }
 }

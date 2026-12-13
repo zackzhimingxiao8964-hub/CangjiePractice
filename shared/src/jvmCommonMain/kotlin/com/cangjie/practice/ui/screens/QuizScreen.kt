@@ -225,6 +225,7 @@ fun QuizScreen(
         if (quiz.mode == Mode.GLYPH_TO_KEY) {
             ResponsiveKeyboardPane(
                 scale = prefs.keyboardFactor,
+                questionKey = q.serial,
                 question = { paneModifier, height, _ -> question(paneModifier, height) }
             ) { paneModifier, keyHeight ->
                 CangjieKeyboard(

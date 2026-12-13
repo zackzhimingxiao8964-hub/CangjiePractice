@@ -122,10 +122,21 @@ fun SettingsScreen(
             Note(tr("用 Microsoft 倉頡就揀三代。", "使用 Microsoft 倉頡時，請選擇三代。"))
         }
 
-        ThemeSection(prefs)
+        SettingsGroup(tr("地區同練習字形", "地區與練習字形"), Icons.Default.Translate) {
+            RegionChoice(prefs)
+            Note(prefs.region.note)
+            SchoolFilter(prefs)
+            SwitchRow("加入異體字", "例如「裏、裡」", prefs.includeVariants) { prefs.includeVariants = it }
+            SwitchRow("加入常見簡化字", "例如「書、书」", prefs.includeSimplified) { prefs.includeSimplified = it }
+            SwitchRow("加入古已有之的字形", "例如「雲、云」", prefs.includeHistorical) { prefs.includeHistorical = it }
+            Note(tr(
+                "日常同小學範圍會加埋相關字形。繁體本身有用嘅字會保留，例如「皇后」嘅「后」。字典、字集同自訂文章照舊保留原字。",
+                "選項會擴充日常與國小範圍。繁體另有本義的字會保留，例如「皇后」的「后」。字典、編碼字集及自訂文章保留原字。"
+            ))
+        }
 
         SettingsGroup("練習", Icons.Default.Edit) {
-            SettingRow("練習範圍", prefs.scope.label, Icons.Default.Tune) { showScope = true }
+            SettingRow("練習範圍", prefs.scope.title(prefs.region), Icons.Default.Tune) { showScope = true }
             SliderRow(tr("每組題數", "每回題數"), prefs.sessionSize, 5..60, 5, Icons.Default.Flag) { prefs.sessionSize = it }
             SliderRow("每日目標（字）", prefs.dailyGoal, 10..300, 10, Icons.Default.Today) { prefs.dailyGoal = it }
             SwitchRow(tr("答啱自動去下一題", "答對後自動進入下一題"), "", prefs.autoAdvance, Icons.Default.SkipNext) {
@@ -155,10 +166,8 @@ fun SettingsScreen(
             Note(tr("目標愈高，重溫得愈密。", "目標越高，複習越頻繁。"))
         }
 
-        SettingsGroup(tr("字義同字形", "字義與字形"), Icons.Default.Translate) {
+        SettingsGroup("字義", Icons.Default.Translate) {
             MeaningSection(prefs)
-            GroupDivider()
-            RegionSection(prefs)
             GroupDivider()
             SwitchRow(
                 "出題時顯示詞語",
@@ -168,6 +177,7 @@ fun SettingsScreen(
             ) { prefs.showWordHint = it }
         }
 
+        ThemeSection(prefs)
         SettingsGroup("顯示", Icons.Default.Visibility) {
             SwitchRow(tr("顯示粵拼同拼音", "顯示粵拼與漢語拼音"), "", prefs.showReadingHint, Icons.Default.Language) {
                 prefs.showReadingHint = it
@@ -233,6 +243,7 @@ fun SettingsScreen(
     }
     if (showScope) {
         ScopeDialog(
+            prefs = prefs,
             current = prefs.scope,
             countOf = { s -> vm.scopeCount(s, prefs.generation) },
             onPick = { prefs.scope = it; showScope = false },
@@ -342,20 +353,15 @@ private fun MeaningSection(prefs: Prefs) {
 }
 
 @Composable
-private fun RegionSection(prefs: Prefs) {
-    FieldLabel(tr("異體字跟邊度", "異體字標準"))
+internal fun RegionChoice(prefs: Prefs) {
     ConnectedChoice(
         options = Region.entries.map { it.ordinal to it.label },
         selected = prefs.regionOrdinal,
         onSelect = { prefs.regionOrdinal = it },
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     )
-    Note(when (prefs.region) {
-        Region.HK -> tr("跟香港寫法，例如「綫、衞、温」。", "採用香港字形，例如「綫、衞、温」。")
-        Region.TW -> tr("跟台灣寫法，例如「線、衛、溫」。", "採用台灣字形，例如「線、衛、溫」。")
-    })
 }
 
 /**

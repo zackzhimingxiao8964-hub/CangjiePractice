@@ -52,8 +52,10 @@ fun SessionBar(
                     }
                 }
             }
-            LinearWavyProgressIndicator(
+            LinearProgressIndicator(
                 progress = { progress.coerceIn(0f, 1f) },
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp)
             )
         }

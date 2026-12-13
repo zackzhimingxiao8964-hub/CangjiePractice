@@ -28,7 +28,7 @@ enum class SourceGroup(val title: String) {
     CODE("碼表、拆碼、字根"),
     TEXT("文章"),
     FONT("字型"),
-    RANKING("排序參考（冇轉載數據）")
+    RANKING("字頻與練習選字")
 }
 
 object Sources {
@@ -94,8 +94,8 @@ object Sources {
             "In Unicode Standard Annex #38. https://www.unicode.org/reports/tr38/",
         url = "https://www.unicode.org/charts/unihan.html",
         license = "Unicode License v3",
-        usage = "精簡英文釋義（kDefinition）、粵拼、拼音、部首、筆畫、香港小學程度（kGradeLevel）、" +
-            "異體關係、《常用字字形表》收字（kHKGlyph）。"
+        usage = "精簡英文釋義、讀音、部首、筆畫、香港小學參考（kGradeLevel 引自 2001 年《朗文初級中文詞典》）、" +
+            "繁簡對應、簡化字練習篩選（kTGH）及香港字形索引（kHKGlyph）。"
     )
 
     val CANTO_READINGS = Source(
@@ -150,10 +150,10 @@ object Sources {
     val WORDSHK_FREQ = Source(
         key = "粵典詞頻",
         group = SourceGroup.RANKING,
-        citation = "粵典 words.hk（無日期）。《語料庫x詞表使用頻率》［資料集］。2026 年 9 月取用。",
+        citation = "粵典 words.hk（2026）。《語料庫×詞表使用頻率》［資料集］。2026 年 12 月取用。",
         url = "https://words.hk/faiman/analysis/existingwordcount/",
         license = "公有領域",
-        usage = "選詞及排序（香港粵語語料），與 SUBTLEX-CH 合併計算。"
+        usage = "香港日常練習依單字頻數排序，缺單字時以含該字的最高詞頻估算。字典詞例另參考 SUBTLEX-CH。"
     )
 
     val all: List<Source> = listOf(
@@ -214,6 +214,38 @@ object Sources {
             url = "https://github.com/notofonts/noto-cjk",
             license = "SIL Open Font License 1.1", usage = "應用程式圖示的「倉」字。"
         ),
-        SUBTLEX, WORDSHK_FREQ
+        SUBTLEX, WORDSHK_FREQ,
+        Source(
+            key = "國教院", group = SourceGroup.RANKING,
+            citation = "國家教育研究院（2025）。臺灣華語文語料庫《通用詞頻表》。",
+            url = "https://coct.naer.edu.tw/page.jsp?ID=41",
+            license = "CC BY 姓名標示，依原網站標示",
+            usage = "書面語及口語的每百萬詞頻等權加總，轉為字頻，編選台灣日常與國小練習字。"
+        ),
+        Source(
+            key = "國小字頻", group = SourceGroup.RANKING,
+            citation = "教育部。《國小學童常用字詞調查報告》表一。",
+            url = "https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/PRIMARY/shrest2-1.htm",
+            license = "統計參考",
+            usage = "與台灣日常語料排名按 3 比 1 加權編選國小參考字。分級由本程式編訂。"
+        ),
+        Source(
+            key = "常用國字", group = SourceGroup.STANDARD,
+            citation = "教育部。《常用國字標準字體表》。",
+            url = "https://language.moe.gov.tw/material/info?m=9fe3ff5a-5a8c-4817-9e60-6337dd55a509",
+            license = "收字查核", usage = "比對常用國字與國小選字。"
+        ),
+        Source(
+            key = "異體字字典", group = SourceGroup.STANDARD,
+            citation = "教育部（2024）。《異體字字典》。",
+            url = "https://dict.variants.moe.edu.tw/",
+            license = "參考查核", usage = "核對古字形、異體字及本義，說明由本程式另撰。"
+        ),
+        Source(
+            key = "香港字形", group = SourceGroup.STANDARD,
+            citation = "香港教育局。《常用字字形表》二零零七年重排本。",
+            url = "https://www.edb.gov.hk/tc/curriculum-development/kla/chi-edu/resources/primary/lang/curriculum-materials.html",
+            license = "參考查核", usage = "核對部分香港與台灣字形差異。小學分級另依 Unihan。"
+        )
     )
 }

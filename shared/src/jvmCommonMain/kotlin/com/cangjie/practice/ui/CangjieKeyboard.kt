@@ -19,11 +19,13 @@ import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
@@ -44,6 +46,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -170,14 +173,13 @@ fun Modifier.noFocus(): Modifier = focusProperties { canFocus = false }
 /** 掣旁邊嗰粒細鍵帽，話你知實體鍵盤撳邊粒（Tab、Esc、/、1–4…）。 */
 @Composable
 fun KeyHint(label: String, modifier: Modifier = Modifier) {
-    val cs = MaterialTheme.colorScheme
     Text(
         label,
         modifier
-            .border(1.dp, cs.outline.copy(alpha = 0.55f), RoundedCornerShape(5.dp))
+            .border(1.dp, LocalContentColor.current.copy(alpha = 0.48f), RoundedCornerShape(5.dp))
             .padding(horizontal = 5.dp),
         style = MaterialTheme.typography.labelSmall,
-        color = cs.onSurfaceVariant,
+        color = LocalContentColor.current,
         maxLines = 1
     )
 }
@@ -198,13 +200,14 @@ fun ResponsiveKeyboardPane(
     scale: Float,
     modifier: Modifier = Modifier,
     scrollQuestion: Boolean = true,
+    questionKey: Any = Unit,
     question: @Composable (Modifier, Dp, Boolean) -> Unit,
     keyboard: @Composable (Modifier, Dp) -> Unit
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val availableHeight = maxHeight
         val sideBySide = maxWidth >= TwoPaneMinWidth ||
-            (availableHeight < 360.dp && maxWidth >= 620.dp)
+            (availableHeight < 360.dp && maxWidth >= 560.dp)
         val range = keyHeightRange(scale)
         val minimumKey = minOf(34.dp, range.start)
         // 矮視窗先留夠位睇題目。再矮就成版捲，鍵盤同題目都有完整嘅空間。
@@ -219,7 +222,7 @@ fun ResponsiveKeyboardPane(
         val keyboardWidth = TypingMaxWidth * scale
         val scroll = if (scrollQuestion) Modifier.verticalScroll(rememberScrollState()) else Modifier
         if (sideBySide) {
-            Row(Modifier.fillMaxSize()) {
+            Row(Modifier.align(Alignment.Center).widthIn(max = 1216.dp * maxOf(1f, scale)).fillMaxSize()) {
                 question(
                     Modifier.weight(1f).fillMaxHeight().then(scroll),
                     availableHeight,
@@ -234,8 +237,10 @@ fun ResponsiveKeyboardPane(
                 }
             }
         } else if (stackedScroll) {
+            // After answering at the bottom of a small split window, bring the new glyph into view.
+            val position = key(questionKey) { rememberScrollState() }
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                Modifier.fillMaxSize().verticalScroll(position),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 question(Modifier.fillMaxWidth(), availableHeight, false)
@@ -283,6 +288,7 @@ fun CangjieKeyboard(
     haptics: Boolean,
     enabled: Boolean = true,
     highlight: Set<Char> = emptySet(),
+    lastKey: Char? = null,
     keyHeight: Dp = 52.dp,
     scale: Float = 1f,
     submitPending: Boolean = false,
@@ -299,16 +305,17 @@ fun CangjieKeyboard(
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .clip(RoundedCornerShape(18.dp))
+            .background(lerp(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.primaryContainer, 0.32f))
     ) {
         // 最長嗰行有 10 粒掣、9 個罅。窄分屏減少鍵帽之間嘅罅，留返啲位俾字根。
         val gap = (maxWidth / 86).coerceIn(2.dp, 4.dp)
         val keyWidth = ((maxWidth - HPad * 2 - gap * 9) / 10).coerceAtLeast(1.dp)
         val metrics = KeyMetrics(
             height = keyHeight,
-            radical = minOf(21.dp * scale, keyWidth * 0.72f, keyHeight * 0.42f),
-            letter = minOf(9.dp * scale, keyWidth * 0.36f, keyHeight * 0.2f)
+            radical = minOf(23.dp * scale, keyWidth * 0.72f, keyHeight * 0.42f),
+            letter = minOf(12.dp * scale, keyWidth * 0.38f, keyHeight * 0.22f),
+            lastKey = lastKey
         )
         Column(
             Modifier.padding(horizontal = HPad, vertical = 8.dp),
@@ -344,7 +351,7 @@ private val KEY_CORNER = 9.dp
 private val KEY_CORNER_PRESSED = 22.dp
 
 /** 一副鍵盤入面共用嘅尺寸，由實際闊高算出嚟。 */
-private data class KeyMetrics(val height: Dp, val radical: Dp, val letter: Dp)
+private data class KeyMetrics(val height: Dp, val radical: Dp, val letter: Dp, val lastKey: Char?)
 
 @Composable
 private fun KeyRow(
@@ -422,12 +429,25 @@ private fun KeyCap(
     onClick: () -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
-    val container = if (highlighted) cs.primaryContainer else cs.surfaceContainerHighest
-    val fg = if (highlighted) cs.onPrimaryContainer else cs.onSurface
+    val active = key == metrics.lastKey
+    val container = when {
+        highlighted -> cs.tertiary
+        active -> cs.primary
+        else -> lerp(cs.surfaceContainerHighest, cs.primaryContainer, 0.16f)
+    }
+    val fg = when {
+        highlighted -> cs.onTertiary
+        active -> cs.onPrimary
+        else -> cs.onSurface
+    }
     Box(
-        pressableKey(enabled, container, cs.primary.copy(alpha = 0.28f), metrics.height, modifier, onClick),
+        pressableKey(enabled, container, cs.primaryContainer, metrics.height, modifier, onClick),
         contentAlignment = Alignment.Center
     ) {
+        if ((key == 'f' || key == 'j') && metrics.height >= 46.dp) {
+            Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 3.dp)
+                .width(12.dp).height(2.dp).background(fg.copy(alpha = 0.62f), RoundedCornerShape(1.dp)))
+        }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 Cangjie.radicalOf[key]?.toString() ?: key.uppercase(),
@@ -444,7 +464,8 @@ private fun KeyCap(
                     key.uppercase(),
                     fontSize = fixedSp(metrics.letter),
                     lineHeight = fixedSp(metrics.letter * 1.2f),
-                    color = cs.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (active || highlighted) fg else cs.onSurfaceVariant,
                     maxLines = 1
                 )
             }
@@ -516,7 +537,7 @@ private fun SubmitKey(
 /**
  * 已輸入的碼，以字根顯示。
  *
- * 格仔會跟住剩返幾多闊度縮 —— 六個碼 × 42dp 喺三百幾 dp 闊嘅細機度企唔落。
+ * Keep one height as the code grows. Wider windows can show the physical key under each root.
  */
 @Composable
 fun CodeStrip(
@@ -524,19 +545,18 @@ fun CodeStrip(
     slots: Int,
     state: CodeState,
     modifier: Modifier = Modifier,
-    compact: Boolean = false
+    compact: Boolean = false,
+    spacious: Boolean = false,
+    showLetters: Boolean = false,
+    answer: String? = null
 ) {
     val cs = MaterialTheme.colorScheme
-    val tint = when (state) {
-        CodeState.Typing -> cs.onSurface
-        CodeState.Correct -> cs.primary
-        CodeState.Wrong -> cs.error
-    }
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val n = maxOf(slots, code.length, 1)
         val gap = minOf(6.dp, maxWidth / (n * 5))
-        val slotW = minOf(if (compact) 34.dp else 42.dp, (maxWidth - gap * n) / n)
-        val slotH = slotW * 46f / 42f
+        val preferred = if (compact) 34.dp else if (spacious) 68.dp else 42.dp
+        val slotW = minOf(preferred, (maxWidth - gap * n) / n)
+        val slotH = (if (spacious) preferred else slotW) * 46f / 42f
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
@@ -544,15 +564,24 @@ fun CodeStrip(
         ) {
             repeat(n) { i ->
                 val c = code.getOrNull(i)
+                val mismatch = c != null && answer != null && answer.getOrNull(i) != c
+                val last = i == code.lastIndex && state == CodeState.Typing
+                val tint = when {
+                    mismatch -> cs.onErrorContainer
+                    last || state == CodeState.Correct -> cs.onPrimary
+                    else -> cs.onPrimaryContainer
+                }
                 // 一填到就由方變圓，望住個碼一格格「實」落去
                 val corner: Dp by animateDpAsState(
-                    if (c != null) slotW * 0.38f else slotW * 0.19f,
+                    if (c != null) slotW * 0.26f else slotW * 0.19f,
                     MaterialTheme.motionScheme.defaultSpatialSpec(),
                     label = "slotCorner"
                 )
                 val bg by animateColorAsState(
                     when {
-                        c != null -> tint.copy(alpha = 0.12f)
+                        mismatch -> cs.errorContainer
+                        last || state == CodeState.Correct -> cs.primary
+                        c != null -> cs.primaryContainer
                         i == code.length && state == CodeState.Typing -> cs.primaryContainer
                         else -> cs.surfaceContainerHigh
                     },
@@ -572,15 +601,21 @@ fun CodeStrip(
                             .align(Alignment.BottomCenter).offset(y = (-8).dp)
                             .background(cs.onPrimaryContainer, RoundedCornerShape(1.dp)))
                     } else if (c != null) {
-                        Text(
-                            Cangjie.radicalOf[c]?.toString() ?: c.toString(),
-                            fontSize = fixedSp(slotW * 0.52f),
-                            lineHeight = fixedSp(slotW * 0.58f),
-                            fontWeight = FontWeight.SemiBold,
-                            color = tint,
-                            maxLines = 1,
-                            style = LocalTextStyle.current.copy(localeList = HantLocales)
-                        )
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                Cangjie.radicalOf[c]?.toString() ?: c.toString(),
+                                fontSize = fixedSp(slotW * 0.59f),
+                                lineHeight = fixedSp(slotW * 0.66f),
+                                fontWeight = FontWeight.SemiBold,
+                                color = tint,
+                                maxLines = 1,
+                                style = LocalTextStyle.current.copy(localeList = HantLocales)
+                            )
+                            if (spacious && showLetters) {
+                                Text(c.uppercase(), color = tint, fontSize = fixedSp(14.dp),
+                                    lineHeight = fixedSp(17.dp), fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
                 }
             }
